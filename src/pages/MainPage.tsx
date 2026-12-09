@@ -1,6 +1,10 @@
+import Header from "../components/mainPage/Header"
+
 function MainPage() {
-    return(
-        <>Main Page</>
+    return (
+        <>
+            <Header />
+        </>
     )
 }
 
