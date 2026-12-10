@@ -2,18 +2,27 @@
 
 @theme {
   --color-canvas: #F5F4EF;
+  --color-red: #C32B1E;
   --color-red-dark: #942416;
   --color-body: #494951;
   --color-link: #1B1C21;
   --color-ok-text: #1B6B3D;
+  --color-soft: #FBE3DE;
+  --color-border: #E7E4DB;
   --font-sans: "Geist", sans-serif;
   --font-mono: "IBM Plex Mono", monospace;
   --text-12: 0.75rem;
   --text-13: 0.8125rem;
+  --text-14: 0.875rem;
   --text-15: 0. 9375rem;
   --text-16: 1rem;
   --text-17: 1.0625rem;
+  --text-20: 1.25rem;
+  --text-30: 1.875rem;
   --text-36: 2.25rem;
+  --text-42: 2.625rem;
+  --text-44: 2.75rem;
+  --text-56: 3.5rem;
   --text-60: 3.75rem;
 }
 
