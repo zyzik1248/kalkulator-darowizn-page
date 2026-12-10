@@ -6,7 +6,11 @@
   --color-red-dark: #942416;
   --color-body: #494951;
   --color-link: #1B1C21;
+  --color-ok: #E9F4EC;
   --color-ok-text: #1B6B3D;
+  --color-warning-text: #80520E;
+  --color-warning: #FCF1DF;
+  --color-warning-border: #D99A21;
   --color-soft: #FBE3DE;
   --color-border: #E7E4DB;
   --font-sans: "Geist", sans-serif;
@@ -22,6 +26,7 @@
   --text-36: 2.25rem;
   --text-42: 2.625rem;
   --text-44: 2.75rem;
+  --text-52: 3.25rem;
   --text-56: 3.5rem;
   --text-60: 3.75rem;
 }
