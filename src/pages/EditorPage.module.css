@@ -1,0 +1,107 @@
+.editorPage {
+  --editor-surface: #fff;
+  --editor-surface-muted: #f7f6f3;
+  --editor-text-muted: #6e7180;
+  --editor-text-subtle: #777986;
+  --editor-accent: #c62d1f;
+  --editor-border-subtle: #e4e1dd;
+  --editor-border-control: #d5d2cd;
+  --editor-radius-md: 9px;
+  --editor-gap-sm: 8px;
+
+  font-family: Arial, sans-serif;
+  color: #1a1b22;
+  background: var(--editor-surface);
+  font-size: 14px;
+  min-height: 100vh;
+}
+
+:where(.editorPage) button {
+  cursor: pointer;
+}
+
+:where(.editorPage) button:focus-visible,
+:where(.editorPage) input:focus-visible {
+  outline: 3px solid #3475bf;
+  outline-offset: 2px;
+}
+
+.editorHeading {
+  padding: 28px 30px 24px;
+  border-bottom: 1px solid #e8e5e0;
+}
+
+.editorHeading h1 {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.editorHeading p {
+  color: var(--editor-text-muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+.editorWorkspace {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  min-height: calc(100vh - 100px);
+}
+
+/* Calculator preview */
+.previewArea {
+  min-width: 0;
+  background: var(--editor-surface-muted);
+  padding: 28px 36px 50px;
+}
+
+.previewHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.previewHeading span {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--editor-text-subtle);
+}
+
+.previewHeading strong {
+  background: var(--editor-surface);
+  border-radius: var(--editor-radius-md);
+  padding: 7px 20px;
+  font-size: 12px;
+}
+
+.previewBrowser {
+  border: 1px solid #e2dfda;
+  border-radius: 14px;
+  background: var(--editor-surface);
+  overflow: hidden;
+}
+
+.browserBar {
+  height: 35px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  color: #8b8d98;
+  font-size: 11px;
+}
+
+.browserDots {
+  color: #cac7c1;
+  letter-spacing: 1px;
+  font-size: 9px;
+}
+
+.previewCanvas {
+  padding: 12px;
+  background: var(--editor-surface-muted);
+}
+

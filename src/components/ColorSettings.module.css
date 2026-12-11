@@ -1,0 +1,130 @@
+.colorSettings {
+  padding: 25px 20px;
+  background: var(--editor-surface);
+}
+
+.colorSettings h2,
+.colorSettings h3 {
+  font-weight: 700;
+  margin: 0;
+}
+
+.colorSettings h2 {
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+.colorSettings h3 {
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.quickPalettes {
+  display: flex;
+  gap: 7px;
+}
+
+.quickPalette {
+  width: 61px;
+  border: 1px solid #e3e1dc;
+  border-radius: var(--editor-radius-md);
+  background: var(--editor-surface);
+  padding: 6px;
+  color: var(--editor-text-muted);
+  font-size: 10px;
+}
+
+.quickPalette.selected {
+  border-color: var(--editor-accent);
+  color: var(--editor-accent);
+}
+
+.quickSwatches {
+  display: flex;
+  margin-bottom: 7px;
+}
+
+.quickSwatches i {
+  width: 33.333%;
+  height: 20px;
+}
+
+.colorValue:hover {
+  border-color: #8d8a85;
+}
+
+.colorSettings .showPalettes {
+  width: 100%;
+  margin-top: 10px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.colorRows {
+  margin-top: 13px;
+  display: grid;
+  gap: 9px;
+}
+
+.colorRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--editor-gap-sm);
+  font-size: 12px;
+}
+
+.colorValue {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #ddd9d4;
+  border-radius: var(--editor-radius-md);
+  padding: 5px 8px;
+  width: 112px;
+  background: var(--editor-surface);
+  font-size: 11px;
+}
+
+.colorSwatch {
+  display: inline-block;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--editor-border-subtle);
+  border-radius: 5px;
+}
+
+.contrastBox {
+  margin-top: 17px;
+  padding: 11px;
+  background: var(--editor-surface-muted);
+  border-radius: var(--editor-radius-md);
+  font-size: 11px;
+}
+
+.contrastBox h3 {
+  margin-bottom: 6px;
+}
+
+.contrastRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  color: #60636f;
+  margin-top: 3px;
+}
+
+.contrastRow strong {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.contrastPass {
+  color: #25703b;
+}
+
+.contrastFail {
+  color: #a13e20;
+}
+

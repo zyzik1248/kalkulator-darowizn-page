@@ -1,6 +1,6 @@
-import type { CalculatorColorProperties, CalculatorPreviewProps } from "../types/colorPalette";
+import type { CalculatorColorProperties, ColorsProps } from "../types/colorPalette";
 
-function CalculatorPreview({ colors }: CalculatorPreviewProps) {
+function CalculatorPreview({ colors }: ColorsProps) {
   const calculatorColors: CalculatorColorProperties = {
     "--dc-color-accent": colors.accent,
     "--dc-color-background": colors.background,

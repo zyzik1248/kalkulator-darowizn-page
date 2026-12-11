@@ -27,6 +27,20 @@ export type ColorSettingsProps = {
   onUpdateColor: (key: keyof ColorPalette, value: string) => void;
 };
 
-export type CalculatorPreviewProps = {
+export type QuickPalettesProps = Pick<ColorSettingsProps, "colors" | "onSelectPalette">;
+
+export type ColorsProps = {
   colors: ColorPalette;
+};
+
+export type PaletteModalProps = {
+  onClose: () => void;
+  onSelect: (palette: ColorPalette) => void;
+};
+
+export type ColorModalProps = {
+  field: ColorField;
+  value: string;
+  onClose: () => void;
+  onApply: (value: string) => void;
 };

@@ -1,0 +1,37 @@
+.modal {
+  max-height: calc(100vh - 32px);
+  max-width: calc(100vw - 32px);
+  overflow: auto;
+  margin: auto;
+  border: 0;
+  border-radius: 16px;
+  background: #fff;
+  padding: 26px;
+  color: #1a1b22;
+  box-shadow: 0 12px 48px #0002;
+}
+
+.modal::backdrop {
+  background: #0006;
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 16px;
+}
+
+.modalHeader h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.modalClose {
+  border: 0;
+  background: transparent;
+  padding: 0 3px;
+  font-size: 20px;
+  line-height: 1;
+}

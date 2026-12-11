@@ -1,0 +1,11 @@
+.buttonSecondary {
+  border: 1px solid var(--editor-border-control);
+  border-radius: 11px;
+  background: var(--editor-surface);
+  color: #252631;
+  padding: 8px 15px;
+}
+
+.buttonSecondary:hover {
+  border-color: #8d8a85;
+}
