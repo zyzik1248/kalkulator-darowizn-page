@@ -6,9 +6,10 @@ import LinkButton from "../ui/LinkButton";
 interface FaqQuestionProps {
     question: string
     answer: string
+    maxH?: number
 }
 
-function FaqQuestion({ question, answer }: FaqQuestionProps) {
+function FaqQuestion({ question, answer, maxH = 200 }: FaqQuestionProps) {
     const [open, setOpen] = useState(false)
 
     const handleClick = () => {
@@ -24,7 +25,7 @@ function FaqQuestion({ question, answer }: FaqQuestionProps) {
                     <Minus width={16} className="text-link absolute transition ease-in-out duration-300" style={{ scale: open ? 1 : 0 }} />
                 </div>
             </div>
-            <div className="overflow-hidden transition-all ease-in-out duration-500" style={{ maxHeight: open ? 400 : 0 }}>
+            <div className="overflow-hidden transition-all ease-in-out duration-500" style={{ maxHeight: open ? maxH : 0 }}>
                 <div className="pt-4">
                     <p className="text-15 text-body">{answer}</p>
                 </div>
