@@ -13,6 +13,10 @@
   --color-warning-border: #D99A21;
   --color-soft: #FBE3DE;
   --color-border: #E7E4DB;
+  --color-dark-border: #43434E;
+  --color-dark: #1B1C21;
+  --color-text-dark: #CACAD0;
+  --color-dark-muted: #2A2A32;
   --font-sans: "Geist", sans-serif;
   --font-mono: "IBM Plex Mono", monospace;
   --text-12: 0.75rem;

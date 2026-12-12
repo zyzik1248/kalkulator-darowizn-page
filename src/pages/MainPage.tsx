@@ -1,5 +1,6 @@
 import AdditionalDonationInfo from "../components/mainPage/AdditionalDonationInfo"
 import DonationCostInfo from "../components/mainPage/DonationCostInfo"
+import EmbedInstructions from "../components/mainPage/EmbedInstructions"
 import Header from "../components/mainPage/Header"
 import TaxSettlementInfo from "../components/mainPage/TaxSettlementInfo"
 
@@ -10,6 +11,7 @@ function MainPage() {
             <DonationCostInfo/>
             <TaxSettlementInfo/>
             <AdditionalDonationInfo/>
+            <EmbedInstructions/>
         </>
     )
 }

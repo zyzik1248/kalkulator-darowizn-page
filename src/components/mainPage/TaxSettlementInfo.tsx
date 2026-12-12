@@ -13,7 +13,7 @@ function TaxCard({ prec, theme, type, precSufix, info, desc }: TaxCardProps) {
     return (
         <div className={`${theme === "warning" ? "bg-warning border-warning-border" : "bg-white border-border"} rounded-[20px] border py-4 px-5 flex-1 md:pb-7.5`}>
             <div className="flex justify-between items-center pb-2 md:pb-4">
-                <p className={`text-12 text-mono ${theme === "warning" ? "text-warning-text" : "text-body"}`}>{type}</p>
+                <p className={`text-12 font-mono ${theme === "warning" ? "text-warning-text" : "text-body"}`}>{type}</p>
                 {
                     theme === "warning" ?
                         <p className="text-13 px-2.5 py-1 rounded-full flex gap-1 items-center bg-white text-warning-text"><CircleAlert className="shrink-0" size={15}/>Bez ulgi</p> :
