@@ -2,7 +2,7 @@ import { Link } from "react-router"
 
 function Header() {
     return (
-        <header className="bg-canvas pt-8 px-4 pb-10 md:pt-18 md:pb-22">
+        <header className="bg-canvas pt-26 px-4 pb-10 md:pt-41 md:pb-22">
             <div className="max-w-300 m-auto gap-10 md:flex">
                 <div className="flex flex-col gap-4 md:gap-6">
                     <p className="font-mono text-12 text-red-dark">ULGA ZA DAROWIZNY · 2026</p>

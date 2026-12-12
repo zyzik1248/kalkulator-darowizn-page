@@ -1,3 +1,4 @@
+import Menu from "../components/layout/Menu"
 import AdditionalDonationInfo from "../components/mainPage/AdditionalDonationInfo"
 import ChangesInfo from "../components/mainPage/ChangesInfo"
 import DonationCostInfo from "../components/mainPage/DonationCostInfo"
@@ -10,14 +11,15 @@ import TaxSettlementInfo from "../components/mainPage/TaxSettlementInfo"
 function MainPage() {
     return (
         <>
+            <Menu />
             <Header />
-            <DonationCostInfo/>
-            <TaxSettlementInfo/>
-            <AdditionalDonationInfo/>
-            <EmbedInstructions/>
-            <Faq/>
-            <ChangesInfo/>
-            <RedInfo/>
+            <DonationCostInfo />
+            <TaxSettlementInfo />
+            <AdditionalDonationInfo />
+            <EmbedInstructions />
+            <Faq />
+            <ChangesInfo />
+            <RedInfo />
         </>
     )
 }
