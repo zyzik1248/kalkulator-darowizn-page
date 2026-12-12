@@ -3,7 +3,7 @@ import LinkButton from "../ui/LinkButton"
 
 function ChangesInfo() {
     return (
-        <header className="bg-canvas px-4 pb-14 md:pt-18 md:pb-22">
+        <header className="bg-canvas px-4 pb-14 md:pt-18 md:pb-26">
             <div className="max-w-300 m-auto gap-10 md:flex">
                 <div className="bg-white border border-border rounded-[20px] p-6 w-full items-center md:p-10 md:flex">
                     <div className="flex-1 pb-6">
