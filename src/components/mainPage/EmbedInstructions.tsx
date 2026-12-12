@@ -2,6 +2,7 @@ import { Monitor } from "lucide-react";
 import { Link } from "react-router";
 import { Copy, Check } from "lucide-react";
 import { useState } from "react";
+import LinkButton from "../ui/LinkButton";
 
 function EmbedInstructions() {
     const [isCopy, setIsCopy] = useState(false)
@@ -52,8 +53,8 @@ function EmbedInstructions() {
                         </div>
                     </div>
                     <div className="pt-6 gap-3 md:flex">
-                        <Link className="hidden bg-red rounded-2xl w-full text-white text-15 md:block text-center py-4 px-2 md:max-w-54.25" to={"#"}>Stwórz swój widget ➝</Link>
-                        <Link className="border border-dark-border rounded-2xl w-full text-white text-15 block px-2 text-center py-4 md:max-w-54.25" to={"#"}>Instrukcja wdrożenia</Link>
+                        <LinkButton className="hidden md:block" to="#">Stwórz swój widget ➝</LinkButton>
+                        <LinkButton theme="mute" to="#">Instrukcja wdrożenia</LinkButton>
                     </div>
                 </div>
                 <div className="hidden w-[47.66%] bg-dark-muted p-6 flex-1 rounded-[20px] border border-dark-border md:block">
