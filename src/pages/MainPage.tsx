@@ -1,3 +1,4 @@
+import Footer from "../components/layout/Footer"
 import Menu from "../components/layout/Menu"
 import AdditionalDonationInfo from "../components/mainPage/AdditionalDonationInfo"
 import ChangesInfo from "../components/mainPage/ChangesInfo"
@@ -20,6 +21,7 @@ function MainPage() {
             <Faq />
             <ChangesInfo />
             <RedInfo />
+            <Footer/>
         </>
     )
 }
