@@ -6,13 +6,11 @@ import DonationCostInfo from "../components/mainPage/DonationCostInfo"
 import EmbedInstructions from "../components/mainPage/EmbedInstructions"
 import Faq from "../components/mainPage/Faq"
 import Header from "../components/mainPage/Header"
-import RedInfo from "../components/mainPage/RedInfo"
 import TaxSettlementInfo from "../components/mainPage/TaxSettlementInfo"
 
 function MainPage() {
     return (
         <>
-            <Menu />
             <Header />
             <DonationCostInfo />
             <TaxSettlementInfo />
@@ -20,8 +18,6 @@ function MainPage() {
             <EmbedInstructions />
             <Faq />
             <ChangesInfo />
-            <RedInfo />
-            <Footer/>
         </>
     )
 }
