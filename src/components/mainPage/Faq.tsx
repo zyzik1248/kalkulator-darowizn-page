@@ -2,6 +2,7 @@ import { Plus } from "lucide-react";
 import { Minus } from "lucide-react";
 import { useState } from "react";
 import LinkButton from "../ui/LinkButton";
+import HashComponent from "../layout/HashComponent";
 
 interface FaqQuestionProps {
     question: string
@@ -37,23 +38,25 @@ function FaqQuestion({ question, answer, maxH = 200 }: FaqQuestionProps) {
 
 function Faq() {
     return (
-        <div className="px-4 py-14 gap-10 items-center bg-canvas md:py-26 lg:flex">
-            <div className="max-w-300 m-auto gap-18 md:flex">
-                <div className="w-[32%]">
-                    <h2 className="text-link text-30 font-bold leading-[1.1] pb-6 md:text-44">Najczęstsze pytania</h2>
-                    <p className="text-17 text-body hidden pt-4 pb-6 md:block">Nie znalazłeś odpowiedzi? Napisz do nas - odpowiadamy w ciągu 2 dni roboczych.</p>
-                    <LinkButton className="hidden md:block" to="#" theme="white">Zadaj pytanie</LinkButton>
+        <HashComponent id="faq">
+            <div className="px-4 py-14 gap-10 items-center bg-canvas md:py-26 lg:flex">
+                <div className="max-w-300 m-auto gap-18 md:flex">
+                    <div className="w-[32%]">
+                        <h2 className="text-link text-30 font-bold leading-[1.1] pb-6 md:text-44">Najczęstsze pytania</h2>
+                        <p className="text-17 text-body hidden pt-4 pb-6 md:block">Nie znalazłeś odpowiedzi? Napisz do nas - odpowiadamy w ciągu 2 dni roboczych.</p>
+                        <LinkButton className="hidden md:block" to="" theme="white">Zadaj pytanie</LinkButton>
+                    </div>
+                    <div className="py-7 flex flex-col gap-3 flex-1">
+                        <FaqQuestion answer="Przy darowiźnie pieniężnej - potwierdzenie przelewu na rachunek organizacji. Przy rzeczowej - dokument z jej wartością i oświadczenie obdarowanego o przyjęciu. Przy krwi - zaświadczenie z RCKiK." question="Jakie dokumenty potrzebuję, żeby odliczyć darowiznę?" />
+                        <FaqQuestion answer="Przy darowiźnie pieniężnej - potwierdzenie przelewu na rachunek organizacji. Przy rzeczowej - dokument z jej wartością i oświadczenie obdarowanego o przyjęciu. Przy krwi - zaświadczenie z RCKiK." question="Czy odliczę darowiznę przy podatku liniowym?" />
+                        <FaqQuestion answer="Przy darowiźnie pieniężnej - potwierdzenie przelewu na rachunek organizacji. Przy rzeczowej - dokument z jej wartością i oświadczenie obdarowanego o przyjęciu. Przy krwi - zaświadczenie z RCKiK." question="Co, jeśli przekażę więcej, niż wynosi limit?" />
+                        <FaqQuestion answer="Przy darowiźnie pieniężnej - potwierdzenie przelewu na rachunek organizacji. Przy rzeczowej - dokument z jej wartością i oświadczenie obdarowanego o przyjęciu. Przy krwi - zaświadczenie z RCKiK." question="Do kiedy muszę przekazać darowiznę, żeby odliczyć ją za 2026 rok?" />
+                        <FaqQuestion answer="Przy darowiźnie pieniężnej - potwierdzenie przelewu na rachunek organizacji. Przy rzeczowej - dokument z jej wartością i oświadczenie obdarowanego o przyjęciu. Przy krwi - zaświadczenie z RCKiK." question="Czy kalkulator zapisuje moje dane?" />
+                    </div>
+                    <LinkButton className="md:hidden" to="" theme="white">Zadaj pytanie</LinkButton>
                 </div>
-                <div className="py-7 flex flex-col gap-3 flex-1">
-                    <FaqQuestion answer="Przy darowiźnie pieniężnej - potwierdzenie przelewu na rachunek organizacji. Przy rzeczowej - dokument z jej wartością i oświadczenie obdarowanego o przyjęciu. Przy krwi - zaświadczenie z RCKiK." question="Jakie dokumenty potrzebuję, żeby odliczyć darowiznę?" />
-                    <FaqQuestion answer="Przy darowiźnie pieniężnej - potwierdzenie przelewu na rachunek organizacji. Przy rzeczowej - dokument z jej wartością i oświadczenie obdarowanego o przyjęciu. Przy krwi - zaświadczenie z RCKiK." question="Czy odliczę darowiznę przy podatku liniowym?" />
-                    <FaqQuestion answer="Przy darowiźnie pieniężnej - potwierdzenie przelewu na rachunek organizacji. Przy rzeczowej - dokument z jej wartością i oświadczenie obdarowanego o przyjęciu. Przy krwi - zaświadczenie z RCKiK." question="Co, jeśli przekażę więcej, niż wynosi limit?" />
-                    <FaqQuestion answer="Przy darowiźnie pieniężnej - potwierdzenie przelewu na rachunek organizacji. Przy rzeczowej - dokument z jej wartością i oświadczenie obdarowanego o przyjęciu. Przy krwi - zaświadczenie z RCKiK." question="Do kiedy muszę przekazać darowiznę, żeby odliczyć ją za 2026 rok?" />
-                    <FaqQuestion answer="Przy darowiźnie pieniężnej - potwierdzenie przelewu na rachunek organizacji. Przy rzeczowej - dokument z jej wartością i oświadczenie obdarowanego o przyjęciu. Przy krwi - zaświadczenie z RCKiK." question="Czy kalkulator zapisuje moje dane?" />
-                </div>
-                <LinkButton className="md:hidden" to="#" theme="white">Zadaj pytanie</LinkButton>
             </div>
-        </div>
+        </HashComponent>
     )
 }
 

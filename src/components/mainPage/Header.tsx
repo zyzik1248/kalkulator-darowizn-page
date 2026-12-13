@@ -1,4 +1,6 @@
 import { Link } from "react-router"
+import NavigationLink from "../layout/NavigationLink"
+import { navs } from "../../constants.tsx/navs"
 
 function Header() {
     return (
@@ -14,7 +16,7 @@ function Header() {
                         <li className="text-16 text-link before:content-['✓'] before:mr-2 before:text-ok-text">Nic nie zapisujemy - wynik zostaje na Twoim ekranie</li>
                         <li className="text-16 text-link before:content-['✓'] before:mr-2 before:text-ok-text">PIT (skala, ryczałt, liniowy) i CIT</li>
                     </ul>
-                    <p className="text-link text-15 hidden md:inline">Prowadzisz fundację? <Link className="underline font-semibold" to="/edytor">Wstaw kalkulator na swoją stronę</Link></p>
+                    <p className="text-link text-15 hidden md:inline">Prowadzisz fundację? <NavigationLink className="underline font-semibold" to={navs.organizationSettlement.url}>Wstaw kalkulator na swoją stronę</NavigationLink></p>
                 </div>
                 <div className="pt-4 shrink-0 lg:min-w-160">
                     <div className="shadow-[0px_16px_32px_0px_#00000014] rounded-[28px]">

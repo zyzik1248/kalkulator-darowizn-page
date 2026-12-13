@@ -1,5 +1,6 @@
 import { Link } from "react-router"
 import LinkButton from "../ui/LinkButton"
+import { navs } from "../../constants.tsx/navs"
 
 function ChangesInfo() {
     return (
@@ -11,7 +12,7 @@ function ChangesInfo() {
                         <p className="text-22 text-link font-bold md:text-26">Co się zmieniło w uldze za darowizny?</p>
                         <p className="hidden text-body text-16 md:block">Aktualne limity, stawki ekwiwalentu za krew i terminy - zebrane w jednym miejscu.</p>
                     </div>
-                    <LinkButton to="/przepisy-2026" theme="mute">Czytaj o zmianach ➝</LinkButton>
+                    <LinkButton to={navs.regulations2026.url} theme="mute">Czytaj o zmianach ➝</LinkButton>
                 </div>
             </div>
         </header>

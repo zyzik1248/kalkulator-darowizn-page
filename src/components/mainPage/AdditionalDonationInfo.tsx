@@ -35,8 +35,8 @@ function AdditionalDonationInfo() {
                 <p className="text-17 text-body hidden md:block">Kalkulator uwzględnia też wsparcie niepieniężne - dodasz je w ostatnim kroku, przy kwocie darowizny.</p>
             </div>
             <div className="pt-7 flex flex-col gap-4 flex-1 md:max-w-170">
-                <AdditionalDonationCard name="Darowizna rzeczowa" info="Wartość z dokumentu, z VAT" desc="Przekazujesz sprzęt, żywność lub ubrania? Odliczysz ich wartość wynikającą z dokumentu - z VAT, jeśli go zapłaciłeś." link="#" Icon={Box} />
-                <AdditionalDonationCard name="Krew i osocze" info="Ekwiwalent wg stawek z bieżącego roku" desc="Honorowi dawcy odliczają ekwiwalent za oddaną krew i osocze - wg stawek z bieżącego roku, w ramach limitu 6%." link="#" Icon={Droplet} />
+                <AdditionalDonationCard name="Darowizna rzeczowa" info="Wartość z dokumentu, z VAT" desc="Przekazujesz sprzęt, żywność lub ubrania? Odliczysz ich wartość wynikającą z dokumentu - z VAT, jeśli go zapłaciłeś." link="" Icon={Box} />
+                <AdditionalDonationCard name="Krew i osocze" info="Ekwiwalent wg stawek z bieżącego roku" desc="Honorowi dawcy odliczają ekwiwalent za oddaną krew i osocze - wg stawek z bieżącego roku, w ramach limitu 6%." link="" Icon={Droplet} />
             </div>
         </div>
     )

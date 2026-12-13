@@ -1,4 +1,6 @@
 import { Link } from "react-router"
+import NavigationLink from "./NavigationLink"
+import { navs } from "../../constants.tsx/navs"
 
 function Footer() {
     return (
@@ -12,9 +14,9 @@ function Footer() {
                     <div className="col-start-1 col-row-2 flex flex-col gap-5 md:col-start-2 md:col-row-1">
                         <p className="font-mono text-body text-12">NARZĘDZIE</p>
                         <Link className="text-link text-15 leading-none" to="">Kalkulator</Link>
-                        <Link className="text-link text-15 leading-none" to="">Formy rozliczenia</Link>
-                        <Link className="text-link text-15 leading-none" to="">Przepisy 2026</Link>
-                        <Link className="text-link text-15 leading-none md:hidden" to="">FAQ</Link>
+                        <NavigationLink className="text-link text-15 leading-none" to={navs.paymentMethods.url}>Formy rozliczenia</NavigationLink>
+                        <Link className="text-link text-15 leading-none" to={navs.regulations2026.url}>Przepisy 2026</Link>
+                        <Link className="text-link text-15 leading-none md:hidden" to={navs.faq.url}>FAQ</Link>
                     </div>
                     <div className="col-start-2 col-row-2 flex flex-col gap-5 md:hidden">
                         <p className="font-mono text-body text-12">ORGANIZACJE</p>
@@ -31,7 +33,7 @@ function Footer() {
                     </div>
                     <div className="col-start-2 col-row-2 flex-col gap-5 hidden md:flex md:pt-8 lg:pt-0">
                         <p className="font-mono text-body text-12">INFORMACJE</p>
-                        <Link className="text-link text-15 leading-none" to="">FAQ</Link>
+                        <Link className="text-link text-15 leading-none" to={navs.faq.url}>FAQ</Link>
                         <Link className="text-link text-15 leading-none" to="">Polityka prywatności</Link>
                         <Link className="text-link text-15 leading-none" to="">Deklaracja dostępności</Link>
                     </div>
