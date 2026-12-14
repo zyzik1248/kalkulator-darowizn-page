@@ -54,7 +54,7 @@ function UpcomingProject({ name, title, desc, example, for2026, for2027, result,
 
 function UpcomingChanges2027() {
     return (
-        <div className="px-4 py-14 bg-canvas md:py-22">
+        <div className="px-4 py-14 bg-canvas md:py-26">
             <div className="max-w-300 m-auto">
                 <h2 className="text-link font-bold text-30 pb-4 leading-[1.1] md:text-44">Co szykuje się na 2027 rok</h2>
                 <p className="text-body text-17">Oba projekty są na etapie prac w parlamencie. Opisujemy je w wersji przyjętej przez rząd.</p>
