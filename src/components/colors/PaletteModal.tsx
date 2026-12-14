@@ -5,12 +5,13 @@ import buttonStyles from "../Button.module.css";
 import styles from "./ColorDialogs.module.css";
 
 type PaletteCardProps = {
+  selected: boolean;
   name: string;
   colors: ColorPalette;
   onSelect: (colors: ColorPalette) => void;
 };
 
-function PaletteCard({ name, colors, onSelect }: PaletteCardProps) {
+function PaletteCard({ name, colors, selected, onSelect }: PaletteCardProps) {
   const { accent, background, card, text, border } = colors;
   const swatches = [accent, background, card, text, border];
 
@@ -19,6 +20,7 @@ function PaletteCard({ name, colors, onSelect }: PaletteCardProps) {
       type="button"
       className={styles.paletteCard}
       aria-label={`Wybierz paletę ${name}`}
+      aria-pressed={selected}
       onClick={() => onSelect(colors)}
     >
       <span className={styles.paletteSample} style={{ backgroundColor: background }}>
@@ -29,7 +31,7 @@ function PaletteCard({ name, colors, onSelect }: PaletteCardProps) {
       </span>
       <span className={styles.paletteCardCaption}>
         <strong>{name}</strong>
-        <span>Wybierz →</span>
+        <span>{selected ? "Wybrana" : "Wybierz →"}</span>
       </span>
       <span className={styles.paletteStripes} aria-hidden="true">
         {swatches.map((color, index) => (
@@ -40,7 +42,7 @@ function PaletteCard({ name, colors, onSelect }: PaletteCardProps) {
   );
 }
 
-function PaletteModal({ onClose, onSelect }: PaletteModalProps) {
+function PaletteModal({ selected, onClose, onSelect }: PaletteModalProps) {
   function handleSelect(colors: ColorPalette) {
     onSelect(colors);
     onClose();
@@ -51,7 +53,7 @@ function PaletteModal({ onClose, onSelect }: PaletteModalProps) {
       <p className={styles.modalDescription}>Dziewięć gotowych zestawów. Wybierz paletę, aby zastosować jej kolory.</p>
       <div className={styles.paletteGrid}>
         {paletteEntries.map(({ key, name, colors }) => (
-          <PaletteCard key={key} name={name} colors={colors} onSelect={handleSelect} />
+          <PaletteCard key={key} name={name} colors={colors} selected={key === selected} onSelect={handleSelect} />
         ))}
       </div>
       <p className={styles.modalFootnote}>Kolory możesz później zmienić osobno. Font i kształt elementów pozostają bez zmian.</p>

@@ -1,18 +1,23 @@
 .editorPage {
   --editor-surface: #fff;
   --editor-surface-muted: #f7f6f3;
-  --editor-text-muted: #6e7180;
-  --editor-text-subtle: #777986;
+  --editor-text: #1a1b22;
+  --editor-text-muted: #5a5d6b;
+  --editor-text-subtle: #6e7180;
   --editor-accent: #c62d1f;
-  --editor-border-subtle: #e4e1dd;
-  --editor-border-control: #d5d2cd;
-  --editor-radius-md: 9px;
+  --editor-border-subtle: #e3e1dc;
+  --editor-border-control: #c9c6bf;
+  --editor-radius-md: 11px;
   --editor-gap-sm: 8px;
+  --editor-gap-md: 12px;
 
-  font-family: Arial, sans-serif;
-  color: #1a1b22;
+  display: flex;
+  flex-direction: column;
+  font-family: "Schibsted Grotesk", Arial, sans-serif;
+  color: var(--editor-text);
   background: var(--editor-surface);
   font-size: 14px;
+  line-height: 22px;
   min-height: 100vh;
 }
 
@@ -27,77 +32,96 @@
 }
 
 .editorHeading {
-  padding: 28px 30px 24px;
-  border-bottom: 1px solid #e8e5e0;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--editor-border-subtle);
 }
 
 .editorHeading h1 {
-  font-size: 22px;
-  font-weight: 700;
-  margin: 0 0 6px;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 33px;
+  letter-spacing: -.02em;
+  margin-bottom: var(--editor-gap-sm);
 }
 
 .editorHeading p {
   color: var(--editor-text-muted);
-  font-size: 13px;
-  margin: 0;
 }
 
 .editorWorkspace {
+  flex: 1;
   display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
-  min-height: calc(100vh - 100px);
+  grid-template-columns: 272px minmax(0, 1fr);
 }
 
-/* Calculator preview */
 .previewArea {
-  min-width: 0;
+  container-type: inline-size;
   background: var(--editor-surface-muted);
-  padding: 28px 36px 50px;
+  padding: 32px;
 }
 
 .previewHeading {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 18px;
+  max-width: 968px;
+  min-height: 40px;
+  margin: 0 auto 16px;
+}
+
+.previewHeading span,
+.browserWidth {
+  font: 11px/16px "IBM Plex Mono", monospace;
+  letter-spacing: .08em;
+  color: var(--editor-text-muted);
 }
 
 .previewHeading span {
-  font-size: 10px;
   text-transform: uppercase;
-  letter-spacing: .12em;
-  color: var(--editor-text-subtle);
 }
 
 .previewHeading strong {
   background: var(--editor-surface);
   border-radius: var(--editor-radius-md);
-  padding: 7px 20px;
-  font-size: 12px;
+  padding: 5px 20px;
+  font-weight: 600;
 }
 
 .previewBrowser {
-  border: 1px solid #e2dfda;
-  border-radius: 14px;
+  max-width: 942px;
+  margin: auto;
+  border: 1px solid var(--editor-border-subtle);
+  border-radius: 16px;
   background: var(--editor-surface);
   overflow: hidden;
 }
 
 .browserBar {
-  height: 35px;
+  height: 38px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 0 14px;
-  color: #8b8d98;
-  font-size: 11px;
+  gap: var(--editor-gap-md);
+  padding: 0 12px;
+  color: var(--editor-text-subtle);
+  font-size: 12px;
+  line-height: 18px;
 }
 
 .browserDots {
-  color: #cac7c1;
-  letter-spacing: 1px;
-  font-size: 9px;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-right: 28px;
+  border-radius: 50%;
+  color: var(--editor-border-control);
+  background: currentColor;
+  box-shadow: 14px 0, 28px 0;
+}
+
+.browserWidth {
+  display: none;
+  margin-left: auto;
+  color: inherit;
 }
 
 .previewCanvas {
@@ -105,3 +129,22 @@
   background: var(--editor-surface-muted);
 }
 
+@container (min-width: 942px) {
+  .previewCanvas donation-calculator {
+    zoom: calc(916 / 1240);
+  }
+
+  .browserWidth {
+    display: block;
+  }
+}
+
+@media (max-width: 760px) {
+  .editorWorkspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .previewArea {
+    padding: 16px;
+  }
+}

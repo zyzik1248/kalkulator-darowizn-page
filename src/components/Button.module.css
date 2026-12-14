@@ -1,8 +1,8 @@
 .buttonSecondary {
   border: 1px solid var(--editor-border-control);
-  border-radius: 11px;
+  border-radius: 16px;
   background: var(--editor-surface);
-  color: #252631;
+  color: var(--editor-text);
   padding: 8px 15px;
 }
 

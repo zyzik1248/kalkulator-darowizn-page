@@ -4,34 +4,33 @@
   overflow: auto;
   margin: auto;
   border: 0;
-  border-radius: 16px;
-  background: #fff;
-  padding: 26px;
-  color: #1a1b22;
-  box-shadow: 0 12px 48px #0002;
+  border-radius: 20px;
+  background: var(--editor-surface);
+  padding: clamp(16px, 4vw, 32px);
+  color: var(--editor-text);
 }
 
 .modal::backdrop {
-  background: #0006;
+  background: rgb(26 27 34 / 36%);
 }
 
 .modalHeader {
   display: flex;
   justify-content: space-between;
-  align-items: start;
+  align-items: center;
   gap: 16px;
 }
 
 .modalHeader h2 {
-  margin: 0;
-  font-size: 17px;
-  font-weight: 700;
+  font-size: 22px;
+  line-height: 28px;
+  letter-spacing: -.02em;
+  font-weight: 600;
 }
 
 .modalClose {
-  border: 0;
-  background: transparent;
-  padding: 0 3px;
-  font-size: 20px;
-  line-height: 1;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  font-size: 15px;
 }

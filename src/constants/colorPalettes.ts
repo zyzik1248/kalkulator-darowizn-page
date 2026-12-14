@@ -4,7 +4,7 @@ export const colorPalettes = {
   classic: { accent: "#C62D1F", background: "#F7F6F3", card: "#FFFFFF", text: "#1A1B22", border: "#C9C6BF" },
   forest: { accent: "#1B6B3D", background: "#F7F6F3", card: "#FFFFFF", text: "#1A1B22", border: "#C9C6BF" },
   graphite: { accent: "#1A1B22", background: "#F7F6F3", card: "#FFFFFF", text: "#1A1B22", border: "#C9C6BF" },
-  ocean: { accent: "#17688F", background: "#EDF5F9", card: "#FFFFFF", text: "#16384A", border: "#A8C3CF" },
+  ocean: { accent: "#176B8F", background: "#EDF5F9", card: "#FFFFFF", text: "#16384A", border: "#A8C3CF" },
   lavender: { accent: "#6E48A6", background: "#F4F0FA", card: "#FFFFFF", text: "#312342", border: "#C6B7DC" },
   raspberry: { accent: "#A72F5A", background: "#FBEFF3", card: "#FFFFFF", text: "#422330", border: "#DAB7C5" },
   honey: { accent: "#8A5B0A", background: "#FBF5E8", card: "#FFFEFA", text: "#3F3017", border: "#D5C39B" },

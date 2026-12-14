@@ -4,15 +4,16 @@ import styles from "../ColorSettings.module.css";
 
 export default function ContrastSummary({ colors }: ColorsProps) {
   const contrasts = [
-    { label: "Tekst przycisku", ratio: contrastRatio("#FFFFFF", colors.accent) },
-    { label: "Tekst na karcie", ratio: contrastRatio(colors.text, colors.card) },
-    { label: "Tekst na tle", ratio: contrastRatio(colors.text, colors.background) },
+    { label: "Tekst przycisku", text: "#FFFFFF", background: colors.accent },
+    { label: "Tekst na karcie", text: colors.text, background: colors.card },
+    { label: "Tekst pomocniczy", text: "#5A5D6B", background: colors.background },
   ];
 
   return (
     <section className={styles.contrastBox} aria-label="Kontrast tekstu">
       <h3>Kontrast tekstu · AA</h3>
-      {contrasts.map(({ label, ratio }) => {
+      {contrasts.map(({ label, text, background }) => {
+        const ratio = contrastRatio(text, background);
         const meetsThreshold = ratio >= MIN_TEXT_CONTRAST;
         const formattedRatio = ratio.toFixed(2).replace(".", ",");
 
@@ -25,6 +26,12 @@ export default function ContrastSummary({ colors }: ColorsProps) {
           </div>
         );
       })}
+      <details>
+        <summary>Sprawdź szczegóły →</summary>
+        {contrasts.map(({ label, text, background }) => (
+          <p key={label}>{label}<br />{text} na {background}</p>
+        ))}
+      </details>
     </section>
   );
 }

@@ -1,23 +1,26 @@
 import { useState } from "react";
-// Load the panel styles before the dialogs so their heading styles take precedence.
-import styles from "./ColorSettings.module.css";
 import { colorFields } from "../constants/colorFields";
+import { paletteEntries } from "../constants/colorPalettes";
 import ColorModal from "./colors/ColorModal";
 import ContrastSummary from "./colors/ContrastSummary";
 import PaletteModal from "./colors/PaletteModal";
 import QuickPalettes from "./colors/QuickPalettes";
 import type { ColorField, ColorSettingsProps } from "../types/colorPalette";
 import buttonStyles from "./Button.module.css";
+import styles from "./ColorSettings.module.css";
 
 function ColorSettings({ colors, onSelectPalette, onUpdateColor }: ColorSettingsProps) {
   const [isPaletteOpen, setPaletteOpen] = useState(false);
   const [editingField, setEditingField] = useState<ColorField | null>(null);
+  const selectedPalette = paletteEntries.find(({ colors: palette }) =>
+    colorFields.every(({ key }) => palette[key] === colors[key].toUpperCase()),
+  );
 
   return (
     <aside className={styles.colorSettings} aria-label="Ustawienia kolorów">
       <h2>Motyw i typografia</h2>
       <h3>Paleta kolorów</h3>
-      <QuickPalettes colors={colors} onSelectPalette={onSelectPalette} />
+      <QuickPalettes selected={selectedPalette?.key} onSelectPalette={onSelectPalette} />
       <button
         type="button"
         className={`${buttonStyles.buttonSecondary} ${styles.showPalettes}`}
@@ -30,24 +33,25 @@ function ColorSettings({ colors, onSelectPalette, onUpdateColor }: ColorSettings
           const value = colors[field.key];
 
           return (
-            <div className={styles.colorRow} key={field.key}>
+            <button
+              type="button"
+              key={field.key}
+              className={styles.colorRow}
+              aria-label={`${field.label}: ${value}. Zmień kolor`}
+              onClick={() => setEditingField(field)}
+            >
               <span>{field.label}</span>
-              <button
-                type="button"
-                className={styles.colorValue}
-                aria-label={`${field.label}: ${value}. Zmień kolor`}
-                onClick={() => setEditingField(field)}
-              >
+              <span className={styles.colorValue}>
                 <span className={styles.colorSwatch} style={{ backgroundColor: value }} aria-hidden="true" />
                 {value}
-              </button>
-            </div>
+              </span>
+            </button>
           );
         })}
       </div>
       <ContrastSummary colors={colors} />
       {isPaletteOpen && (
-        <PaletteModal onClose={() => setPaletteOpen(false)} onSelect={onSelectPalette} />
+        <PaletteModal selected={selectedPalette?.key} onClose={() => setPaletteOpen(false)} onSelect={onSelectPalette} />
       )}
       {editingField && (
         <ColorModal

@@ -1,69 +1,63 @@
 .colorSettings {
-  padding: 25px 20px;
+  padding: 24px;
   background: var(--editor-surface);
 }
 
-.colorSettings h2,
-.colorSettings h3 {
-  font-weight: 700;
-  margin: 0;
+.colorSettings > h2 {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  margin-bottom: 16px;
 }
 
-.colorSettings h2 {
-  font-size: 15px;
-  margin-bottom: 20px;
-}
-
-.colorSettings h3 {
-  font-size: 13px;
-  margin-bottom: 10px;
+.colorSettings > h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: var(--editor-gap-md);
 }
 
 .quickPalettes {
   display: flex;
-  gap: 7px;
+  gap: var(--editor-gap-sm);
 }
 
 .quickPalette {
-  width: 61px;
-  border: 1px solid #e3e1dc;
+  width: 69px;
+  height: 62px;
+  box-shadow: inset 0 0 0 1px var(--editor-border-subtle);
   border-radius: var(--editor-radius-md);
   background: var(--editor-surface);
-  padding: 6px;
+  padding: 0 8px;
   color: var(--editor-text-muted);
   font-size: 10px;
+  line-height: 18px;
 }
 
 .quickPalette.selected {
-  border-color: var(--editor-accent);
-  color: var(--editor-accent);
+  background: var(--editor-surface-muted);
 }
 
 .quickSwatches {
   display: flex;
-  margin-bottom: 7px;
+  margin-bottom: var(--editor-gap-sm);
 }
 
 .quickSwatches i {
-  width: 33.333%;
-  height: 20px;
-}
-
-.colorValue:hover {
-  border-color: #8d8a85;
+  flex: 1;
+  height: 22px;
 }
 
 .colorSettings .showPalettes {
   width: 100%;
-  margin-top: 10px;
-  border-radius: 999px;
-  font-size: 12px;
+  margin: var(--editor-gap-md) 0;
+  padding: 6px 24px;
+  font-size: 13px;
+  line-height: 18px;
 }
 
 .colorRows {
-  margin-top: 13px;
   display: grid;
-  gap: 9px;
+  gap: 4px;
 }
 
 .colorRow {
@@ -71,60 +65,80 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--editor-gap-sm);
-  font-size: 12px;
+  min-height: 42px;
+  font-size: 13px;
+  line-height: 19px;
 }
 
 .colorValue {
   display: flex;
   align-items: center;
-  gap: 7px;
-  border: 1px solid #ddd9d4;
+  gap: var(--editor-gap-sm);
+  border: 1px solid var(--editor-border-control);
   border-radius: var(--editor-radius-md);
-  padding: 5px 8px;
-  width: 112px;
+  padding: 7px;
+  width: 122px;
   background: var(--editor-surface);
-  font-size: 11px;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.colorRow:hover .colorValue {
+  border-color: #8d8a85;
+}
+
+.quickPalette:hover {
+  box-shadow: inset 0 0 0 1px #8d8a85;
 }
 
 .colorSwatch {
-  display: inline-block;
   flex: none;
   width: 20px;
   height: 20px;
-  border: 1px solid var(--editor-border-subtle);
   border-radius: 5px;
 }
 
 .contrastBox {
-  margin-top: 17px;
-  padding: 11px;
+  margin-top: var(--editor-gap-md);
+  padding: 8px;
   background: var(--editor-surface-muted);
   border-radius: var(--editor-radius-md);
-  font-size: 11px;
+  font-size: 12px;
+  line-height: 18px;
 }
 
 .contrastBox h3 {
-  margin-bottom: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
 }
 
 .contrastRow {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 122px 1fr;
+  align-items: center;
+  min-height: 20px;
   gap: 4px;
-  color: #60636f;
-  margin-top: 3px;
+  color: var(--editor-text-muted);
 }
 
 .contrastRow strong {
-  font-weight: 500;
-  white-space: nowrap;
+  font-weight: 400;
 }
 
 .contrastPass {
-  color: #25703b;
+  color: #1b6b3d;
 }
 
 .contrastFail {
   color: #a13e20;
 }
 
+.contrastBox summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.contrastBox details p {
+  margin-top: var(--editor-gap-sm);
+}

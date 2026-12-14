@@ -27,13 +27,17 @@ export type ColorSettingsProps = {
   onUpdateColor: (key: keyof ColorPalette, value: string) => void;
 };
 
-export type QuickPalettesProps = Pick<ColorSettingsProps, "colors" | "onSelectPalette">;
+export type QuickPalettesProps = {
+  selected?: string;
+  onSelectPalette: (palette: ColorPalette) => void;
+};
 
 export type ColorsProps = {
   colors: ColorPalette;
 };
 
 export type PaletteModalProps = {
+  selected?: string;
   onClose: () => void;
   onSelect: (palette: ColorPalette) => void;
 };
