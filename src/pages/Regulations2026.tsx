@@ -1,4 +1,5 @@
 import HeaderChanges from "../components/regulationsPage/HeaderChanges"
+import UpcomingChanges2027 from "../components/regulationsPage/UpcomingChanges2027"
 import YearComparison from "../components/regulationsPage/YearComparison"
 
 function Regulations2026() {
@@ -6,6 +7,7 @@ function Regulations2026() {
         <>
             <HeaderChanges />
             <YearComparison />
+            <UpcomingChanges2027/>
         </>
     )
 }

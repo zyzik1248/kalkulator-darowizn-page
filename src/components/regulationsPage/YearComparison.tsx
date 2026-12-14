@@ -34,7 +34,7 @@ function YearComparison() {
     return (
         <div className="px-4 py-14 md:py-26">
             <div className="max-w-300 m-auto">
-                <h2 className="text-30 text-link font-bold pb-4">Porównanie: 2026 i 2027</h2>
+                <h2 className="text-30 text-link font-bold pb-4 leading-[1.1]">Porównanie: 2026 i 2027</h2>
                 <p className="text-17 text-body md:max-w-180">Na czerwono to, co ma się zmienić. Wszystko inne zostaje bez zmian także w projektach na 2027 rok.</p>
                 <div className="py-7 md:py-12">
                     <YearComparisonHeader />
