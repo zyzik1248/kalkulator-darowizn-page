@@ -98,10 +98,6 @@ function useEditorDraft() {
   }
 
   function applyCustomFont(upload: CustomFontUpload, faces: FontFace[]) {
-    if (faces.length === 2) {
-      faces[0].weight = "400";
-      faces[1].weight = "600";
-    }
     faces.forEach((face) => document.fonts.add(face));
     activeFaces.current.forEach((face) => document.fonts.delete(face));
     activeFaces.current = faces;
@@ -112,7 +108,16 @@ function useEditorDraft() {
     if (storage.current) setRestoreMessage("");
   }
 
-  return { draft, isReady, restoreMessage, saveMessage, updateDraft, applyCustomFont };
+  function removeCustomFont() {
+    activeFaces.current.forEach((face) => document.fonts.delete(face));
+    activeFaces.current = [];
+    updateDraft((previous) => ({
+      customFont: undefined,
+      typography: { ...previous.typography, font: defaultTypography.font },
+    }));
+  }
+
+  return { draft, isReady, restoreMessage, saveMessage, updateDraft, applyCustomFont, removeCustomFont };
 }
 
 export default useEditorDraft;

@@ -1,56 +1,15 @@
 import { useId, useState } from "react";
 import ColorModal from "./colors/ColorModal";
-import PixelInput from "./PixelInput";
+import PixelField from "./PixelField";
 import type { ButtonAppearance } from "../types/buttonAppearance";
 import styles from "./ButtonSettings.module.css";
-import panelStyles from "./WidgetSizeSettings.module.css";
+import panelStyles from "./Settings.module.css";
 
 const buttonVariants = [
   { value: "filled", label: "Pełny" },
   { value: "outline", label: "Obrys" },
 ] as const;
 type ColorField = { key: "fill" | "text"; label: string };
-
-type PixelFieldProps = {
-  label: string;
-  value: number;
-  min: number;
-  max: number;
-  onChange: (value: number) => void;
-};
-
-function PixelField({ label, value, min, max, onChange }: PixelFieldProps) {
-  const id = useId();
-  const [draft, setDraft] = useState(String(value));
-  const isValid = (input: string) => /^\d+$/.test(input) && Number(input) >= min && Number(input) <= max;
-
-  function update(input: string) {
-    setDraft(input);
-    if (isValid(input)) onChange(Number(input));
-  }
-
-  return (
-    <div className={styles.pixelField}>
-      <label className={panelStyles.widthLabel} htmlFor={id}>{label}</label>
-      <div className={panelStyles.widthField}>
-        <PixelInput
-          id={id}
-          draft={draft}
-          appliedValue={value}
-          min={min}
-          max={max}
-          aria-invalid={!isValid(draft)}
-          aria-describedby={`${id}-error`}
-          onDraftChange={update}
-        />
-        <span aria-hidden="true">px</span>
-      </div>
-      <p id={`${id}-error`} className={panelStyles.error} aria-live="polite">
-        {!isValid(draft) && `Wpisz liczbę całkowitą od ${min} do ${max} px.`}
-      </p>
-    </div>
-  );
-}
 
 type Props = {
   appearance: ButtonAppearance;
@@ -71,7 +30,7 @@ function ButtonSettings({ appearance, fill, text, onChange, onVariantChange }: P
   const colors = { fill, text };
 
   return (
-    <details className={`${panelStyles.section} ${styles.section}`}>
+    <details className={panelStyles.dividedSection}>
       <summary>Przyciski</summary>
       <fieldset className={styles.variants} aria-label="Styl przycisku">
         {buttonVariants.map(({ value, label }) => (
@@ -95,23 +54,25 @@ function ButtonSettings({ appearance, fill, text, onChange, onVariantChange }: P
           </button>
         </div>
       ))}
-      {isOutline && (
+      <div className={styles.dimensions}>
+        {isOutline && (
+          <PixelField
+            label="Grubość obrysu"
+            value={appearance.outlineWidth ?? 2}
+            min={1}
+            max={8}
+            onChange={(outlineWidth) => onChange({ ...appearance, outlineWidth })}
+          />
+        )}
         <PixelField
-          label="Grubość obrysu"
-          value={appearance.outlineWidth ?? 2}
-          min={1}
-          max={8}
-          onChange={(outlineWidth) => onChange({ ...appearance, outlineWidth })}
+          key={appearance.variant}
+          label="Zaokrąglenie"
+          value={appearance.radius}
+          min={0}
+          max={48}
+          onChange={(radius) => onChange({ ...appearance, radius })}
         />
-      )}
-      <PixelField
-        key={appearance.variant}
-        label="Zaokrąglenie"
-        value={appearance.radius}
-        min={0}
-        max={48}
-        onChange={(radius) => onChange({ ...appearance, radius })}
-      />
+      </div>
       {colorField && (
         <ColorModal
           label={colorField.label}

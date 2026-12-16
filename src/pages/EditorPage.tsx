@@ -8,7 +8,7 @@ import useEditorDraft from "../hooks/useEditorDraft";
 import styles from "./EditorPage.module.css";
 
 function EditorPage() {
-  const { draft, isReady, restoreMessage, saveMessage, updateDraft, applyCustomFont } = useEditorDraft();
+  const { draft, isReady, restoreMessage, saveMessage, updateDraft, applyCustomFont, removeCustomFont } = useEditorDraft();
   const { colors, typography, customFont, widgetSize, customWidth, buttonVariant, buttonStyles, previewDevice } = draft;
   const widgetWidth = getWidgetWidth(widgetSize, customWidth);
   const buttons = buttonStyles[buttonVariant];
@@ -38,9 +38,10 @@ function EditorPage() {
           />
           <TypographySettings
             typography={typography}
-            customFont={customFont?.font}
+            customFont={customFont}
             onChange={(typography) => updateDraft({ typography })}
             onApplyCustomFont={applyCustomFont}
+            onRemoveCustomFont={removeCustomFont}
           />
         </aside>
         <CalculatorPreview

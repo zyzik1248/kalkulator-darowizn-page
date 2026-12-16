@@ -1,35 +1,3 @@
-.section {
-  margin-top: 16px;
-}
-
-.section summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  list-style: none;
-}
-
-.section summary::-webkit-details-marker {
-  display: none;
-}
-
-.section summary::after {
-  content: "";
-  width: 7px;
-  height: 7px;
-  margin-inline-end: 4px;
-  border: solid currentColor;
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg);
-}
-
-.section[open] summary::after {
-  transform: rotate(225deg);
-}
-
 .options {
   display: grid;
   gap: var(--editor-gap-sm);
@@ -37,26 +5,15 @@
   margin: 12px 0;
 }
 
-.options legend,
-.widthLabel {
-  display: block;
-  margin-bottom: 8px;
-  color: var(--editor-text-muted);
-}
-
-.option,
-.widthField input {
-  min-height: 44px;
-  border: 1px solid var(--editor-border-control);
-  border-radius: var(--editor-radius-md);
-}
-
 .option {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 8px;
+  min-height: 44px;
   padding: 8px 12px;
+  border: 1px solid var(--editor-border-control);
+  border-radius: var(--editor-radius-md);
   cursor: pointer;
 }
 
@@ -80,54 +37,6 @@
   letter-spacing: .06em;
 }
 
-.widthField {
-  position: relative;
-}
-
-.widthField input {
-  width: 100%;
-  padding: 8px 36px 8px 12px;
-}
-
-.widthField input:disabled {
-  color: var(--editor-text-subtle);
-  background: var(--editor-surface-muted);
-}
-
-.widthField input[aria-invalid="true"] {
-  border-color: var(--editor-accent);
-}
-
-.widthField span {
-  position: absolute;
-  inset-inline-end: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--editor-text-subtle);
-  pointer-events: none;
-}
-
-.help,
-.error,
-.compact p {
-  font-size: 13px;
-  line-height: 18px;
-}
-
-.help,
-.compact p {
-  color: var(--editor-text-muted);
-}
-
-.help,
-.error:not(:empty) {
-  margin-top: 8px;
-}
-
-.error {
-  color: var(--editor-accent);
-}
-
 .compact {
   margin-top: 12px;
   padding: 12px;
@@ -138,4 +47,10 @@
 .compact h3 {
   margin-bottom: 4px;
   font-weight: 600;
+}
+
+.compact p {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--editor-text-muted);
 }

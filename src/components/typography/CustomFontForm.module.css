@@ -1,0 +1,95 @@
+.fontNotice {
+  padding: 12px;
+  border-radius: var(--editor-radius-md);
+  background: #e6f2e9;
+  color: #17653b;
+  overflow-wrap: anywhere;
+}
+
+.fontNotice p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.uploadName {
+  display: grid;
+  gap: var(--editor-gap-sm);
+  font-weight: 600;
+}
+
+.uploadName input {
+  font-weight: 400;
+}
+
+.dropZone {
+  display: grid;
+  padding: 16px;
+  border: 1px solid var(--editor-border-subtle);
+  border-radius: var(--editor-radius-md);
+  background: var(--editor-surface-muted);
+}
+
+.dropZone > p,
+.dropZone > button,
+.dropZone > [role]:not(:empty) {
+  margin-top: var(--editor-gap-sm);
+}
+
+.fileList {
+  margin: 0;
+  padding-inline-start: 1.2em;
+  overflow-wrap: anywhere;
+}
+
+.uploadError {
+  color: var(--editor-accent);
+  overflow-wrap: anywhere;
+}
+
+.permission {
+  display: flex;
+  align-items: center;
+  gap: var(--editor-gap-sm);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.permission input {
+  appearance: none;
+  flex: none;
+  width: 32px;
+  height: 20px;
+  margin: 0;
+  padding: 2px;
+  border: 1px solid var(--editor-text-muted);
+  border-radius: 20px;
+  background: var(--editor-text-muted);
+}
+
+.permission input::before {
+  content: "";
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: white;
+}
+
+.permission input:checked {
+  background: var(--editor-accent);
+  border-color: var(--editor-accent);
+}
+
+.permission input:checked::before {
+  margin-inline-start: auto;
+}
+
+.uploadActions {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--editor-gap-sm);
+}
+
+.uploadActions > :only-child {
+  grid-column: 1 / -1;
+}

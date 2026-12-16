@@ -2,7 +2,7 @@ import { useEffect, useId, useRef } from "react";
 import type { ModalProps } from "../types/modal";
 import styles from "./Modal.module.css";
 
-function Modal({ title, onClose, children, className = "" }: ModalProps) {
+function Modal({ title, onClose, children, className = "", initialFocus }: ModalProps) {
   const titleId = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const returnFocusRef = useRef<HTMLElement | null>(null);
@@ -14,11 +14,12 @@ function Modal({ title, onClose, children, className = "" }: ModalProps) {
       returnFocusRef.current = document.activeElement;
     }
     dialog.showModal();
+    initialFocus?.current?.focus();
     return () => {
       dialog.close();
       returnFocusRef.current?.focus();
     };
-  }, []);
+  }, [initialFocus]);
 
   return (
     <dialog ref={dialogRef} className={`${styles.modal} ${className}`} aria-labelledby={titleId}
