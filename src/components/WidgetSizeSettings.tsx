@@ -72,7 +72,10 @@ function WidgetSizeSettings({ size, width, customWidth, onSelect, onWidthChange 
       </p>
       <div className={styles.compact}>
         <h3>Układ kompaktowy</h3>
-        <p>Poniżej {compactWidgetBreakpoint} px pytania są jedno pod drugim, a wynik w panelu na dole - tak jak na telefonie.</p>
+        <p>
+          Poniżej {compactWidgetBreakpoint} px wynik pojawia się pod pytaniami. Przy większym tekście
+          kalkulator może przełączyć się na ten układ także w szerszej kolumnie.
+        </p>
       </div>
     </details>
   );
