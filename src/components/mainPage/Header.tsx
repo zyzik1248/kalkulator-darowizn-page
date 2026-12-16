@@ -8,7 +8,7 @@ function Header() {
             <div className="max-w-300 m-auto gap-10 md:flex">
                 <div className="flex flex-col gap-4 md:gap-6">
                     <p className="font-mono text-12 text-red-dark">ULGA ZA DAROWIZNY · 2026</p>
-                    <h1 className="text-link font-bold text-36 leading-[1.1] md:text-60">Pomagaj więcej. Sprawdź, ile naprawdę kosztuje darowizna.</h1>
+                    <h1 className="text-link font-bold text-36 leading-[1.1] md:text-48 lg:text-60">Pomagaj więcej. Sprawdź, ile naprawdę kosztuje darowizna.</h1>
                     <p className="text-16 text-body md:hidden">Cztery pytania. Bezpłatnie, bez logowania, nic nie zapisujemy.</p>
                     <p className="text-17 text-body hidden md:block">Odpowiedz na cztery pytania, a policzymy Twój limit odliczenia i pokażemy, jaką część darowizny pokryje niższy podatek.</p>
                     <ul className="flex-col gap-2 hidden md:flex">

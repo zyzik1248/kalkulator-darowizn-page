@@ -1,6 +1,3 @@
-import Footer from "../components/layout/Footer"
-import Menu from "../components/layout/Menu"
-import AdditionalDonationInfo from "../components/mainPage/AdditionalDonationInfo"
 import ChangesInfo from "../components/mainPage/ChangesInfo"
 import DonationCostInfo from "../components/mainPage/DonationCostInfo"
 import EmbedInstructions from "../components/mainPage/EmbedInstructions"
@@ -14,7 +11,6 @@ function MainPage() {
             <Header />
             <DonationCostInfo />
             <TaxSettlementInfo />
-            <AdditionalDonationInfo />
             <EmbedInstructions />
             <Faq />
             <ChangesInfo />

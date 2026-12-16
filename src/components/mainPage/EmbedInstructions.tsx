@@ -1,5 +1,4 @@
 import { Monitor } from "lucide-react";
-import { Link } from "react-router";
 import { Copy, Check } from "lucide-react";
 import { useState } from "react";
 import LinkButton from "../ui/LinkButton";
