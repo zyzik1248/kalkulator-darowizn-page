@@ -1,13 +1,12 @@
-import { createBrowserRouter } from "react-router";
-import { RouterProvider } from "react-router/dom";
-import MainPage from "./pages/MainPage";
+import { createBrowserRouter, createHashRouter, RouterProvider } from "react-router";
 import EditorPage from "./pages/EditorPage";
 import { navs } from "./constants.tsx/navs";
-import Layout from "./components/layout/Layout";
+import { Layout } from "lucide-react";
+import MainPage from "./pages/MainPage";
 import Regulations2026 from "./pages/Regulations2026";
 
 function App() {
-  const router = createBrowserRouter([
+  const routes = [
     {
       element: <Layout />,
       children: [
@@ -25,11 +24,13 @@ function App() {
       path: navs.editor.url,
       element: <EditorPage />,
     },
-  ])
+  ];
 
-  return (
-    <RouterProvider router={router} />
-  )
+  const router = import.meta.env.VITE_GITHUB_PAGES
+    ? createHashRouter(routes)
+    : createBrowserRouter(routes);
+
+  return <RouterProvider router={router} />;
 }
 
-export default App
+export default App;
