@@ -1,14 +1,11 @@
-import { defineConfig } from 'vite';
-import react, { reactCompilerPreset } from '@vitejs/plugin-react';
-import babel from '@rolldown/plugin-babel'
-import tailwindcss from '@tailwindcss/vite';
+import { defineConfig, mergeConfig } from 'vite';
+import { sharedConfig } from './vite.shared.ts';
 
-export default defineConfig({
-  plugins: [
-    react(),
-    tailwindcss(),
-    babel({ presets: [reactCompilerPreset()] })
-  ],
-
-  base: "/kalkulator-darowizn-page/",
-});
+export default defineConfig(
+  mergeConfig(sharedConfig, {
+    server: {
+      host: true,
+    },
+    base: "/kalkulator-darowizn-page/",
+  }),
+);

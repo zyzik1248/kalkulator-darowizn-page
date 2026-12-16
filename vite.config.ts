@@ -1,16 +1,10 @@
-import react, { reactCompilerPreset } from '@vitejs/plugin-react'
-import babel from '@rolldown/plugin-babel'
-import { defineConfig } from 'vite'
-import tailwindcss from '@tailwindcss/vite'
+import { defineConfig, mergeConfig } from 'vite';
+import { sharedConfig } from './vite.shared.ts';
 
-// https://vite.dev/config/
-export default defineConfig({
-  server: {
-    host: true
-  },
-  plugins: [
-    react(),
-    tailwindcss(),
-    babel({ presets: [reactCompilerPreset()] })
-  ],
-})
+export default defineConfig(
+  mergeConfig(sharedConfig, {
+    server: {
+      host: true,
+    },
+  }),
+);
