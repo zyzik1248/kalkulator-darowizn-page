@@ -31,6 +31,13 @@
   border: solid currentColor;
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
+  flex: none;
+}
+
+.fontTrigger span,
+.customFontCard {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .sizes {
@@ -89,6 +96,151 @@
 
 .fontCard small {
   color: var(--editor-text-muted);
+}
+
+.customFontCard {
+  width: 100%;
+  margin-top: var(--editor-gap-sm);
+}
+
+.uploadPrompt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--editor-gap-md);
+  margin-top: 20px;
+  padding: 12px;
+  background: var(--editor-surface-muted);
+}
+
+.uploadPrompt p,
+.dropZone p {
+  color: var(--editor-text-muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+.secondaryButton,
+.applyButton {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--editor-border-control);
+  border-radius: var(--editor-radius-md);
+}
+
+.uploadPrompt .secondaryButton {
+  min-width: min(100%, 210px);
+}
+
+.secondaryButton:hover {
+  background: var(--editor-surface-muted);
+  border-color: var(--editor-text-muted);
+}
+
+.uploadModal {
+  width: 560px;
+}
+
+.uploadForm {
+  display: grid;
+  gap: 16px;
+}
+
+.uploadIntro {
+  margin: 0;
+  color: var(--editor-text-muted);
+}
+
+.uploadName {
+  display: grid;
+  gap: var(--editor-gap-sm);
+  font-weight: 600;
+}
+
+.uploadName input {
+  font-weight: 400;
+}
+
+.dropZone {
+  display: grid;
+  padding: 16px;
+  border: 1px solid var(--editor-border-subtle);
+  border-radius: var(--editor-radius-md);
+  background: var(--editor-surface-muted);
+}
+
+.dropZone > p,
+.dropZone > button,
+.dropZone > [role]:not(:empty) {
+  margin-top: var(--editor-gap-sm);
+}
+
+.fileList {
+  margin: 0;
+  padding-inline-start: 1.2em;
+  overflow-wrap: anywhere;
+}
+
+.uploadError {
+  color: var(--editor-accent);
+  overflow-wrap: anywhere;
+}
+
+.permission {
+  display: flex;
+  align-items: center;
+  gap: var(--editor-gap-sm);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.permission input {
+  appearance: none;
+  flex: none;
+  width: 32px;
+  height: 20px;
+  margin: 0;
+  padding: 2px;
+  border: 1px solid var(--editor-text-muted);
+  border-radius: 20px;
+  background: var(--editor-text-muted);
+}
+
+.permission input::before {
+  content: "";
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: white;
+}
+
+.permission input:checked {
+  background: var(--editor-accent);
+  border-color: var(--editor-accent);
+}
+
+.permission input:checked::before {
+  margin-inline-start: auto;
+}
+
+.uploadActions {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--editor-gap-sm);
+}
+
+.applyButton {
+  color: white;
+  border-color: var(--editor-accent);
+  background: var(--editor-accent);
+  font-weight: 600;
+}
+
+.applyButton:disabled {
+  opacity: .5;
+  cursor: default;
 }
 
 @media (max-width: 560px) {

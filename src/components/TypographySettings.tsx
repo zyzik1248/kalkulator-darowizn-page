@@ -1,7 +1,8 @@
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { fontFamily, presetFonts, presetFontsUrl } from "../constants/typography";
+import CustomFontForm from "./CustomFontForm";
 import Modal from "./Modal";
-import type { Typography } from "../constants/typography";
+import type { CustomFont, Typography } from "../constants/typography";
 import styles from "./TypographySettings.module.css";
 import panelStyles from "./WidgetSizeSettings.module.css";
 
@@ -16,12 +17,36 @@ const sizeFields = [
 ] as const;
 
 function TypographySettings({ typography, onChange }: Props) {
-  const [isFontModalOpen, setFontModalOpen] = useState(false);
+  const [fontModal, setFontModal] = useState<"presets" | "upload" | null>(null);
+  const [customFont, setCustomFont] = useState<CustomFont | null>(null);
+  const customFaces = useRef<FontFace[]>([]);
   const [sizeDrafts, setSizeDrafts] = useState({
     textSize: String(typography.textSize),
     headingSize: String(typography.headingSize),
   });
   const id = useId();
+  const font = typography.font;
+
+  useEffect(() => () => {
+    customFaces.current.forEach((face) => document.fonts.delete(face));
+  }, []);
+
+  function selectFont(font: Typography["font"]) {
+    onChange({ ...typography, font });
+    setFontModal(null);
+  }
+
+  function applyCustomFont(font: CustomFont, faces: FontFace[]) {
+    if (faces.length === 2) {
+      faces[0].weight = "400";
+      faces[1].weight = "600";
+    }
+    faces.forEach((face) => document.fonts.add(face));
+    customFaces.current.forEach((face) => document.fonts.delete(face));
+    customFaces.current = faces;
+    setCustomFont(font);
+    selectFont(font);
+  }
 
   return (
     <details className={`${panelStyles.section} ${styles.section}`} open>
@@ -33,9 +58,9 @@ function TypographySettings({ typography, onChange }: Props) {
         type="button"
         aria-haspopup="dialog"
         aria-labelledby={`${id}-font-label ${id}-font-value`}
-        onClick={() => setFontModalOpen(true)}
+        onClick={() => setFontModal("presets")}
       >
-        <span id={`${id}-font-value`}>{typography.font}</span>
+        <span id={`${id}-font-value`}>{typeof font === "string" ? font : font.name}</span>
       </button>
       <div className={styles.sizes}>
         {sizeFields.map(({ key, label, min, max }) => {
@@ -81,28 +106,49 @@ function TypographySettings({ typography, onChange }: Props) {
         maxLength={80}
         onChange={(event) => onChange({ ...typography, foundationName: event.target.value })}
       />
-      {isFontModalOpen && (
-        <Modal title="Wybierz krój pisma" onClose={() => setFontModalOpen(false)} className={styles.modal}>
-          <p>Font zmieni się we wszystkich krokach kalkulatora. Panel edytora zachowa swój wygląd.</p>
-          <p className={styles.fontInfo}>9 bezpłatnych krojów · otwarta licencja SIL OFL 1.1 · polskie znaki</p>
-          <div className={styles.fontGrid}>
-            {presetFonts.map((font) => (
-              <button
-                key={font}
-                type="button"
-                aria-pressed={font === typography.font}
-                className={styles.fontCard}
-                onClick={() => {
-                  onChange({ ...typography, font });
-                  setFontModalOpen(false);
-                }}
-              >
-                <strong>{font}</strong>
-                <span style={{ fontFamily: fontFamily(font) }}>Pomagam. 500 zł</span>
-                <small>SIL OFL 1.1</small>
+      {fontModal && (
+        <Modal title={fontModal === "upload" ? "Dodaj własny font" : "Wybierz krój pisma"}
+          onClose={() => setFontModal(null)} className={fontModal === "upload" ? styles.uploadModal : styles.modal}>
+          {fontModal === "upload" ? (
+            <CustomFontForm onCancel={() => setFontModal(null)} onApply={applyCustomFont} />
+          ) : (
+            <>
+              <p>Font zmieni się we wszystkich krokach kalkulatora. Panel edytora zachowa swój wygląd.</p>
+              <p className={styles.fontInfo}>9 bezpłatnych krojów · otwarta licencja SIL OFL 1.1 · polskie znaki</p>
+              <div className={styles.fontGrid}>
+                {presetFonts.map((font) => (
+                  <button
+                    key={font}
+                    type="button"
+                    aria-pressed={font === typography.font}
+                    className={styles.fontCard}
+                    onClick={() => selectFont(font)}
+                  >
+                    <strong>{font}</strong>
+                    <span style={{ fontFamily: fontFamily(font) }}>Pomagam. 500 zł</span>
+                    <small>SIL OFL 1.1</small>
+                  </button>
+                ))}
+              </div>
+              {customFont && (
+                <button type="button" className={`${styles.fontCard} ${styles.customFontCard}`}
+                  aria-pressed={typeof font !== "string" && font.family === customFont.family}
+                  onClick={() => selectFont(customFont)}>
+                  <strong>{customFont.name}</strong>
+                  <span style={{ fontFamily: fontFamily(customFont) }}>Pomagam. 500 zł</span>
+                  <small>Własny font</small>
               </button>
-            ))}
+          )}
+          <div className={styles.uploadPrompt}>
+            <div>
+              <strong>Używasz innego fontu na swojej stronie?</strong>
+              <p>Dodaj własny plik WOFF2 i dopasuj kalkulator do marki.</p>
+            </div>
+            <button type="button" className={styles.secondaryButton}
+              onClick={() => setFontModal("upload")}>Dodaj własny font</button>
           </div>
+          </>
+          )}
         </Modal>
       )}
     </details>

@@ -10,8 +10,10 @@ export const presetFonts = [
   "Merriweather",
 ] as const;
 
+export type CustomFont = { name: string; family: string };
+
 export type Typography = {
-  font: (typeof presetFonts)[number];
+  font: (typeof presetFonts)[number] | CustomFont;
   textSize: number;
   headingSize: number;
   foundationName: string;
@@ -32,5 +34,6 @@ for (const font of presetFonts.slice(1)) {
 export const presetFontsUrl = `https://fonts.googleapis.com/css2?${fontParams}`;
 
 export function fontFamily(font: Typography["font"]) {
-  return `"${font}", ${font === "Merriweather" ? "Georgia, serif" : '"Schibsted Grotesk", sans-serif'}`;
+  const family = typeof font === "string" ? font : font.family;
+  return `"${family}", ${font === "Merriweather" ? "Georgia, serif" : '"Schibsted Grotesk", sans-serif'}`;
 }
