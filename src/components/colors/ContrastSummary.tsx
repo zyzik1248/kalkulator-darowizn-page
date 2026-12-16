@@ -1,10 +1,10 @@
 import { contrastRatio, MIN_TEXT_CONTRAST } from "../../utils/contrast";
-import type { ColorsProps } from "../../types/colorPalette";
+import type { ColorSettingsProps } from "../../types/colorPalette";
 import styles from "../ColorSettings.module.css";
 
-export default function ContrastSummary({ colors }: ColorsProps) {
+export default function ContrastSummary({ colors, buttonContrast }: Pick<ColorSettingsProps, "colors" | "buttonContrast">) {
   const contrasts = [
-    { label: "Tekst przycisku", text: "#FFFFFF", background: colors.accent },
+    { label: "Tekst przycisku", ...buttonContrast },
     { label: "Tekst na karcie", text: colors.text, background: colors.card },
     { label: "Tekst pomocniczy", text: "#5A5D6B", background: colors.background },
   ];
