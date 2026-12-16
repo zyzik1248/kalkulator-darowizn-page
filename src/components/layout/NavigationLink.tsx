@@ -1,3 +1,4 @@
+
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { Link } from "react-router";
 
@@ -11,11 +12,29 @@ export default function NavigationLink({
     children,
     ...props
 }: NavigationLinkProps) {
-    if (to.includes("#")) {
+    const isGitHubPages = import.meta.env.VITE_GITHUB_PAGES === "true";
+
+    if (!isGitHubPages) {
+        if (to.includes("#")) {
+            return (
+                <a href={to} {...props}>
+                    {children}
+                </a>
+            );
+        }
+
         return (
-            <a href={to} {...props}>
+            <Link to={to} {...props}>
                 {children}
-            </a>
+            </Link>
+        );
+    }
+
+    if (to.startsWith("#")) {
+        return (
+            <Link to={`/${to}`} {...props}>
+                {children}
+            </Link>
         );
     }
 
