@@ -1,0 +1,98 @@
+.section {
+  border-top: 1px solid var(--editor-border-subtle);
+  padding-top: 16px;
+}
+
+.section summary {
+  margin-bottom: 12px;
+}
+
+.fontTrigger,
+.name {
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--editor-border-control);
+  border-radius: var(--editor-radius-md);
+}
+
+.fontTrigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+}
+
+.fontTrigger::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-inline-end: 4px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.sizes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--editor-gap-md);
+  margin-block: 12px;
+}
+
+.modal {
+  width: 730px;
+}
+
+.modal > p {
+  max-width: 55ch;
+  color: var(--editor-text-muted);
+}
+
+.fontInfo {
+  margin-block: 16px;
+  font-size: 12px;
+}
+
+.fontGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--editor-gap-sm);
+}
+
+.fontCard {
+  display: grid;
+  gap: 5px;
+  padding: 12px;
+  border: 1px solid var(--editor-border-subtle);
+  border-radius: var(--editor-radius-md);
+  background: var(--editor-surface-muted);
+  text-align: left;
+}
+
+.fontCard:hover,
+.fontCard[aria-pressed="true"] {
+  border-color: var(--editor-border-control);
+}
+
+.fontCard[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--editor-border-control);
+}
+
+.fontCard strong {
+  font-size: 13px;
+}
+
+.fontCard span {
+  font-size: 17px;
+}
+
+.fontCard small {
+  color: var(--editor-text-muted);
+}
+
+@media (max-width: 560px) {
+  .fontGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

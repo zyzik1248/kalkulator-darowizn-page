@@ -1,8 +1,11 @@
+import { fontFamily } from "../constants/typography";
+import type { Typography } from "../constants/typography";
 import type { ButtonAppearance } from "../types/buttonAppearance";
-import type { CalculatorColorProperties, ColorsProps } from "../types/colorPalette";
+import type { CalculatorStyles } from "../types/calculatorStyles";
+import type { ColorsProps } from "../types/colorPalette";
 
-function CalculatorWidget({ colors, buttons }: ColorsProps & { buttons: ButtonAppearance }) {
-  const calculatorColors: CalculatorColorProperties = {
+function CalculatorWidget({ colors, buttons, typography }: ColorsProps & { buttons: ButtonAppearance; typography: Typography }) {
+  const calculatorStyles: CalculatorStyles = {
     "--dc-color-accent": colors.accent,
     "--dc-color-background": colors.background,
     "--dc-color-card": colors.card,
@@ -12,9 +15,18 @@ function CalculatorWidget({ colors, buttons }: ColorsProps & { buttons: ButtonAp
     "--dc-button-text": buttons.text,
     "--dc-button-radius": `${buttons.radius}px`,
     "--dc-button-outline-width": buttons.outlineWidth === undefined ? undefined : `${buttons.outlineWidth}px`,
+    "--dc-font-family": fontFamily(typography.font),
+    "--dc-text-size": `${typography.textSize}px`,
+    "--dc-heading-size": `${typography.headingSize}px`,
   };
 
-  return <donation-calculator style={calculatorColors} data-button-variant={buttons.variant} />;
+  return (
+    <donation-calculator
+      style={calculatorStyles}
+      data-button-variant={buttons.variant}
+      data-foundation-name={typography.foundationName.trim()}
+    />
+  );
 }
 
 export default CalculatorWidget;

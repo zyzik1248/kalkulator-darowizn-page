@@ -1,5 +1,3 @@
-import type { CSSProperties } from "react";
-
 export type ColorPalette = {
   accent: string;
   background: string;
@@ -11,18 +9,6 @@ export type ColorPalette = {
 export type ColorField = {
   key: keyof ColorPalette;
   label: string;
-};
-
-export type CalculatorColorProperties = CSSProperties & {
-  "--dc-color-accent": string;
-  "--dc-color-background": string;
-  "--dc-color-card": string;
-  "--dc-color-text": string;
-  "--dc-color-border": string;
-  "--dc-button-fill"?: string;
-  "--dc-button-text"?: string;
-  "--dc-button-radius"?: string;
-  "--dc-button-outline-width"?: string;
 };
 
 export type ColorSettingsProps = {

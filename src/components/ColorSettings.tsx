@@ -17,8 +17,7 @@ function ColorSettings({ colors, buttonContrast, onSelectPalette, onUpdateColor 
   );
 
   return (
-    <aside className={styles.colorSettings} aria-label="Ustawienia kolorów">
-      <h2>Motyw i typografia</h2>
+    <section className={styles.colorSettings}>
       <h3>Paleta kolorów</h3>
       <QuickPalettes selected={selectedPalette?.key} onSelectPalette={onSelectPalette} />
       <button
@@ -64,7 +63,7 @@ function ColorSettings({ colors, buttonContrast, onSelectPalette, onUpdateColor 
           onApply={(value) => onUpdateColor(editingField.key, value)}
         />
       )}
-    </aside>
+    </section>
   );
 }
 

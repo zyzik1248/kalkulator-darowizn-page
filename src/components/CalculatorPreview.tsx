@@ -2,6 +2,7 @@ import { useState } from "react";
 import { maxWidgetWidth } from "../constants/widgetSizes";
 import { useElementWidth } from "../hooks/useElementWidth";
 import CalculatorWidget from "./CalculatorWidget";
+import type { Typography } from "../constants/typography";
 import type { WidgetSize } from "../constants/widgetSizes";
 import type { ButtonAppearance } from "../types/buttonAppearance";
 import type { ColorsProps } from "../types/colorPalette";
@@ -19,11 +20,12 @@ type PreviewDevice = (typeof previewDevices)[number]["value"];
 
 type PreviewProps = ColorsProps & {
   buttons: ButtonAppearance;
+  typography: Typography;
   widgetWidth?: number;
   widgetSize: WidgetSize;
 };
 
-function CalculatorPreview({ colors, buttons, widgetWidth, widgetSize }: PreviewProps) {
+function CalculatorPreview({ colors, buttons, typography, widgetWidth, widgetSize }: PreviewProps) {
   const [device, setDevice] = useState<PreviewDevice>("desktop");
   const { ref: slot, width: availableWidth } = useElementWidth();
 
@@ -74,7 +76,7 @@ function CalculatorPreview({ colors, buttons, widgetWidth, widgetSize }: Preview
                     <span>Kalkulator · {actualWidth} px</span>
                   </div>
                 )}
-                <CalculatorWidget colors={colors} buttons={buttons} />
+                <CalculatorWidget colors={colors} buttons={buttons} typography={typography} />
               </div>
             </div>
           </div>

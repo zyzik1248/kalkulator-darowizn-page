@@ -2,17 +2,19 @@ import { useState } from "react";
 import ButtonSettings from "../components/ButtonSettings";
 import CalculatorPreview from "../components/CalculatorPreview";
 import ColorSettings from "../components/ColorSettings";
+import TypographySettings from "../components/TypographySettings";
 import WidgetSizeSettings from "../components/WidgetSizeSettings";
 import { colorPalettes } from "../constants/colorPalettes";
+import { defaultTypography } from "../constants/typography";
 import { compactWidgetBreakpoint, getWidgetWidth } from "../constants/widgetSizes";
 import type { WidgetSize } from "../constants/widgetSizes";
 import type { ButtonAppearance } from "../types/buttonAppearance";
 import type { ColorPalette } from "../types/colorPalette";
-import panelStyles from "../components/WidgetSizeSettings.module.css";
 import styles from "./EditorPage.module.css";
 
 function EditorPage() {
   const [colors, setColors] = useState<ColorPalette>(colorPalettes.classic);
+  const [typography, setTypography] = useState(defaultTypography);
   const selectPalette = (palette: ColorPalette) => setColors({ ...palette });
   const updateColor = (key: keyof ColorPalette, value: string) => {
     setColors((previous) => ({ ...previous, [key]: value }));
@@ -37,14 +39,27 @@ function EditorPage() {
         <p>Dopasuj go do swojej strony. Każdą zmianę zobaczysz od razu w podglądzie.</p>
       </header>
       <div className={styles.editorWorkspace}>
-        <ColorSettings
+        <aside className={styles.themePanel} aria-labelledby="calculator-theme">
+          <h2 id="calculator-theme">Motyw i typografia</h2>
+          <ColorSettings
+            colors={colors}
+            buttonContrast={{
+              text: buttonText,
+              background: buttons.variant === "filled" ? buttonFill : colors.background,
+            }}
+            onSelectPalette={selectPalette}
+            onUpdateColor={updateColor}
+          />
+          <TypographySettings typography={typography} onChange={setTypography} />
+        </aside>
+        <CalculatorPreview
           colors={colors}
-          buttonContrast={{ text: buttonText, background: buttons.variant === "filled" ? buttonFill : colors.background }}
-          onSelectPalette={selectPalette}
-          onUpdateColor={updateColor}
+          buttons={buttons}
+          typography={typography}
+          widgetWidth={widgetWidth}
+          widgetSize={widgetSize}
         />
-        <CalculatorPreview colors={colors} buttons={buttons} widgetWidth={widgetWidth} widgetSize={widgetSize} />
-        <aside className={panelStyles.panel} aria-labelledby="calculator-elements">
+        <aside className={styles.elementsPanel} aria-labelledby="calculator-elements">
           <h2 id="calculator-elements">Elementy kalkulatora</h2>
           <WidgetSizeSettings
             size={widgetSize}
