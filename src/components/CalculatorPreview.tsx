@@ -1,7 +1,7 @@
-import { useState } from "react";
 import { maxWidgetWidth } from "../constants/widgetSizes";
 import { useElementWidth } from "../hooks/useElementWidth";
 import CalculatorWidget from "./CalculatorWidget";
+import type { PreviewDevice } from "../constants/editorDraft";
 import type { Typography } from "../constants/typography";
 import type { WidgetSize } from "../constants/widgetSizes";
 import type { ButtonAppearance } from "../types/buttonAppearance";
@@ -16,17 +16,16 @@ const previewDevices = [
   { value: "phone", label: "Telefon" },
 ] as const;
 
-type PreviewDevice = (typeof previewDevices)[number]["value"];
-
 type PreviewProps = ColorsProps & {
   buttons: ButtonAppearance;
   typography: Typography;
   widgetWidth?: number;
   widgetSize: WidgetSize;
+  device: PreviewDevice;
+  onDeviceChange: (device: PreviewDevice) => void;
 };
 
-function CalculatorPreview({ colors, buttons, typography, widgetWidth, widgetSize }: PreviewProps) {
-  const [device, setDevice] = useState<PreviewDevice>("desktop");
+function CalculatorPreview({ colors, buttons, typography, widgetWidth, widgetSize, device, onDeviceChange }: PreviewProps) {
   const { ref: slot, width: availableWidth } = useElementWidth();
 
   const isPhone = device === "phone";
@@ -49,7 +48,7 @@ function CalculatorPreview({ colors, buttons, typography, widgetWidth, widgetSiz
                 name="preview-device"
                 value={value}
                 checked={device === value}
-                onChange={() => setDevice(value)}
+                onChange={() => onDeviceChange(value)}
               />
               <span>{label}</span>
             </label>

@@ -1,15 +1,17 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useState } from "react";
 import { fontFamily, presetFonts, presetFontsUrl } from "../constants/typography";
 import CustomFontForm from "./CustomFontForm";
 import Modal from "./Modal";
 import PixelInput from "./PixelInput";
-import type { CustomFont, Typography } from "../constants/typography";
+import type { CustomFont, CustomFontUpload, Typography } from "../constants/typography";
 import styles from "./TypographySettings.module.css";
 import panelStyles from "./WidgetSizeSettings.module.css";
 
 type Props = {
   typography: Typography;
+  customFont?: CustomFont;
   onChange: (typography: Typography) => void;
+  onApplyCustomFont: (upload: CustomFontUpload, faces: FontFace[]) => void;
 };
 
 const sizeFields = [
@@ -17,10 +19,8 @@ const sizeFields = [
   { key: "headingSize", label: "Nagłówek", min: 16, max: 48 },
 ] as const;
 
-function TypographySettings({ typography, onChange }: Props) {
+function TypographySettings({ typography, customFont, onChange, onApplyCustomFont }: Props) {
   const [fontModal, setFontModal] = useState<"presets" | "upload" | null>(null);
-  const [customFont, setCustomFont] = useState<CustomFont | null>(null);
-  const customFaces = useRef<FontFace[]>([]);
   const [sizeDrafts, setSizeDrafts] = useState({
     textSize: String(typography.textSize),
     headingSize: String(typography.headingSize),
@@ -28,25 +28,9 @@ function TypographySettings({ typography, onChange }: Props) {
   const id = useId();
   const font = typography.font;
 
-  useEffect(() => () => {
-    customFaces.current.forEach((face) => document.fonts.delete(face));
-  }, []);
-
   function selectFont(font: Typography["font"]) {
     onChange({ ...typography, font });
     setFontModal(null);
-  }
-
-  function applyCustomFont(font: CustomFont, faces: FontFace[]) {
-    if (faces.length === 2) {
-      faces[0].weight = "400";
-      faces[1].weight = "600";
-    }
-    faces.forEach((face) => document.fonts.add(face));
-    customFaces.current.forEach((face) => document.fonts.delete(face));
-    customFaces.current = faces;
-    setCustomFont(font);
-    selectFont(font);
   }
 
   return (
@@ -111,7 +95,10 @@ function TypographySettings({ typography, onChange }: Props) {
         <Modal title={fontModal === "upload" ? "Dodaj własny font" : "Wybierz krój pisma"}
           onClose={() => setFontModal(null)} className={fontModal === "upload" ? styles.uploadModal : styles.modal}>
           {fontModal === "upload" ? (
-            <CustomFontForm onCancel={() => setFontModal(null)} onApply={applyCustomFont} />
+            <CustomFontForm onCancel={() => setFontModal(null)} onApply={(upload, faces) => {
+              onApplyCustomFont(upload, faces);
+              setFontModal(null);
+            }} />
           ) : (
             <>
               <p>Font zmieni się we wszystkich krokach kalkulatora. Panel edytora zachowa swój wygląd.</p>
@@ -138,17 +125,17 @@ function TypographySettings({ typography, onChange }: Props) {
                   <strong>{customFont.name}</strong>
                   <span style={{ fontFamily: fontFamily(customFont) }}>Pomagam. 500 zł</span>
                   <small>Własny font</small>
-              </button>
-          )}
-          <div className={styles.uploadPrompt}>
-            <div>
-              <strong>Używasz innego fontu na swojej stronie?</strong>
-              <p>Dodaj własny plik WOFF2 i dopasuj kalkulator do marki.</p>
-            </div>
-            <button type="button" className={styles.secondaryButton}
-              onClick={() => setFontModal("upload")}>Dodaj własny font</button>
-          </div>
-          </>
+                </button>
+              )}
+              <div className={styles.uploadPrompt}>
+                <div>
+                  <strong>Używasz innego fontu na swojej stronie?</strong>
+                  <p>Dodaj własny plik WOFF2 i dopasuj kalkulator do marki.</p>
+                </div>
+                <button type="button" className={styles.secondaryButton}
+                  onClick={() => setFontModal("upload")}>Dodaj własny font</button>
+              </div>
+            </>
           )}
         </Modal>
       )}

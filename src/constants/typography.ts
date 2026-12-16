@@ -12,6 +12,8 @@ export const presetFonts = [
 
 export type CustomFont = { name: string; family: string };
 
+export type CustomFontUpload = { font: CustomFont; files: File[] };
+
 export type Typography = {
   font: (typeof presetFonts)[number] | CustomFont;
   textSize: number;

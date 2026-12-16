@@ -1,33 +1,16 @@
-import { useState } from "react";
 import ButtonSettings from "../components/ButtonSettings";
 import CalculatorPreview from "../components/CalculatorPreview";
 import ColorSettings from "../components/ColorSettings";
 import TypographySettings from "../components/TypographySettings";
 import WidgetSizeSettings from "../components/WidgetSizeSettings";
-import { colorPalettes } from "../constants/colorPalettes";
-import { defaultTypography } from "../constants/typography";
-import { compactWidgetBreakpoint, getWidgetWidth } from "../constants/widgetSizes";
-import type { WidgetSize } from "../constants/widgetSizes";
-import type { ButtonAppearance } from "../types/buttonAppearance";
-import type { ColorPalette } from "../types/colorPalette";
+import { getWidgetWidth } from "../constants/widgetSizes";
+import useEditorDraft from "../hooks/useEditorDraft";
 import styles from "./EditorPage.module.css";
 
 function EditorPage() {
-  const [colors, setColors] = useState<ColorPalette>(colorPalettes.classic);
-  const [typography, setTypography] = useState(defaultTypography);
-  const selectPalette = (palette: ColorPalette) => setColors({ ...palette });
-  const updateColor = (key: keyof ColorPalette, value: string) => {
-    setColors((previous) => ({ ...previous, [key]: value }));
-  };
-
-  const [widgetSize, setWidgetSize] = useState<WidgetSize>("full");
-  const [customWidth, setCustomWidth] = useState(compactWidgetBreakpoint);
+  const { draft, isReady, restoreMessage, saveMessage, updateDraft, applyCustomFont } = useEditorDraft();
+  const { colors, typography, customFont, widgetSize, customWidth, buttonVariant, buttonStyles, previewDevice } = draft;
   const widgetWidth = getWidgetWidth(widgetSize, customWidth);
-  const [buttonVariant, setButtonVariant] = useState<ButtonAppearance["variant"]>("filled");
-  const [buttonStyles, setButtonStyles] = useState<Record<ButtonAppearance["variant"], ButtonAppearance>>({
-    filled: { variant: "filled", radius: 16 },
-    outline: { variant: "outline", radius: 16, outlineWidth: 2 },
-  });
   const buttons = buttonStyles[buttonVariant];
   const buttonFill = buttons.fill ?? colors.accent;
   const buttonText = buttons.text ?? (buttons.variant === "outline" ? buttonFill : "#FFFFFF");
@@ -37,8 +20,9 @@ function EditorPage() {
       <header className={styles.editorHeading}>
         <h1>Dostosuj wygląd kalkulatora</h1>
         <p>Dopasuj go do swojej strony. Każdą zmianę zobaczysz od razu w podglądzie.</p>
+        <div role="status">{!isReady ? "Wczytywanie szkicu…" : restoreMessage || saveMessage}</div>
       </header>
-      <div className={styles.editorWorkspace}>
+      {isReady && <div className={styles.editorWorkspace}>
         <aside className={styles.themePanel} aria-labelledby="calculator-theme">
           <h2 id="calculator-theme">Motyw i typografia</h2>
           <ColorSettings
@@ -47,10 +31,17 @@ function EditorPage() {
               text: buttonText,
               background: buttons.variant === "filled" ? buttonFill : colors.background,
             }}
-            onSelectPalette={selectPalette}
-            onUpdateColor={updateColor}
+            onSelectPalette={(colors) => updateDraft({ colors })}
+            onUpdateColor={(key, value) => updateDraft((previous) => ({
+              colors: { ...previous.colors, [key]: value },
+            }))}
           />
-          <TypographySettings typography={typography} onChange={setTypography} />
+          <TypographySettings
+            typography={typography}
+            customFont={customFont?.font}
+            onChange={(typography) => updateDraft({ typography })}
+            onApplyCustomFont={applyCustomFont}
+          />
         </aside>
         <CalculatorPreview
           colors={colors}
@@ -58,6 +49,8 @@ function EditorPage() {
           typography={typography}
           widgetWidth={widgetWidth}
           widgetSize={widgetSize}
+          device={previewDevice}
+          onDeviceChange={(previewDevice) => updateDraft({ previewDevice })}
         />
         <aside className={styles.elementsPanel} aria-labelledby="calculator-elements">
           <h2 id="calculator-elements">Elementy kalkulatora</h2>
@@ -65,18 +58,20 @@ function EditorPage() {
             size={widgetSize}
             width={widgetWidth}
             customWidth={customWidth}
-            onSelect={setWidgetSize}
-            onWidthChange={setCustomWidth}
+            onSelect={(widgetSize) => updateDraft({ widgetSize })}
+            onWidthChange={(customWidth) => updateDraft({ customWidth })}
           />
           <ButtonSettings
             appearance={buttons}
             fill={buttonFill}
             text={buttonText}
-            onVariantChange={setButtonVariant}
-            onChange={(appearance) => setButtonStyles((previous) => ({ ...previous, [appearance.variant]: appearance }))}
+            onVariantChange={(buttonVariant) => updateDraft({ buttonVariant })}
+            onChange={(appearance) => updateDraft((previous) => ({
+              buttonStyles: { ...previous.buttonStyles, [appearance.variant]: appearance },
+            }))}
           />
         </aside>
-      </div>
+      </div>}
     </main>
   );
 }
