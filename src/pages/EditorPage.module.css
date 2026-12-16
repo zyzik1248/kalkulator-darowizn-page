@@ -1,0 +1,61 @@
+.editorPage {
+  --editor-surface: #fff;
+  --editor-surface-muted: #f7f6f3;
+  --editor-text: #1a1b22;
+  --editor-text-muted: #5a5d6b;
+  --editor-text-subtle: #6e7180;
+  --editor-accent: #c62d1f;
+  --editor-border-subtle: #e3e1dc;
+  --editor-border-control: #c9c6bf;
+  --editor-radius-md: 11px;
+  --editor-gap-sm: 8px;
+  --editor-gap-md: 12px;
+
+  display: flex;
+  flex-direction: column;
+  font-family: "Schibsted Grotesk", Arial, sans-serif;
+  color: var(--editor-text);
+  background: var(--editor-surface);
+  font-size: 14px;
+  line-height: 22px;
+  min-height: 100vh;
+}
+
+:where(.editorPage) button {
+  cursor: pointer;
+}
+
+:where(.editorPage) button:focus-visible,
+:where(.editorPage) input:focus-visible {
+  outline: 3px solid #3475bf;
+  outline-offset: 2px;
+}
+
+.editorHeading {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--editor-border-subtle);
+}
+
+.editorHeading h1 {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 33px;
+  letter-spacing: -.02em;
+  margin-bottom: var(--editor-gap-sm);
+}
+
+.editorHeading p {
+  color: var(--editor-text-muted);
+}
+
+.editorWorkspace {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 272px minmax(0, 1fr);
+}
+
+@media (max-width: 760px) {
+  .editorWorkspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

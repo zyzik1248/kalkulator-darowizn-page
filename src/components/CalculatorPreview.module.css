@@ -1,0 +1,170 @@
+.previewArea {
+  container-type: inline-size;
+  background: var(--editor-surface-muted);
+  padding: 32px;
+}
+
+.previewHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--editor-gap-sm) 16px;
+  max-width: 968px;
+  min-height: 40px;
+  margin: 0 auto 16px;
+}
+
+.previewHeadingLabel,
+.browserWidth {
+  font: 11px/16px "IBM Plex Mono", monospace;
+  letter-spacing: .08em;
+  color: var(--editor-text-muted);
+}
+
+.previewHeadingLabel {
+  text-transform: uppercase;
+}
+
+.previewDevices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 220px;
+  max-width: 100%;
+  padding: 4px;
+  margin-left: auto;
+  background: #f1efea;
+  border-radius: var(--editor-radius-md);
+}
+
+.previewDevice {
+  position: relative;
+  display: grid;
+}
+
+.previewDevice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.previewDevice span {
+  display: grid;
+  place-items: center;
+  min-height: 32px;
+  padding: 4px;
+  color: var(--editor-text-muted);
+  border-radius: var(--editor-radius-md);
+}
+
+.previewDevice input:checked + span {
+  background: var(--editor-surface);
+  color: var(--editor-text);
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .previewDevice input:hover:not(:active, :focus-visible) + span {
+    background: #f1efea;
+  }
+}
+
+.previewDevice input:active + span {
+  background: #efede8;
+}
+
+.previewDevice input:focus-visible + span {
+  outline: 3px solid #e0392b;
+  outline-offset: -3px;
+}
+
+@media (forced-colors: active) {
+  .previewDevice input:checked + span {
+    border: 1px solid ButtonText;
+  }
+
+  .previewDevice input:focus-visible + span {
+    outline-color: Highlight;
+  }
+}
+
+.previewBrowser {
+  max-width: 942px;
+  margin: auto;
+  border: 1px solid var(--editor-border-subtle);
+  border-radius: 16px;
+  background: var(--editor-surface);
+  overflow: hidden;
+}
+
+.browserBar {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  gap: var(--editor-gap-md);
+  padding: 0 12px;
+  color: var(--editor-text-subtle);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.browserDots {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-right: 28px;
+  border-radius: 50%;
+  color: var(--editor-border-control);
+  background: currentColor;
+  box-shadow: 14px 0, 28px 0;
+}
+
+.browserWidth {
+  display: none;
+  flex: none;
+  margin-left: auto;
+  color: inherit;
+}
+
+.previewCanvas {
+  padding: 12px;
+  background: var(--editor-surface-muted);
+}
+
+.previewArea[data-device="phone"] .previewBrowser {
+  /* 390px at 75%, plus the canvas padding and frame border. */
+  max-width: 318.5px;
+}
+
+.previewArea[data-device="phone"] .browserDots {
+  box-shadow: 12px 0, 24px 0;
+}
+
+@container (min-width: 318.5px) {
+  .previewArea[data-device="phone"] .previewCanvas donation-calculator {
+    zoom: .75;
+  }
+
+  .previewArea[data-device="phone"] .browserWidth {
+    display: block;
+  }
+}
+
+@container (min-width: 942px) {
+  .previewArea[data-device="desktop"] .previewCanvas donation-calculator {
+    zoom: calc(916 / 1240);
+  }
+
+  .previewArea[data-device="desktop"] .browserWidth {
+    display: block;
+  }
+}
+
+@media (max-width: 760px) {
+  .previewArea {
+    padding: 16px;
+  }
+}

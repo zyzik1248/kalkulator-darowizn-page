@@ -1,0 +1,144 @@
+.colorSettings {
+  padding: 24px;
+  background: var(--editor-surface);
+}
+
+.colorSettings > h2 {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  margin-bottom: 16px;
+}
+
+.colorSettings > h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: var(--editor-gap-md);
+}
+
+.quickPalettes {
+  display: flex;
+  gap: var(--editor-gap-sm);
+}
+
+.quickPalette {
+  width: 69px;
+  height: 62px;
+  box-shadow: inset 0 0 0 1px var(--editor-border-subtle);
+  border-radius: var(--editor-radius-md);
+  background: var(--editor-surface);
+  padding: 0 8px;
+  color: var(--editor-text-muted);
+  font-size: 10px;
+  line-height: 18px;
+}
+
+.quickPalette.selected {
+  background: var(--editor-surface-muted);
+}
+
+.quickSwatches {
+  display: flex;
+  margin-bottom: var(--editor-gap-sm);
+}
+
+.quickSwatches i {
+  flex: 1;
+  height: 22px;
+}
+
+.colorSettings .showPalettes {
+  width: 100%;
+  margin: var(--editor-gap-md) 0;
+  padding: 6px 24px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.colorRows {
+  display: grid;
+  gap: 4px;
+}
+
+.colorRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--editor-gap-sm);
+  min-height: 42px;
+  font-size: 13px;
+  line-height: 19px;
+}
+
+.colorValue {
+  display: flex;
+  align-items: center;
+  gap: var(--editor-gap-sm);
+  border: 1px solid var(--editor-border-control);
+  border-radius: var(--editor-radius-md);
+  padding: 7px;
+  width: 122px;
+  background: var(--editor-surface);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.colorRow:hover .colorValue {
+  border-color: #8d8a85;
+}
+
+.quickPalette:hover {
+  box-shadow: inset 0 0 0 1px #8d8a85;
+}
+
+.colorSwatch {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+}
+
+.contrastBox {
+  margin-top: var(--editor-gap-md);
+  padding: 8px;
+  background: var(--editor-surface-muted);
+  border-radius: var(--editor-radius-md);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.contrastBox h3 {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.contrastRow {
+  display: grid;
+  grid-template-columns: 122px 1fr;
+  align-items: center;
+  min-height: 20px;
+  gap: 4px;
+  color: var(--editor-text-muted);
+}
+
+.contrastRow strong {
+  font-weight: 400;
+}
+
+.contrastPass {
+  color: #1b6b3d;
+}
+
+.contrastFail {
+  color: #a13e20;
+}
+
+.contrastBox summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.contrastBox details p {
+  margin-top: var(--editor-gap-sm);
+}
