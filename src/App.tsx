@@ -1,9 +1,9 @@
 import { createBrowserRouter, createHashRouter, RouterProvider } from "react-router";
 import EditorPage from "./pages/EditorPage";
 import { navs } from "./constants.tsx/navs";
-import { Layout } from "lucide-react";
 import MainPage from "./pages/MainPage";
 import Regulations2026 from "./pages/Regulations2026";
+import Layout from "./components/layout/Layout";
 
 function App() {
   const routes = [
