@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
 import ColorModal from "./colors/ColorModal";
+import PixelInput from "./PixelInput";
 import type { ButtonAppearance } from "../types/buttonAppearance";
 import styles from "./ButtonSettings.module.css";
 import panelStyles from "./WidgetSizeSettings.module.css";
@@ -32,13 +33,15 @@ function PixelField({ label, value, min, max, onChange }: PixelFieldProps) {
     <div className={styles.pixelField}>
       <label className={panelStyles.widthLabel} htmlFor={id}>{label}</label>
       <div className={panelStyles.widthField}>
-        <input
+        <PixelInput
           id={id}
-          value={draft}
-          inputMode="numeric"
+          draft={draft}
+          appliedValue={value}
+          min={min}
+          max={max}
           aria-invalid={!isValid(draft)}
           aria-describedby={`${id}-error`}
-          onChange={(event) => update(event.target.value)}
+          onDraftChange={update}
         />
         <span aria-hidden="true">px</span>
       </div>

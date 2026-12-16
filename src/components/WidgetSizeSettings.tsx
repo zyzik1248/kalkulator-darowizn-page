@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
 import { compactWidgetBreakpoint, maxWidgetWidth, minWidgetWidth, widgetSizes } from "../constants/widgetSizes";
+import PixelInput from "./PixelInput";
 import type { WidgetSize } from "../constants/widgetSizes";
 import styles from "./WidgetSizeSettings.module.css";
 
@@ -50,16 +51,17 @@ function WidgetSizeSettings({ size, width, customWidth, onSelect, onWidthChange 
       </fieldset>
       <label className={styles.widthLabel} htmlFor={widthId}>Szerokość kalkulatora</label>
       <div className={styles.widthField}>
-        <input
+        <PixelInput
           id={widthId}
-          type="text"
-          inputMode="numeric"
-          value={isCustom ? draft : (width ?? "")}
+          draft={isCustom ? draft : String(width ?? "")}
+          appliedValue={isCustom ? customWidth : width}
+          min={minWidgetWidth}
+          max={maxWidgetWidth}
           placeholder="Automatyczna"
           disabled={!isCustom}
           aria-invalid={showError}
           aria-describedby={`${widthId}-help ${widthId}-error`}
-          onChange={(event) => updateWidth(event.target.value)}
+          onDraftChange={updateWidth}
         />
         <span aria-hidden="true">px</span>
       </div>

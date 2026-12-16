@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { fontFamily, presetFonts, presetFontsUrl } from "../constants/typography";
 import CustomFontForm from "./CustomFontForm";
 import Modal from "./Modal";
+import PixelInput from "./PixelInput";
 import type { CustomFont, Typography } from "../constants/typography";
 import styles from "./TypographySettings.module.css";
 import panelStyles from "./WidgetSizeSettings.module.css";
@@ -73,15 +74,15 @@ function TypographySettings({ typography, onChange }: Props) {
             <div key={key}>
               <label className={panelStyles.widthLabel} htmlFor={fieldId}>{label}</label>
               <div className={panelStyles.widthField}>
-                <input
+                <PixelInput
                   id={fieldId}
-                  type="text"
-                  inputMode="numeric"
-                  value={draft}
+                  draft={draft}
+                  appliedValue={typography[key]}
+                  min={min}
+                  max={max}
                   aria-invalid={!isValid}
                   aria-describedby={`${fieldId}-error`}
-                  onChange={(event) => {
-                    const input = event.target.value;
+                  onDraftChange={(input) => {
                     const size = Number(input);
                     setSizeDrafts((previous) => ({ ...previous, [key]: input }));
                     if (Number.isInteger(size) && size >= min && size <= max) {
