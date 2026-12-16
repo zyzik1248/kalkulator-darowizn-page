@@ -1,6 +1,20 @@
+import ChangesInfo from "../components/mainPage/ChangesInfo"
+import DonationCostInfo from "../components/mainPage/DonationCostInfo"
+import EmbedInstructions from "../components/mainPage/EmbedInstructions"
+import Faq from "../components/mainPage/Faq"
+import Header from "../components/mainPage/Header"
+import TaxSettlementInfo from "../components/mainPage/TaxSettlementInfo"
+
 function MainPage() {
-    return(
-        <>Main Page</>
+    return (
+        <>
+            <Header />
+            <DonationCostInfo />
+            <TaxSettlementInfo />
+            <EmbedInstructions />
+            <Faq />
+            <ChangesInfo />
+        </>
     )
 }
 
