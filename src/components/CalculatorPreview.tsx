@@ -1,7 +1,13 @@
 import { useState } from "react";
+import { maxWidgetWidth } from "../constants/widgetSizes";
+import { useElementWidth } from "../hooks/useElementWidth";
 import CalculatorWidget from "./CalculatorWidget";
+import type { WidgetSize } from "../constants/widgetSizes";
 import type { ColorsProps } from "../types/colorPalette";
 import styles from "./CalculatorPreview.module.css";
+
+const phoneWidth = 390;
+const maxPreviewScale = 0.75;
 
 const previewDevices = [
   { value: "desktop", label: "Komputer" },
@@ -10,9 +16,22 @@ const previewDevices = [
 
 type PreviewDevice = (typeof previewDevices)[number]["value"];
 
-function CalculatorPreview({ colors }: ColorsProps) {
+type PreviewProps = ColorsProps & {
+  widgetWidth?: number;
+  widgetSize: WidgetSize;
+};
+
+function CalculatorPreview({ colors, widgetWidth, widgetSize }: PreviewProps) {
   const [device, setDevice] = useState<PreviewDevice>("desktop");
+  const { ref: slot, width: availableWidth } = useElementWidth();
+
   const isPhone = device === "phone";
+  const pageWidth = isPhone ? phoneWidth : maxWidgetWidth;
+  const scale = availableWidth === undefined
+    ? undefined
+    : Math.min(maxPreviewScale, availableWidth / pageWidth);
+  const actualWidth = Math.min(widgetWidth ?? pageWidth, pageWidth);
+  const showSidebar = widgetSize === "sidebar" && !isPhone;
 
   return (
     <section className={styles.previewArea} aria-label="Podgląd kalkulatora" data-device={device}>
@@ -37,10 +56,26 @@ function CalculatorPreview({ colors }: ColorsProps) {
         <div className={styles.browserBar}>
           <span className={styles.browserDots} aria-hidden="true" />
           <span>{isPhone ? "Podgląd telefonu" : "twoja-strona.pl / wesprzyj-nas"}</span>
-          <span className={styles.browserWidth}>{isPhone ? "390 px" : "1240 px"}</span>
+          <span className={styles.browserWidth}>{pageWidth} px</span>
         </div>
         <div className={styles.previewCanvas}>
-          <CalculatorWidget colors={colors} />
+          <div ref={slot}>
+            <div
+              className={styles.previewViewport}
+              style={{ width: availableWidth === undefined ? "100%" : pageWidth, zoom: scale }}
+              data-sidebar={showSidebar || undefined}
+            >
+              {showSidebar && <div className={styles.mockArticle} aria-hidden="true" />}
+              <div className={styles.widgetSlot} data-size={widgetSize} style={{ width: actualWidth }}>
+                {widgetWidth !== undefined && (
+                  <div className={styles.widthMarker}>
+                    <span>Kalkulator · {actualWidth} px</span>
+                  </div>
+                )}
+                <CalculatorWidget colors={colors} />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
