@@ -67,52 +67,9 @@
   margin-bottom: 16px;
 }
 
-.elementsPanel {
-  min-width: 0;
-  padding: 24px;
-  border-inline-start: 1px solid var(--editor-border-subtle);
-}
-
-.tabs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  padding: 4px;
-  border-radius: var(--editor-radius-md);
-  background: #f1efea;
-}
-
-.tabs button {
-  min-height: 32px;
-  border-radius: var(--editor-radius-md);
-}
-
-.tabs button[aria-selected="true"] {
-  background: var(--editor-surface);
-  font-weight: 600;
-}
-
-.tabs button[aria-selected="false"] {
-  color: var(--editor-text-muted);
-}
-
-.tabs button:disabled {
-  color: var(--editor-text-subtle);
-  cursor: default;
-}
-
-.tabs button:focus-visible {
-  outline-offset: -3px;
-}
-
 @media (max-width: 1100px) {
   .editorWorkspace {
     grid-template-columns: 272px minmax(0, 1fr);
-  }
-
-  .elementsPanel {
-    grid-column: 1 / -1;
-    border-inline-start: 0;
-    border-top: 1px solid var(--editor-border-subtle);
   }
 }
 
