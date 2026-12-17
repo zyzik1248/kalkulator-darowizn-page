@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type useEditorDraft from "../../../hooks/useEditorDraft";
-import AppearanceTab from "./tabs/AppearanceTab";
-import TextsTab from "./tabs/TextsTab";
+import AppearanceTab from "./appearance/AppearanceTab";
+import TextsTab from "./texts/TextsTab";
 import styles from "./SettingsPanel.module.css";
 
 export type SettingsProps = Pick<ReturnType<typeof useEditorDraft>, "draft" | "updateDraft">;

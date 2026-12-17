@@ -1,6 +1,6 @@
-import { defaultHeader, type HeaderText } from "../constants/editorDraft";
+import { defaultHeader, type HeaderText } from "../../../../constants/editorDraft";
 import TextField from "./TextField";
-import styles from "./Settings.module.css";
+import styles from "../../../Settings.module.css";
 
 type Props = {
   header: HeaderText;

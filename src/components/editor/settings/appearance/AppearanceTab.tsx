@@ -1,8 +1,8 @@
-import AppearanceSettingsGroup from "../../../AppearanceSettingsGroup";
-import ButtonSettings from "../../../ButtonSettings";
-import CardSettings from "../../../CardSettings";
-import FieldSettings from "../../../FieldSettings";
-import WidgetSizeSettings from "../../../WidgetSizeSettings";
+import AppearanceSettingsGroup from "./AppearanceSettingsGroup";
+import ButtonSettings from "./ButtonSettings";
+import CardSettings from "./CardSettings";
+import FieldSettings from "./FieldSettings";
+import WidgetSizeSettings from "./WidgetSizeSettings";
 import { defaultAppearance, isDefaultAppearance } from "../../../../constants/editorDraft";
 import { getPreviewAppearance } from "../../../../utils/getPreviewAppearance";
 import type { SettingsProps } from "../SettingsPanel";

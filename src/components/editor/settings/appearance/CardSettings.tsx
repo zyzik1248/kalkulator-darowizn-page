@@ -1,8 +1,8 @@
 import { useId } from "react";
-import type { CardAppearance } from "../constants/editorDraft";
-import PixelField from "./PixelField";
+import type { CardAppearance } from "../../../../constants/editorDraft";
+import PixelField from "../../../PixelField";
 import styles from "./CardSettings.module.css";
-import panelStyles from "./Settings.module.css";
+import panelStyles from "../../../Settings.module.css";
 
 type Props = {
   card: CardAppearance;

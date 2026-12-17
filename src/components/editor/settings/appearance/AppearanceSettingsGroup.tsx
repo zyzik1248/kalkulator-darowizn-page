@@ -1,6 +1,6 @@
 import { useRef, useState, type ReactNode } from "react";
-import Modal from "./Modal";
-import { PixelDraftContext, usePixelDrafts } from "./pixelDrafts";
+import Modal from "../../../Modal";
+import { PixelDraftContext, usePixelDrafts } from "../../../pixelDrafts";
 import styles from "./AppearanceSettingsGroup.module.css";
 
 type Props = {

@@ -1,4 +1,4 @@
-import HeaderSettings from "../../../HeaderSettings";
+import HeaderSettings from "./HeaderSettings";
 import type { SettingsProps } from "../SettingsPanel";
 
 function TextsTab({ draft, updateDraft }: SettingsProps) {
