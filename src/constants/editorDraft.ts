@@ -15,22 +15,23 @@ export type CardAppearance = {
   border: boolean;
 };
 
-export type EditorDraft = {
-  colors: ColorPalette;
-  typography: Typography;
-  customFont?: CustomFontUpload;
+export type Appearance = {
   widgetSize: WidgetSize;
   customWidth: number;
   buttonVariant: ButtonAppearance["variant"];
   buttonStyles: Record<ButtonAppearance["variant"], ButtonAppearance>;
   fieldRadius: number;
   card: CardAppearance;
+};
+
+export type EditorDraft = Appearance & {
+  colors: ColorPalette;
+  typography: Typography;
+  customFont?: CustomFontUpload;
   previewDevice: PreviewDevice;
 };
 
-export const defaultEditorDraft: EditorDraft = {
-  colors: colorPalettes.classic,
-  typography: defaultTypography,
+export const defaultAppearance: Appearance = {
   widgetSize: "full",
   customWidth: compactWidgetBreakpoint,
   buttonVariant: "filled",
@@ -40,5 +41,30 @@ export const defaultEditorDraft: EditorDraft = {
   },
   fieldRadius: 14,
   card: { radius: 28, padding: 36, shadow: false, border: true },
+};
+
+export const defaultEditorDraft: EditorDraft = {
+  ...defaultAppearance,
+  colors: colorPalettes.classic,
+  typography: defaultTypography,
   previewDevice: "desktop",
 };
+
+export function isDefaultAppearance(value: Appearance) {
+  const defaults = defaultAppearance;
+  return value.widgetSize === defaults.widgetSize
+    && value.customWidth === defaults.customWidth
+    && value.buttonVariant === defaults.buttonVariant
+    && value.fieldRadius === defaults.fieldRadius
+    && value.card.radius === defaults.card.radius
+    && value.card.padding === defaults.card.padding
+    && value.card.shadow === defaults.card.shadow
+    && value.card.border === defaults.card.border
+    && Object.values(defaults.buttonStyles).every((button) => {
+      const current = value.buttonStyles[button.variant];
+      return current.radius === button.radius
+        && current.outlineWidth === button.outlineWidth
+        && current.fill === button.fill
+        && current.text === button.text;
+    });
+}

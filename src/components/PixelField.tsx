@@ -1,4 +1,5 @@
-import { useId, useState } from "react";
+import { useId } from "react";
+import { usePixelDraft } from "./pixelDrafts";
 import PixelInput from "./PixelInput";
 import styles from "./Settings.module.css";
 
@@ -16,7 +17,7 @@ type Props = {
 
 function PixelField({ label, value, min, max, disabled, placeholder, help, describedBy, onChange }: Props) {
   const id = useId();
-  const [draft, setDraft] = useState<string>();
+  const [draft, setDraft] = usePixelDraft(id);
   const input = disabled || draft === undefined ? String(value ?? "") : draft;
   const ariaDescribedBy  = [
     describedBy,
@@ -29,8 +30,9 @@ function PixelField({ label, value, min, max, disabled, placeholder, help, descr
   }
 
   function update(text: string) {
-    setDraft(text);
-    if (isValid(text)) onChange(Number(text));
+    const valid = isValid(text);
+    setDraft(valid && text === String(Number(text)) ? undefined : text);
+    if (valid) onChange(Number(text));
   }
 
   const showError = !disabled && !isValid(input);

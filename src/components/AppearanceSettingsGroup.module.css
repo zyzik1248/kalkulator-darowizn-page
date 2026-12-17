@@ -1,0 +1,58 @@
+.reset {
+  composes: buttonSecondary from "./Button.module.css";
+  width: 100%;
+  margin-top: 16px;
+  min-height: 44px;
+}
+
+.reset:disabled {
+  color: var(--editor-text-subtle);
+  border-color: var(--editor-border-subtle);
+  background: var(--editor-surface-muted);
+  cursor: default;
+}
+
+.modal {
+  width: 500px;
+}
+
+.modal p {
+  margin: 12px 0 24px;
+  color: var(--editor-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--editor-gap-sm);
+}
+
+.actions button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--editor-border-control);
+  border-radius: var(--editor-radius-md);
+}
+
+.actions .confirm {
+  border-color: var(--editor-accent);
+  background: var(--editor-accent);
+  color: white;
+  font-weight: 600;
+}
+
+.actions button:hover {
+  filter: brightness(.92);
+  background-color: var(--editor-surface-muted);
+}
+
+.actions .confirm:hover {
+  background-color: var(--editor-accent);
+}
+
+@media (max-width: 440px) {
+  .actions button {
+    width: 100%;
+  }
+}

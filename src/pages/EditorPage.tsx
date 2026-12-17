@@ -1,3 +1,4 @@
+import AppearanceSettingsGroup from "../components/AppearanceSettingsGroup";
 import ButtonSettings from "../components/ButtonSettings";
 import CalculatorPreview from "../components/CalculatorPreview";
 import CardSettings from "../components/CardSettings";
@@ -5,6 +6,7 @@ import ColorSettings from "../components/ColorSettings";
 import FieldSettings from "../components/FieldSettings";
 import TypographySettings from "../components/TypographySettings";
 import WidgetSizeSettings from "../components/WidgetSizeSettings";
+import { defaultAppearance, isDefaultAppearance } from "../constants/editorDraft";
 import { getWidgetWidth } from "../constants/widgetSizes";
 import useEditorDraft from "../hooks/useEditorDraft";
 import styles from "./EditorPage.module.css";
@@ -59,27 +61,32 @@ function EditorPage() {
         />
         <aside className={styles.elementsPanel} aria-labelledby="calculator-elements">
           <h2 id="calculator-elements">Elementy kalkulatora</h2>
-          <WidgetSizeSettings
-            size={widgetSize}
-            width={widgetWidth}
-            customWidth={customWidth}
-            onSelect={(widgetSize) => updateDraft({ widgetSize })}
-            onWidthChange={(customWidth) => updateDraft({ customWidth })}
-          />
-          <ButtonSettings
-            appearance={buttons}
-            fill={buttonFill}
-            text={buttonText}
-            onVariantChange={(buttonVariant) => updateDraft({ buttonVariant })}
-            onChange={(appearance) => updateDraft((previous) => ({
-              buttonStyles: { ...previous.buttonStyles, [appearance.variant]: appearance },
-            }))}
-          />
-          <FieldSettings
-            radius={draft.fieldRadius}
-            onChange={(fieldRadius) => updateDraft({ fieldRadius })}
-          />
-          <CardSettings card={draft.card} onChange={(card) => updateDraft({ card })} />
+          <AppearanceSettingsGroup
+            isDefault={isDefaultAppearance(draft)}
+            onReset={() => updateDraft(defaultAppearance)}
+          >
+            <WidgetSizeSettings
+              size={widgetSize}
+              width={widgetWidth}
+              customWidth={customWidth}
+              onSelect={(widgetSize) => updateDraft({ widgetSize })}
+              onWidthChange={(customWidth) => updateDraft({ customWidth })}
+            />
+            <ButtonSettings
+              appearance={buttons}
+              fill={buttonFill}
+              text={buttonText}
+              onVariantChange={(buttonVariant) => updateDraft({ buttonVariant })}
+              onChange={(appearance) => updateDraft((previous) => ({
+                buttonStyles: { ...previous.buttonStyles, [appearance.variant]: appearance },
+              }))}
+            />
+            <FieldSettings
+              radius={draft.fieldRadius}
+              onChange={(fieldRadius) => updateDraft({ fieldRadius })}
+            />
+            <CardSettings card={draft.card} onChange={(card) => updateDraft({ card })} />
+          </AppearanceSettingsGroup>
         </aside>
       </div>}
     </main>
