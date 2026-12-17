@@ -18,7 +18,7 @@ export function fontUploadMessage(error: FontUploadError) {
       return {
         summary: `${error.fileName} · brak polskich znaków`,
         title: "Brak polskich znaków",
-        message: `Plikowi ${error.fileName} brakuje znaków: ${error.missing.join(", ")}. Wybierz plik WOFF2 z polskimi znakami.`,
+        message: `Plikowi ${error.fileName} brakuje znaków: ${error.missing.join(", ")}. Wybierz plik WOFF2 z polskimi znakami - Latin Extended.`,
       };
     case "count":
       return {
@@ -34,4 +34,3 @@ export function fontUploadMessage(error: FontUploadError) {
       };
   }
 }
-
