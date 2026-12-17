@@ -60,33 +60,42 @@ function EditorPage() {
           onDeviceChange={(previewDevice) => updateDraft({ previewDevice })}
         />
         <aside className={styles.elementsPanel} aria-labelledby="calculator-elements">
-          <h2 id="calculator-elements">Elementy kalkulatora</h2>
-          <AppearanceSettingsGroup
-            isDefault={isDefaultAppearance(draft)}
-            onReset={() => updateDraft(defaultAppearance)}
-          >
-            <WidgetSizeSettings
-              size={widgetSize}
-              width={widgetWidth}
-              customWidth={customWidth}
-              onSelect={(widgetSize) => updateDraft({ widgetSize })}
-              onWidthChange={(customWidth) => updateDraft({ customWidth })}
-            />
-            <ButtonSettings
-              appearance={buttons}
-              fill={buttonFill}
-              text={buttonText}
-              onVariantChange={(buttonVariant) => updateDraft({ buttonVariant })}
-              onChange={(appearance) => updateDraft((previous) => ({
-                buttonStyles: { ...previous.buttonStyles, [appearance.variant]: appearance },
-              }))}
-            />
-            <FieldSettings
-              radius={draft.fieldRadius}
-              onChange={(fieldRadius) => updateDraft({ fieldRadius })}
-            />
-            <CardSettings card={draft.card} onChange={(card) => updateDraft({ card })} />
-          </AppearanceSettingsGroup>
+          <h2 id="calculator-elements" className="sr-only">Ustawienia kalkulatora</h2>
+          <div className={styles.tabs} role="tablist" aria-labelledby="calculator-elements">
+            <button type="button" role="tab" id="appearance-tab" aria-selected="true" aria-controls="appearance-panel">
+              Wygląd
+            </button>
+            <button type="button" role="tab" aria-selected="false" disabled>Teksty</button>
+            <button type="button" role="tab" aria-selected="false" disabled>Kwoty</button>
+          </div>
+          <div role="tabpanel" id="appearance-panel" aria-labelledby="appearance-tab">
+            <AppearanceSettingsGroup
+              isDefault={isDefaultAppearance(draft)}
+              onReset={() => updateDraft(defaultAppearance)}
+            >
+              <WidgetSizeSettings
+                size={widgetSize}
+                width={widgetWidth}
+                customWidth={customWidth}
+                onSelect={(widgetSize) => updateDraft({ widgetSize })}
+                onWidthChange={(customWidth) => updateDraft({ customWidth })}
+              />
+              <ButtonSettings
+                appearance={buttons}
+                fill={buttonFill}
+                text={buttonText}
+                onVariantChange={(buttonVariant) => updateDraft({ buttonVariant })}
+                onChange={(appearance) => updateDraft((previous) => ({
+                  buttonStyles: { ...previous.buttonStyles, [appearance.variant]: appearance },
+                }))}
+              />
+              <FieldSettings
+                radius={draft.fieldRadius}
+                onChange={(fieldRadius) => updateDraft({ fieldRadius })}
+              />
+              <CardSettings card={draft.card} onChange={(card) => updateDraft({ card })} />
+            </AppearanceSettingsGroup>
+          </div>
         </aside>
       </div>}
     </main>

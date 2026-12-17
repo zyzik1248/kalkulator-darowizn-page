@@ -73,9 +73,31 @@
   border-inline-start: 1px solid var(--editor-border-subtle);
 }
 
-.elementsPanel > h2 {
-  font-size: 16px;
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 4px;
+  border-radius: var(--editor-radius-md);
+  background: #f1efea;
+}
+
+.tabs button {
+  min-height: 32px;
+  border-radius: var(--editor-radius-md);
+}
+
+.tabs button[aria-selected="true"] {
+  background: var(--editor-surface);
   font-weight: 600;
+}
+
+.tabs button:disabled {
+  color: var(--editor-text-muted);
+  cursor: default;
+}
+
+.tabs button:focus-visible {
+  outline-offset: -3px;
 }
 
 @media (max-width: 1100px) {
