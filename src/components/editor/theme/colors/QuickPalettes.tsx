@@ -1,6 +1,6 @@
-import { paletteEntries } from "../../constants/colorPalettes";
-import type { QuickPalettesProps } from "../../types/colorPalette";
-import styles from "../ColorSettings.module.css";
+import { paletteEntries } from "../../../../constants/colorPalettes";
+import type { QuickPalettesProps } from "../../../../types/colorPalette";
+import styles from "./ColorSettings.module.css";
 
 const quickPaletteEntries = paletteEntries.slice(0, 3);
 

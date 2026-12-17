@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import ColorModal from "./colors/ColorModal";
+import ColorModal from "./editor/theme/colors/ColorModal";
 import PixelField from "./PixelField";
 import type { ButtonAppearance } from "../types/buttonAppearance";
 import styles from "./ButtonSettings.module.css";

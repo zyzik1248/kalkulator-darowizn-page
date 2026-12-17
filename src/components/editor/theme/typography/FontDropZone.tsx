@@ -1,5 +1,5 @@
 import { useId, useRef } from "react";
-import { maxFontFileSizeMB } from "../../utils/customFont";
+import { maxFontFileSizeMB } from "../../../../utils/customFont";
 import type { ReactNode, Ref } from "react";
 import modalStyles from "./FontModal.module.css";
 import styles from "./CustomFontForm.module.css";

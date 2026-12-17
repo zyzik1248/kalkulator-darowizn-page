@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { colorFields } from "../constants/colorFields";
-import { colorPalettes, paletteEntries } from "../constants/colorPalettes";
-import ColorModal from "./colors/ColorModal";
-import ContrastSummary from "./colors/ContrastSummary";
-import PaletteModal from "./colors/PaletteModal";
-import QuickPalettes from "./colors/QuickPalettes";
-import type { ColorField, ColorSettingsProps } from "../types/colorPalette";
-import buttonStyles from "./Button.module.css";
+import { colorFields } from "../../../../constants/colorFields";
+import { colorPalettes, paletteEntries } from "../../../../constants/colorPalettes";
+import ColorModal from "./ColorModal";
+import ContrastSummary from "./ContrastSummary";
+import PaletteModal from "./PaletteModal";
+import QuickPalettes from "./QuickPalettes";
+import type { ColorField, ColorSettingsProps } from "../../../../types/colorPalette";
+import buttonStyles from "../../../Button.module.css";
 import styles from "./ColorSettings.module.css";
 
 function ColorSettings({ colors, buttonContrast, onSelectPalette, onUpdateColor }: ColorSettingsProps) {

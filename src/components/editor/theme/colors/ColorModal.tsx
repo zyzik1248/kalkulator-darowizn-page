@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { contrastRatio, MIN_TEXT_CONTRAST } from "../../utils/contrast";
-import Modal from "../Modal";
-import type { ColorModalProps } from "../../types/colorPalette";
-import buttonStyles from "../Button.module.css";
+import { contrastRatio, MIN_TEXT_CONTRAST } from "../../../../utils/contrast";
+import Modal from "../../../Modal";
+import type { ColorModalProps } from "../../../../types/colorPalette";
+import buttonStyles from "../../../Button.module.css";
 import styles from "./ColorDialogs.module.css";
 
 function ColorModal({ label, suggestions, value, onClose, onApply }: ColorModalProps) {

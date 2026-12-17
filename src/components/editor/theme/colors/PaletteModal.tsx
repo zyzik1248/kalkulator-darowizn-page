@@ -1,7 +1,7 @@
-import { paletteEntries } from "../../constants/colorPalettes";
-import Modal from "../Modal";
-import type { ColorPalette, PaletteModalProps } from "../../types/colorPalette";
-import buttonStyles from "../Button.module.css";
+import { paletteEntries } from "../../../../constants/colorPalettes";
+import Modal from "../../../Modal";
+import type { ColorPalette, PaletteModalProps } from "../../../../types/colorPalette";
+import buttonStyles from "../../../Button.module.css";
 import styles from "./ColorDialogs.module.css";
 
 type PaletteCardProps = {

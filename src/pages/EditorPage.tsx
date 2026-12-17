@@ -1,15 +1,14 @@
 import CalculatorPreview from "../components/CalculatorPreview";
-import ColorSettings from "../components/ColorSettings";
-import TypographySettings from "../components/TypographySettings";
 import SettingsPanel from "../components/editor/settings/SettingsPanel";
+import ThemePanel from "../components/editor/theme/ThemePanel";
 import useEditorDraft from "../hooks/useEditorDraft";
 import { getPreviewAppearance } from "../utils/getPreviewAppearance";
 import styles from "./EditorPage.module.css";
 
 function EditorPage() {
   const { draft, isReady, restoreMessage, saveMessage, updateDraft, applyCustomFont, removeCustomFont } = useEditorDraft();
-  const { colors, typography, customFont, widgetSize, previewDevice } = draft;
-  const { widgetWidth, buttons, buttonFill, buttonText } = getPreviewAppearance(draft);
+  const { colors, typography, widgetSize, previewDevice } = draft;
+  const { widgetWidth, buttons } = getPreviewAppearance(draft);
 
   return (
     <main className={styles.editorPage}>
@@ -19,27 +18,12 @@ function EditorPage() {
         <div role="status">{!isReady ? "Wczytywanie szkicu…" : restoreMessage || saveMessage}</div>
       </header>
       {isReady && <div className={styles.editorWorkspace}>
-        <aside className={styles.themePanel} aria-labelledby="calculator-theme">
-          <h2 id="calculator-theme">Motyw i typografia</h2>
-          <ColorSettings
-            colors={colors}
-            buttonContrast={{
-              text: buttonText,
-              background: buttons.variant === "filled" ? buttonFill : colors.background,
-            }}
-            onSelectPalette={(colors) => updateDraft({ colors })}
-            onUpdateColor={(key, value) => updateDraft((previous) => ({
-              colors: { ...previous.colors, [key]: value },
-            }))}
-          />
-          <TypographySettings
-            typography={typography}
-            customFont={customFont}
-            onChange={(typography) => updateDraft({ typography })}
-            onApplyCustomFont={applyCustomFont}
-            onRemoveCustomFont={removeCustomFont}
-          />
-        </aside>
+        <ThemePanel
+          draft={draft}
+          updateDraft={updateDraft}
+          applyCustomFont={applyCustomFont}
+          removeCustomFont={removeCustomFont}
+        />
         <CalculatorPreview
           colors={colors}
           buttons={buttons}

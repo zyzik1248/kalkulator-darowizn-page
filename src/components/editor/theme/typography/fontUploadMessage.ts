@@ -1,5 +1,5 @@
-import { maxFontFileSizeMB } from "../../utils/customFont";
-import type { FontUploadError } from "../../utils/fontUploadValidation";
+import { maxFontFileSizeMB } from "../../../../utils/customFont";
+import type { FontUploadError } from "../../../../utils/fontUploadValidation";
 export function fontUploadMessage(error: FontUploadError) {
   switch (error.kind) {
     case "format":

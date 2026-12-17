@@ -1,6 +1,6 @@
-import { contrastRatio, MIN_TEXT_CONTRAST } from "../../utils/contrast";
-import type { ColorSettingsProps } from "../../types/colorPalette";
-import styles from "../ColorSettings.module.css";
+import { contrastRatio, MIN_TEXT_CONTRAST } from "../../../../utils/contrast";
+import type { ColorSettingsProps } from "../../../../types/colorPalette";
+import styles from "./ColorSettings.module.css";
 
 export default function ContrastSummary({ colors, buttonContrast }: Pick<ColorSettingsProps, "colors" | "buttonContrast">) {
   const contrasts = [
