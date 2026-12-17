@@ -16,6 +16,7 @@ export type EditorDraft = {
   customWidth: number;
   buttonVariant: ButtonAppearance["variant"];
   buttonStyles: Record<ButtonAppearance["variant"], ButtonAppearance>;
+  fieldRadius: number;
   previewDevice: PreviewDevice;
 };
 
@@ -29,5 +30,6 @@ export const defaultEditorDraft: EditorDraft = {
     filled: { variant: "filled", radius: 16 },
     outline: { variant: "outline", radius: 16, outlineWidth: 2 },
   },
+  fieldRadius: 14,
   previewDevice: "desktop",
 };

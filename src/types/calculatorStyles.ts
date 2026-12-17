@@ -11,6 +11,7 @@ export type CalculatorStyles = CSSProperties & {
   "--dc-button-text"?: string;
   "--dc-button-radius"?: string;
   "--dc-button-outline-width"?: string;
+  "--dc-field-radius": string;
 
   "--dc-font-family"?: string;
   "--dc-text-size"?: string;

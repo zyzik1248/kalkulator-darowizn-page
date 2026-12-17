@@ -1,6 +1,7 @@
 import ButtonSettings from "../components/ButtonSettings";
 import CalculatorPreview from "../components/CalculatorPreview";
 import ColorSettings from "../components/ColorSettings";
+import FieldSettings from "../components/FieldSettings";
 import TypographySettings from "../components/TypographySettings";
 import WidgetSizeSettings from "../components/WidgetSizeSettings";
 import { getWidgetWidth } from "../constants/widgetSizes";
@@ -47,6 +48,7 @@ function EditorPage() {
         <CalculatorPreview
           colors={colors}
           buttons={buttons}
+          fieldRadius={draft.fieldRadius}
           typography={typography}
           widgetWidth={widgetWidth}
           widgetSize={widgetSize}
@@ -70,6 +72,10 @@ function EditorPage() {
             onChange={(appearance) => updateDraft((previous) => ({
               buttonStyles: { ...previous.buttonStyles, [appearance.variant]: appearance },
             }))}
+          />
+          <FieldSettings
+            radius={draft.fieldRadius}
+            onChange={(fieldRadius) => updateDraft({ fieldRadius })}
           />
         </aside>
       </div>}

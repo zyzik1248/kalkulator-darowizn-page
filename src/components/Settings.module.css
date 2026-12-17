@@ -36,6 +36,10 @@
   padding-top: 16px;
 }
 
+.sectionContent {
+  margin-top: var(--editor-gap-md);
+}
+
 .label {
   display: block;
   margin-bottom: 8px;

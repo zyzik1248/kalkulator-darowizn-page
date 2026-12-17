@@ -1,11 +1,8 @@
 import { maxWidgetWidth } from "../constants/widgetSizes";
 import { useElementWidth } from "../hooks/useElementWidth";
-import CalculatorWidget from "./CalculatorWidget";
+import CalculatorWidget, { type WidgetProps } from "./CalculatorWidget";
 import type { PreviewDevice } from "../constants/editorDraft";
-import type { Typography } from "../constants/typography";
 import type { WidgetSize } from "../constants/widgetSizes";
-import type { ButtonAppearance } from "../types/buttonAppearance";
-import type { ColorsProps } from "../types/colorPalette";
 import styles from "./CalculatorPreview.module.css";
 
 const phoneWidth = 390;
@@ -16,16 +13,14 @@ const previewDevices = [
   { value: "phone", label: "Telefon" },
 ] as const;
 
-type PreviewProps = ColorsProps & {
-  buttons: ButtonAppearance;
-  typography: Typography;
+type PreviewProps = WidgetProps & {
   widgetWidth?: number;
   widgetSize: WidgetSize;
   device: PreviewDevice;
   onDeviceChange: (device: PreviewDevice) => void;
 };
 
-function CalculatorPreview({ colors, buttons, typography, widgetWidth, widgetSize, device, onDeviceChange }: PreviewProps) {
+function CalculatorPreview({ widgetWidth, widgetSize, device, onDeviceChange, ...widget }: PreviewProps) {
   const { ref: slot, width: availableWidth } = useElementWidth();
 
   const isPhone = device === "phone";
@@ -75,7 +70,7 @@ function CalculatorPreview({ colors, buttons, typography, widgetWidth, widgetSiz
                     <span>Kalkulator · {actualWidth} px</span>
                   </div>
                 )}
-                <CalculatorWidget colors={colors} buttons={buttons} typography={typography} />
+                <CalculatorWidget {...widget} />
               </div>
             </div>
           </div>

@@ -58,8 +58,8 @@ function useEditorDraft() {
         }
 
         if (saved) {
-          restoredDraft.current = saved;
-          setDraft(saved);
+          restoredDraft.current = { ...defaultEditorDraft, ...saved };
+          setDraft(restoredDraft.current);
         }
       } catch {
         if (active) setRestoreMessage("Zapis lokalny jest niedostępny. Zmiany mogą zniknąć po odświeżeniu.");

@@ -4,7 +4,13 @@ import type { ButtonAppearance } from "../types/buttonAppearance";
 import type { CalculatorStyles } from "../types/calculatorStyles";
 import type { ColorsProps } from "../types/colorPalette";
 
-function CalculatorWidget({ colors, buttons, typography }: ColorsProps & { buttons: ButtonAppearance; typography: Typography }) {
+export type WidgetProps = ColorsProps & {
+  fieldRadius: number;
+  buttons: ButtonAppearance;
+  typography: Typography;
+};
+
+function CalculatorWidget({ colors, buttons, fieldRadius, typography }: WidgetProps) {
   const calculatorStyles: CalculatorStyles = {
     "--dc-color-accent": colors.accent,
     "--dc-color-background": colors.background,
@@ -14,6 +20,7 @@ function CalculatorWidget({ colors, buttons, typography }: ColorsProps & { butto
     "--dc-button-fill": buttons.fill,
     "--dc-button-text": buttons.text,
     "--dc-button-radius": `${buttons.radius}px`,
+    "--dc-field-radius": `${fieldRadius}px`,
     "--dc-button-outline-width": buttons.outlineWidth === undefined ? undefined : `${buttons.outlineWidth}px`,
     "--dc-font-family": fontFamily(typography.font),
     "--dc-text-size": `${typography.textSize}px`,
