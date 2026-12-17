@@ -1,0 +1,90 @@
+.field {
+  margin-top: var(--editor-gap-md);
+}
+
+.heading,
+.footer {
+  display: flex;
+  align-items: center;
+  gap: var(--editor-gap-sm);
+  color: var(--editor-text-muted);
+}
+
+.heading {
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.heading span {
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: #e9f4ec;
+  color: #1b6b3d;
+  font: 10px/14px "IBM Plex Mono", monospace;
+  text-transform: uppercase;
+}
+
+/* Mirror wrapping so the textarea also grows after switching tabs or resizing. */
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.content::after,
+.content textarea {
+  grid-area: 1 / 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+}
+
+.content::after {
+  content: attr(data-text) " ";
+  visibility: hidden;
+}
+
+.content textarea {
+  width: 100%;
+  resize: none;
+  border-color: var(--editor-border-control);
+  border-radius: var(--editor-radius-md);
+}
+
+.content textarea:focus-visible {
+  outline: 3px solid #3475bf;
+  outline-offset: 2px;
+}
+
+.content textarea[aria-invalid="true"] {
+  border-color: var(--editor-accent);
+}
+
+.footer {
+  justify-content: flex-end;
+  min-height: 24px;
+  margin-top: 2px;
+  font: 11px/16px "IBM Plex Mono", monospace;
+}
+
+.footer button {
+  min-height: 24px;
+  color: var(--editor-accent);
+  font: 600 12px/16px "Schibsted Grotesk", Arial, sans-serif;
+}
+
+.footer button:hover {
+  text-decoration: underline;
+}
+
+.field:has([aria-invalid="true"]) .footer,
+.error {
+  color: var(--editor-accent);
+}
+
+.error {
+  font-size: 13px;
+  line-height: 18px;
+}

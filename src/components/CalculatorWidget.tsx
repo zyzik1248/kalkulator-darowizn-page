@@ -1,18 +1,19 @@
 import { fontFamily } from "../constants/typography";
-import type { CardAppearance } from "../constants/editorDraft";
+import type { CardAppearance, HeaderText } from "../constants/editorDraft";
 import type { Typography } from "../constants/typography";
 import type { ButtonAppearance } from "../types/buttonAppearance";
 import type { CalculatorStyles } from "../types/calculatorStyles";
 import type { ColorsProps } from "../types/colorPalette";
 
 export type WidgetProps = ColorsProps & {
+  header: HeaderText;
   card: CardAppearance;
   fieldRadius: number;
   buttons: ButtonAppearance;
   typography: Typography;
 };
 
-function CalculatorWidget({ colors, buttons, fieldRadius, card, typography }: WidgetProps) {
+function CalculatorWidget({ colors, buttons, fieldRadius, card, header, typography }: WidgetProps) {
   const calculatorStyles: CalculatorStyles = {
     "--dc-color-accent": colors.accent,
     "--dc-color-background": colors.background,
@@ -36,6 +37,8 @@ function CalculatorWidget({ colors, buttons, fieldRadius, card, typography }: Wi
   return (
     <donation-calculator
       style={calculatorStyles}
+      data-header-title={header.title}
+      data-header-description={header.description}
       data-button-variant={buttons.variant}
       data-foundation-name={typography.foundationName.trim()}
     />

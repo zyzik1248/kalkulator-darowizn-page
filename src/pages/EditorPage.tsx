@@ -1,3 +1,5 @@
+import { useState } from "react";
+import HeaderSettings from "../components/HeaderSettings";
 import AppearanceSettingsGroup from "../components/AppearanceSettingsGroup";
 import ButtonSettings from "../components/ButtonSettings";
 import CalculatorPreview from "../components/CalculatorPreview";
@@ -11,7 +13,13 @@ import { getWidgetWidth } from "../constants/widgetSizes";
 import useEditorDraft from "../hooks/useEditorDraft";
 import styles from "./EditorPage.module.css";
 
+const tabs = [
+  { id: "appearance", label: "Wygląd" },
+  { id: "texts", label: "Teksty" },
+] as const;
+
 function EditorPage() {
+  const [activeTab, setActiveTab] = useState<typeof tabs[number]["id"]>("appearance");
   const { draft, isReady, restoreMessage, saveMessage, updateDraft, applyCustomFont, removeCustomFont } = useEditorDraft();
   const { colors, typography, customFont, widgetSize, customWidth, buttonVariant, buttonStyles, previewDevice } = draft;
   const widgetWidth = getWidgetWidth(widgetSize, customWidth);
@@ -52,6 +60,7 @@ function EditorPage() {
           colors={colors}
           buttons={buttons}
           fieldRadius={draft.fieldRadius}
+          header={draft.header}
           card={draft.card}
           typography={typography}
           widgetWidth={widgetWidth}
@@ -62,13 +71,36 @@ function EditorPage() {
         <aside className={styles.elementsPanel} aria-labelledby="calculator-elements">
           <h2 id="calculator-elements" className="sr-only">Ustawienia kalkulatora</h2>
           <div className={styles.tabs} role="tablist" aria-labelledby="calculator-elements">
-            <button type="button" role="tab" id="appearance-tab" aria-selected="true" aria-controls="appearance-panel">
-              Wygląd
-            </button>
-            <button type="button" role="tab" aria-selected="false" disabled>Teksty</button>
+            {tabs.map(({ id, label }, index) => (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                id={`${id}-tab`}
+                aria-selected={activeTab === id}
+                aria-controls={`${id}-panel`}
+                tabIndex={activeTab === id ? 0 : -1}
+                onClick={() => setActiveTab(id)}
+                onKeyDown={(event) => {
+                  const targets: Record<string, number> = {
+                    ArrowLeft: (index + tabs.length - 1) % tabs.length,
+                    ArrowRight: (index + 1) % tabs.length,
+                    Home: 0,
+                    End: tabs.length - 1,
+                  };
+                  const next = tabs[targets[event.key]];
+                  if (!next) return;
+                  event.preventDefault();
+                  setActiveTab(next.id);
+                  document.getElementById(`${next.id}-tab`)?.focus();
+                }}
+              >
+                {label}
+              </button>
+            ))}
             <button type="button" role="tab" aria-selected="false" disabled>Kwoty</button>
           </div>
-          <div role="tabpanel" id="appearance-panel" aria-labelledby="appearance-tab">
+          <div role="tabpanel" id="appearance-panel" aria-labelledby="appearance-tab" hidden={activeTab !== "appearance"}>
             <AppearanceSettingsGroup
               isDefault={isDefaultAppearance(draft)}
               onReset={() => updateDraft(defaultAppearance)}
@@ -95,6 +127,9 @@ function EditorPage() {
               />
               <CardSettings card={draft.card} onChange={(card) => updateDraft({ card })} />
             </AppearanceSettingsGroup>
+          </div>
+          <div role="tabpanel" id="texts-panel" aria-labelledby="texts-tab" hidden={activeTab !== "texts"}>
+            <HeaderSettings header={draft.header} onChange={(header) => updateDraft({ header })} />
           </div>
         </aside>
       </div>}

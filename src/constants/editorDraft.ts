@@ -24,7 +24,15 @@ export type Appearance = {
   card: CardAppearance;
 };
 
+export const defaultHeader = {
+  title: "Ile naprawdę kosztuje Cię darowizna?",
+  description: "Cztery pytania. Policzymy Twój limit odliczenia i pokażemy, ile z darowizny pokrywa niższy podatek.",
+};
+
+export type HeaderText = typeof defaultHeader;
+
 export type EditorDraft = Appearance & {
+  header: HeaderText;
   colors: ColorPalette;
   typography: Typography;
   customFont?: CustomFontUpload;
@@ -45,6 +53,7 @@ export const defaultAppearance: Appearance = {
 
 export const defaultEditorDraft: EditorDraft = {
   ...defaultAppearance,
+  header: defaultHeader,
   colors: colorPalettes.classic,
   typography: defaultTypography,
   previewDevice: "desktop",
