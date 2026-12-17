@@ -64,7 +64,7 @@ function CalculatorPreview({ widgetWidth, widgetSize, device, onDeviceChange, ..
               data-sidebar={showSidebar || undefined}
             >
               {showSidebar && <div className={styles.mockArticle} aria-hidden="true" />}
-              <div className={styles.widgetSlot} data-size={widgetSize} style={{ width: actualWidth }}>
+              <div className={styles.widgetSlot} style={{ width: actualWidth }}>
                 {widgetWidth !== undefined && (
                   <div className={styles.widthMarker}>
                     <span>Kalkulator · {actualWidth} px</span>

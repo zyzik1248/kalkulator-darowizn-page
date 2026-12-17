@@ -1,5 +1,6 @@
 import ButtonSettings from "../components/ButtonSettings";
 import CalculatorPreview from "../components/CalculatorPreview";
+import CardSettings from "../components/CardSettings";
 import ColorSettings from "../components/ColorSettings";
 import FieldSettings from "../components/FieldSettings";
 import TypographySettings from "../components/TypographySettings";
@@ -49,6 +50,7 @@ function EditorPage() {
           colors={colors}
           buttons={buttons}
           fieldRadius={draft.fieldRadius}
+          card={draft.card}
           typography={typography}
           widgetWidth={widgetWidth}
           widgetSize={widgetSize}
@@ -77,6 +79,7 @@ function EditorPage() {
             radius={draft.fieldRadius}
             onChange={(fieldRadius) => updateDraft({ fieldRadius })}
           />
+          <CardSettings card={draft.card} onChange={(card) => updateDraft({ card })} />
         </aside>
       </div>}
     </main>

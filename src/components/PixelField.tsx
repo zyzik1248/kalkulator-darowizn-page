@@ -10,13 +10,19 @@ type Props = {
   disabled?: boolean;
   placeholder?: string;
   help?: string;
+  describedBy?: string;
   onChange: (value: number) => void;
 };
 
-function PixelField({ label, value, min, max, disabled, placeholder, help, onChange }: Props) {
+function PixelField({ label, value, min, max, disabled, placeholder, help, describedBy, onChange }: Props) {
   const id = useId();
   const [draft, setDraft] = useState<string>();
   const input = disabled || draft === undefined ? String(value ?? "") : draft;
+  const ariaDescribedBy  = [
+    describedBy,
+    help && `${id}-help`,
+    `${id}-error`,
+  ].filter(Boolean).join(" ");
 
   function isValid(text: string) {
     return /^\d+$/.test(text) && Number(text) >= min && Number(text) <= max;
@@ -42,7 +48,7 @@ function PixelField({ label, value, min, max, disabled, placeholder, help, onCha
           disabled={disabled}
           placeholder={placeholder}
           aria-invalid={showError}
-          aria-describedby={help ? `${id}-help ${id}-error` : `${id}-error`}
+          aria-describedby={ariaDescribedBy}
           onDraftChange={update}
         />
         <span aria-hidden="true">px</span>

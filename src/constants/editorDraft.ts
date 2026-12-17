@@ -8,6 +8,13 @@ import type { ColorPalette } from "../types/colorPalette";
 
 export type PreviewDevice = "desktop" | "phone";
 
+export type CardAppearance = {
+  radius: number;
+  padding: number;
+  shadow: boolean;
+  border: boolean;
+};
+
 export type EditorDraft = {
   colors: ColorPalette;
   typography: Typography;
@@ -17,6 +24,7 @@ export type EditorDraft = {
   buttonVariant: ButtonAppearance["variant"];
   buttonStyles: Record<ButtonAppearance["variant"], ButtonAppearance>;
   fieldRadius: number;
+  card: CardAppearance;
   previewDevice: PreviewDevice;
 };
 
@@ -31,5 +39,6 @@ export const defaultEditorDraft: EditorDraft = {
     outline: { variant: "outline", radius: 16, outlineWidth: 2 },
   },
   fieldRadius: 14,
+  card: { radius: 28, padding: 36, shadow: false, border: true },
   previewDevice: "desktop",
 };

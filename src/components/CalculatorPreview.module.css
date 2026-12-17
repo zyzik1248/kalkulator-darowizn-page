@@ -152,10 +152,6 @@
   margin-inline: auto;
 }
 
-.widgetSlot:is([data-size="sidebar"], [data-size="custom"]) {
-  --dc-card-radius: 28px;
-}
-
 .widthMarker {
   margin-bottom: 4px;
   padding-bottom: 8px;
