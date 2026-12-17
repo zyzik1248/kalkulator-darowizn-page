@@ -1,14 +1,13 @@
 import { useId, useRef, useState } from "react";
-import { loadCustomFontFaces, validateFontFiles } from "../utils/customFont";
-
-type LoadedFontFile = { file: File; face: FontFace };
+import { inspectFontFiles, validateFontFiles } from "../utils/fontUploadValidation";
+import type { FontUploadError, LoadedFontFile } from "../utils/fontUploadValidation";
 
 function useCustomFontFiles(onLoaded: (firstFile: File) => void) {
   const id = useId();
   const request = useRef(0);
   const [loadedFiles, setLoadedFiles] = useState<LoadedFontFile[]>([]);
   const [pendingFiles, setPendingFiles] = useState<File[]>([]);
-  const [error, setError] = useState("");
+  const [error, setError] = useState<FontUploadError | null>(null);
 
   function cancelLoading() {
     request.current++;
@@ -28,12 +27,14 @@ function useCustomFontFiles(onLoaded: (firstFile: File) => void) {
 
     const family = `dc-custom-${id.replace(/[^\w-]/g, "")}-${selection}`;
     try {
-      const faces = await loadCustomFontFaces(files, family);
+      const result = await inspectFontFiles(files, family);
       if (request.current !== selection) return;
-      setLoadedFiles(files.map((file, index) => ({ file, face: faces[index] })));
+      if ("error" in result) {
+        setError(result.error);
+        return;
+      }
+      setLoadedFiles(result.loadedFiles);
       onLoaded(files[0]);
-    } catch {
-      if (request.current === selection) setError("Nie udało się odczytać fontu. Wybierz poprawny plik WOFF2.");
     } finally {
       if (request.current === selection) setPendingFiles([]);
     }

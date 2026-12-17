@@ -1,9 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import useCustomFontFiles from "../../hooks/useCustomFontFiles";
 import { fontVariantsLabel } from "../../utils/customFont";
 import Modal from "../Modal";
 import FontDropZone from "./FontDropZone";
 import FontFileList from "./FontFileList";
+import { fontUploadMessage } from "./fontUploadMessage";
+import FontUploadAlert from "./FontUploadAlert";
 import type { CustomFontUpload } from "../../constants/typography";
 import panelStyles from "../Settings.module.css";
 import modalStyles from "./FontModal.module.css";
@@ -19,6 +21,7 @@ function CustomFontForm({ onApply, onCancel, replacement }: Props) {
   const nameInput = useRef<HTMLInputElement>(null);
   const chooseFiles = useRef<HTMLButtonElement>(null);
   const stageMessage = useRef<HTMLDivElement>(null);
+  const alertId = useId();
   const [name, setName] = useState(replacement?.font.name ?? "");
   const [hasPermission, setPermission] = useState(false);
   const { loadedFiles, pendingFiles, isLoading, error, selectFiles, cancelLoading } =
@@ -27,6 +30,7 @@ function CustomFontForm({ onApply, onCancel, replacement }: Props) {
     });
 
   const files = loadedFiles.map(({ file }) => file);
+  const alert = error ? fontUploadMessage(error) : undefined;
   const replacementReady = Boolean(replacement && files.length);
   const showStatus = isLoading || replacementReady;
   const canApply = files.length > 0 && name.trim() !== "" && (Boolean(replacement) || hasPermission);
@@ -37,8 +41,9 @@ function CustomFontForm({ onApply, onCancel, replacement }: Props) {
 
   useEffect(() => {
     if (showStatus) stageMessage.current?.focus();
+    else if (error) chooseFiles.current?.focus();
     else initialFocus.current?.focus();
-  }, [initialFocus, showStatus]);
+  }, [error, initialFocus, showStatus]);
 
   function close() {
     cancelLoading();
@@ -66,7 +71,7 @@ function CustomFontForm({ onApply, onCancel, replacement }: Props) {
               <p>
                 {isLoading
                   ? "W tym czasie podgląd korzysta z dotychczasowego kroju."
-                  : `${fontVariantsLabel(files.length)} · poprawny format i rozmiar.`}
+                  : `${fontVariantsLabel(files.length)} · polskie znaki · poprawny format i rozmiar.`}
               </p>
             </div>
             {replacementReady && files.length === 2 && fileList}
@@ -96,13 +101,15 @@ function CustomFontForm({ onApply, onCancel, replacement }: Props) {
               isReplacement={Boolean(replacement)}
               buttonRef={chooseFiles}
               onSelect={selectFiles}
-              error={error}
+              errorSummary={alert?.summary}
+              alertId={alert ? alertId : undefined}
             >
               {fileList}
             </FontDropZone>
+            <FontUploadAlert id={alertId} content={alert} />
             {!replacement && (
               <label className={styles.permission}>
-                <input type="checkbox" role="switch" checked={hasPermission}
+                <input type="checkbox" role="switch" checked={hasPermission} disabled={Boolean(error)}
                   onChange={(event) => setPermission(event.target.checked)} />
                 Mam prawo używać fontu na stronie i w osadzonym kalkulatorze.
               </label>

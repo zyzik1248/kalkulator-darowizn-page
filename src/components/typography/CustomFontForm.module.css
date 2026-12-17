@@ -27,6 +27,7 @@
   border: 1px solid var(--editor-border-subtle);
   border-radius: var(--editor-radius-md);
   background: var(--editor-surface-muted);
+  overflow-wrap: anywhere;
 }
 
 .dropZone > p,
@@ -41,9 +42,22 @@
   overflow-wrap: anywhere;
 }
 
-.uploadError {
-  color: var(--editor-accent);
+.uploadAlert {
+  padding: 12px;
+  border-radius: var(--editor-radius-md);
+  background: #faf2df;
+  color: #734300;
   overflow-wrap: anywhere;
+}
+
+.uploadAlert p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.uploadAlert:empty {
+  position: absolute;
+  padding: 0;
 }
 
 .permission {
@@ -82,6 +96,12 @@
 
 .permission input:checked::before {
   margin-inline-start: auto;
+}
+
+.permission:has(input:disabled) {
+  color: var(--editor-text-muted);
+  opacity: .65;
+  cursor: default;
 }
 
 .uploadActions {
