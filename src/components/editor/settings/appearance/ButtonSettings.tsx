@@ -1,9 +1,9 @@
 import { useId, useState } from "react";
 import ColorModal from "../../theme/colors/ColorModal";
-import PixelField from "../../../PixelField";
+import PixelField from "../../shared/PixelField";
 import type { ButtonAppearance } from "../../../../types/buttonAppearance";
 import styles from "./ButtonSettings.module.css";
-import panelStyles from "../../../Settings.module.css";
+import panelStyles from "../../shared/Settings.module.css";
 
 const buttonVariants = [
   { value: "filled", label: "Pełny" },

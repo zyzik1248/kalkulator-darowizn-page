@@ -1,9 +1,9 @@
-import { fontFamily } from "../constants/typography";
-import type { CardAppearance, HeaderText } from "../constants/editorDraft";
-import type { Typography } from "../constants/typography";
-import type { ButtonAppearance } from "../types/buttonAppearance";
-import type { CalculatorStyles } from "../types/calculatorStyles";
-import type { ColorsProps } from "../types/colorPalette";
+import { fontFamily } from "../../../constants/typography";
+import type { CardAppearance, HeaderText } from "../../../constants/editorDraft";
+import type { Typography } from "../../../constants/typography";
+import type { ButtonAppearance } from "../../../types/buttonAppearance";
+import type { CalculatorStyles } from "../../../types/calculatorStyles";
+import type { ColorsProps } from "../../../types/colorPalette";
 
 export type WidgetProps = ColorsProps & {
   header: HeaderText;

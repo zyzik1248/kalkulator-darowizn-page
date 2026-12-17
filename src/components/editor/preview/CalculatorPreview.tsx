@@ -1,8 +1,8 @@
-import { maxWidgetWidth } from "../constants/widgetSizes";
-import { useElementWidth } from "../hooks/useElementWidth";
+import { maxWidgetWidth } from "../../../constants/widgetSizes";
+import { useElementWidth } from "../../../hooks/useElementWidth";
 import CalculatorWidget, { type WidgetProps } from "./CalculatorWidget";
-import type { PreviewDevice } from "../constants/editorDraft";
-import type { WidgetSize } from "../constants/widgetSizes";
+import type { PreviewDevice } from "../../../constants/editorDraft";
+import type { WidgetSize } from "../../../constants/widgetSizes";
 import styles from "./CalculatorPreview.module.css";
 
 const phoneWidth = 390;

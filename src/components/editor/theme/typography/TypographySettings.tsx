@@ -1,9 +1,9 @@
 import { useId } from "react";
-import PixelField from "../../../PixelField";
+import PixelField from "../../shared/PixelField";
 import FontPicker from "./FontPicker";
 import type { Typography } from "../../../../constants/typography";
 import type { CustomFontProps } from "./FontPicker";
-import panelStyles from "../../../Settings.module.css";
+import panelStyles from "../../shared/Settings.module.css";
 import styles from "./TypographySettings.module.css";
 
 type Props = CustomFontProps & {

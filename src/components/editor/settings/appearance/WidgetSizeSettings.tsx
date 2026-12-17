@@ -1,7 +1,7 @@
 import { useId } from "react";
 import { compactWidgetBreakpoint, maxWidgetWidth, minWidgetWidth, widgetSizes } from "../../../../constants/widgetSizes";
-import PixelField from "../../../PixelField";
-import panelStyles from "../../../Settings.module.css";
+import PixelField from "../../shared/PixelField";
+import panelStyles from "../../shared/Settings.module.css";
 import type { WidgetSize } from "../../../../constants/widgetSizes";
 import styles from "./WidgetSizeSettings.module.css";
 

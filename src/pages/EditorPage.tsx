@@ -1,4 +1,4 @@
-import CalculatorPreview from "../components/CalculatorPreview";
+import CalculatorPreview from "../components/editor/preview/CalculatorPreview";
 import SettingsPanel from "../components/editor/settings/SettingsPanel";
 import ThemePanel from "../components/editor/theme/ThemePanel";
 import useEditorDraft from "../hooks/useEditorDraft";

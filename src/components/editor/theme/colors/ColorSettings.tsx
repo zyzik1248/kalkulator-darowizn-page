@@ -6,7 +6,7 @@ import ContrastSummary from "./ContrastSummary";
 import PaletteModal from "./PaletteModal";
 import QuickPalettes from "./QuickPalettes";
 import type { ColorField, ColorSettingsProps } from "../../../../types/colorPalette";
-import buttonStyles from "../../../Button.module.css";
+import buttonStyles from "../../shared/Button.module.css";
 import styles from "./ColorSettings.module.css";
 
 function ColorSettings({ colors, buttonContrast, onSelectPalette, onUpdateColor }: ColorSettingsProps) {

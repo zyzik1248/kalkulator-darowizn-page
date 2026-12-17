@@ -1,4 +1,4 @@
-import Modal from "../../../Modal";
+import Modal from "../../../ui/Modal";
 import styles from "./FontModal.module.css";
 
 type Props = {

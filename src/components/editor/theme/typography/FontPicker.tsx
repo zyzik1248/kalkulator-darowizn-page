@@ -1,11 +1,11 @@
 import { useId, useState } from "react";
 import { fontFamily, presetFonts, presetFontsUrl } from "../../../../constants/typography";
 import { fontVariantsLabel } from "../../../../utils/customFont";
-import Modal from "../../../Modal";
+import Modal from "../../../ui/Modal";
 import CustomFontForm from "./CustomFontForm";
 import RemoveFontModal from "./RemoveFontModal";
 import type { CustomFontUpload, Typography } from "../../../../constants/typography";
-import panelStyles from "../../../Settings.module.css";
+import panelStyles from "../../shared/Settings.module.css";
 import modalStyles from "./FontModal.module.css";
 import styles from "./FontPicker.module.css";
 

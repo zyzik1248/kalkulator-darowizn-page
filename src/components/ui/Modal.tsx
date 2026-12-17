@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef } from "react";
-import type { ModalProps } from "../types/modal";
+import type { ModalProps } from "../../types/modal";
 import styles from "./Modal.module.css";
 
 function Modal({ title, onClose, children, className = "", initialFocus }: ModalProps) {

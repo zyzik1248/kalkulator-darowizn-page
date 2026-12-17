@@ -1,5 +1,5 @@
-import PixelField from "../../../PixelField";
-import styles from "../../../Settings.module.css";
+import PixelField from "../../shared/PixelField";
+import styles from "../../shared/Settings.module.css";
 
 type Props = {
   radius: number;

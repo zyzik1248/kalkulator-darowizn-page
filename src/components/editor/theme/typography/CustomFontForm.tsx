@@ -1,13 +1,13 @@
 import { useEffect, useId, useRef, useState } from "react";
 import useCustomFontFiles from "../../../../hooks/useCustomFontFiles";
 import { fontVariantsLabel } from "../../../../utils/customFont";
-import Modal from "../../../Modal";
+import Modal from "../../../ui/Modal";
 import FontDropZone from "./FontDropZone";
 import FontFileList from "./FontFileList";
 import { fontUploadMessage } from "./fontUploadMessage";
 import FontUploadAlert from "./FontUploadAlert";
 import type { CustomFontUpload } from "../../../../constants/typography";
-import panelStyles from "../../../Settings.module.css";
+import panelStyles from "../../shared/Settings.module.css";
 import modalStyles from "./FontModal.module.css";
 import styles from "./CustomFontForm.module.css";
 
