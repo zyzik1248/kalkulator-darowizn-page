@@ -1,27 +1,43 @@
-import { useState } from "react";
-import CalculatorPreview from "../components/CalculatorPreview";
-import ColorSettings from "../components/ColorSettings";
-import { colorPalettes } from "../constants/colorPalettes";
-import type { ColorPalette } from "../types/colorPalette";
+import CalculatorPreview from "../components/editor/preview/CalculatorPreview";
+import SettingsPanel from "../components/editor/settings/SettingsPanel";
+import ThemePanel from "../components/editor/theme/ThemePanel";
+import useEditorDraft from "../hooks/useEditorDraft";
+import { getPreviewAppearance } from "../utils/getPreviewAppearance";
 import styles from "./EditorPage.module.css";
 
 function EditorPage() {
-  const [colors, setColors] = useState<ColorPalette>(colorPalettes.classic);
-  const selectPalette = (palette: ColorPalette) => setColors({ ...palette });
-  const updateColor = (key: keyof ColorPalette, value: string) => {
-    setColors((previous) => ({ ...previous, [key]: value }));
-  };
+  const { draft, isReady, restoreMessage, saveMessage, updateDraft, applyCustomFont, removeCustomFont } = useEditorDraft();
+  const { colors, typography, widgetSize, previewDevice } = draft;
+  const { widgetWidth, buttons } = getPreviewAppearance(draft);
 
   return (
     <main className={styles.editorPage}>
       <header className={styles.editorHeading}>
         <h1>Dostosuj wygląd kalkulatora</h1>
         <p>Dopasuj go do swojej strony. Każdą zmianę zobaczysz od razu w podglądzie.</p>
+        <div role="status">{!isReady ? "Wczytywanie szkicu…" : restoreMessage || saveMessage}</div>
       </header>
-      <div className={styles.editorWorkspace}>
-        <ColorSettings colors={colors} onSelectPalette={selectPalette} onUpdateColor={updateColor} />
-        <CalculatorPreview colors={colors} />
-      </div>
+      {isReady && <div className={styles.editorWorkspace}>
+        <ThemePanel
+          draft={draft}
+          updateDraft={updateDraft}
+          applyCustomFont={applyCustomFont}
+          removeCustomFont={removeCustomFont}
+        />
+        <CalculatorPreview
+          colors={colors}
+          buttons={buttons}
+          fieldRadius={draft.fieldRadius}
+          header={draft.header}
+          card={draft.card}
+          typography={typography}
+          widgetWidth={widgetWidth}
+          widgetSize={widgetSize}
+          device={previewDevice}
+          onDeviceChange={(previewDevice) => updateDraft({ previewDevice })}
+        />
+        <SettingsPanel draft={draft} updateDraft={updateDraft} />
+      </div>}
     </main>
   );
 }

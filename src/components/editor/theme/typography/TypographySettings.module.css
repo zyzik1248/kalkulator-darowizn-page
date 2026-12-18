@@ -1,0 +1,10 @@
+.heading {
+  margin-bottom: 12px;
+}
+
+.sizes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--editor-gap-md);
+  margin-block: 12px;
+}

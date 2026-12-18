@@ -1,15 +1,3 @@
-.colorSettings {
-  padding: 24px;
-  background: var(--editor-surface);
-}
-
-.colorSettings > h2 {
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: -.01em;
-  margin-bottom: 16px;
-}
-
 .colorSettings > h3 {
   font-size: 16px;
   font-weight: 600;

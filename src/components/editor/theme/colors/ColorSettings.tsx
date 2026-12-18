@@ -1,15 +1,15 @@
 import { useState } from "react";
-import { colorFields } from "../constants/colorFields";
-import { paletteEntries } from "../constants/colorPalettes";
-import ColorModal from "./colors/ColorModal";
-import ContrastSummary from "./colors/ContrastSummary";
-import PaletteModal from "./colors/PaletteModal";
-import QuickPalettes from "./colors/QuickPalettes";
-import type { ColorField, ColorSettingsProps } from "../types/colorPalette";
-import buttonStyles from "./Button.module.css";
+import { colorFields } from "../../../../constants/colorFields";
+import { colorPalettes, paletteEntries } from "../../../../constants/colorPalettes";
+import ColorModal from "./ColorModal";
+import ContrastSummary from "./ContrastSummary";
+import PaletteModal from "./PaletteModal";
+import QuickPalettes from "./QuickPalettes";
+import type { ColorField, ColorSettingsProps } from "../../../../types/colorPalette";
+import buttonStyles from "../../shared/Button.module.css";
 import styles from "./ColorSettings.module.css";
 
-function ColorSettings({ colors, onSelectPalette, onUpdateColor }: ColorSettingsProps) {
+function ColorSettings({ colors, buttonContrast, onSelectPalette, onUpdateColor }: ColorSettingsProps) {
   const [isPaletteOpen, setPaletteOpen] = useState(false);
   const [editingField, setEditingField] = useState<ColorField | null>(null);
   const selectedPalette = paletteEntries.find(({ colors: palette }) =>
@@ -17,8 +17,7 @@ function ColorSettings({ colors, onSelectPalette, onUpdateColor }: ColorSettings
   );
 
   return (
-    <aside className={styles.colorSettings} aria-label="Ustawienia kolorów">
-      <h2>Motyw i typografia</h2>
+    <section className={styles.colorSettings}>
       <h3>Paleta kolorów</h3>
       <QuickPalettes selected={selectedPalette?.key} onSelectPalette={onSelectPalette} />
       <button
@@ -49,19 +48,22 @@ function ColorSettings({ colors, onSelectPalette, onUpdateColor }: ColorSettings
           );
         })}
       </div>
-      <ContrastSummary colors={colors} />
+      <ContrastSummary colors={colors} buttonContrast={buttonContrast} />
       {isPaletteOpen && (
         <PaletteModal selected={selectedPalette?.key} onClose={() => setPaletteOpen(false)} onSelect={onSelectPalette} />
       )}
       {editingField && (
         <ColorModal
-          field={editingField}
+          label={editingField.label}
+          suggestions={[colorPalettes.classic, colorPalettes.forest, colorPalettes.graphite].map(
+            (palette) => palette[editingField.key],
+          )}
           value={colors[editingField.key]}
           onClose={() => setEditingField(null)}
           onApply={(value) => onUpdateColor(editingField.key, value)}
         />
       )}
-    </aside>
+    </section>
   );
 }
 

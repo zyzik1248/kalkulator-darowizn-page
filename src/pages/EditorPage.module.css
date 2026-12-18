@@ -26,6 +26,7 @@
 }
 
 :where(.editorPage) button:focus-visible,
+:where(.editorPage) summary:focus-visible,
 :where(.editorPage) input:focus-visible {
   outline: 3px solid #3475bf;
   outline-offset: 2px;
@@ -51,7 +52,13 @@
 .editorWorkspace {
   flex: 1;
   display: grid;
-  grid-template-columns: 272px minmax(0, 1fr);
+  grid-template-columns: 272px minmax(0, 1fr) 296px;
+}
+
+@media (max-width: 1100px) {
+  .editorWorkspace {
+    grid-template-columns: 272px minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 760px) {

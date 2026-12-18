@@ -1,20 +1,13 @@
 import { useState } from "react";
-import { colorPalettes } from "../../constants/colorPalettes";
-import { contrastRatio, MIN_TEXT_CONTRAST } from "../../utils/contrast";
-import Modal from "../Modal";
-import type { ColorModalProps } from "../../types/colorPalette";
-import buttonStyles from "../Button.module.css";
+import { contrastRatio, MIN_TEXT_CONTRAST } from "../../../../utils/contrast";
+import Modal from "../../../ui/Modal";
+import type { ColorModalProps } from "../../../../types/colorPalette";
+import buttonStyles from "../../shared/Button.module.css";
 import styles from "./ColorDialogs.module.css";
 
-function ColorModal({ field, value, onClose, onApply }: ColorModalProps) {
+function ColorModal({ label, suggestions, value, onClose, onApply }: ColorModalProps) {
   const [draft, setDraft] = useState(value);
-  const { key, label } = field;
   const isValidHex = /^#[0-9a-fA-F]{6}$/.test(draft);
-  const suggestions = [...new Set([
-    colorPalettes.classic[key],
-    colorPalettes.forest[key],
-    colorPalettes.graphite[key],
-  ])];
 
   const sampleColor = isValidHex ? draft : value;
   const sampleStyle = {
@@ -60,7 +53,7 @@ function ColorModal({ field, value, onClose, onApply }: ColorModalProps) {
         aria-describedby="hex-message"
       />
       <div className={styles.colorSuggestions}>
-        {suggestions.map((color) => (
+        {[...new Set(suggestions)].map((color) => (
           <button type="button" key={color} onClick={() => setDraft(color)}>
             {color}
           </button>

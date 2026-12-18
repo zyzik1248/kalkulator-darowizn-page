@@ -1,5 +1,3 @@
-import type { CSSProperties } from "react";
-
 export type ColorPalette = {
   accent: string;
   background: string;
@@ -13,16 +11,9 @@ export type ColorField = {
   label: string;
 };
 
-export type CalculatorColorProperties = CSSProperties & {
-  "--dc-color-accent": string;
-  "--dc-color-background": string;
-  "--dc-color-card": string;
-  "--dc-color-text": string;
-  "--dc-color-border": string;
-};
-
 export type ColorSettingsProps = {
   colors: ColorPalette;
+  buttonContrast: { text: string; background: string };
   onSelectPalette: (palette: ColorPalette) => void;
   onUpdateColor: (key: keyof ColorPalette, value: string) => void;
 };
@@ -43,7 +34,8 @@ export type PaletteModalProps = {
 };
 
 export type ColorModalProps = {
-  field: ColorField;
+  label: string;
+  suggestions: string[];
   value: string;
   onClose: () => void;
   onApply: (value: string) => void;
