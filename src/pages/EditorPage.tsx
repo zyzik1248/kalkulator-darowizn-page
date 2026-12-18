@@ -29,6 +29,7 @@ function EditorPage() {
         />
         <CalculatorPreview
           amounts={draft.amounts}
+          customAmounts={draft.customAmounts}
           previewPeriod={period}
           onPeriodChange={setPeriod}
           colors={colors}

@@ -1,5 +1,6 @@
 import { useId } from "react";
 import type { CardAppearance } from "../../../../constants/editorDraft";
+import SwitchField from "../../shared/SwitchField";
 import PixelField from "../../shared/PixelField";
 import styles from "./CardSettings.module.css";
 import panelStyles from "../../shared/Settings.module.css";
@@ -42,15 +43,12 @@ function CardSettings({ card, onChange }: Props) {
           Na mniejszych ekranach odstęp zmniejszy się automatycznie.
         </p>
         {switches.map(({ key, label }) => (
-          <label key={key} className={styles.switchRow}>
-            {label}
-            <input
-              type="checkbox"
-              role="switch"
-              checked={card[key]}
-              onChange={(event) => onChange({ ...card, [key]: event.target.checked })}
-            />
-          </label>
+          <SwitchField
+            key={key}
+            label={label}
+            checked={card[key]}
+            onChange={(checked) => onChange({ ...card, [key]: checked })}
+          />
         ))}
       </div>
     </details>

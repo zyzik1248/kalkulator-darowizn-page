@@ -4,3 +4,9 @@
   font-size: 13px;
   line-height: 18px;
 }
+
+.customAmount {
+  margin-top: 16px;
+  padding-top: 4px;
+  border-top: 1px solid var(--editor-border-subtle);
+}

@@ -1,6 +1,7 @@
 import { useId } from "react";
 import type { DonationPeriod } from "../../../../types/donationAmounts";
 import type { SettingsProps } from "../SettingsPanel";
+import CustomAmountSettings from "./CustomAmountSettings";
 import AmountList from "./AmountList";
 import segmented from "../../shared/SegmentedControl.module.css";
 import styles from "./AmountsTab.module.css";
@@ -41,6 +42,12 @@ function AmountsTab({ draft, updateDraft, period, setPeriod }: Props) {
             list={draft.amounts[value]}
             onChange={(list) => updateDraft((previous) => ({
               amounts: { ...previous.amounts, [value]: list },
+            }))}
+          />
+          <CustomAmountSettings
+            settings={draft.customAmounts[value]}
+            onChange={(settings) => updateDraft((previous) => ({
+              customAmounts: { ...previous.customAmounts, [value]: settings },
             }))}
           />
         </div>

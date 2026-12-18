@@ -3,7 +3,7 @@ import type { AmountOption } from "../types/donationAmounts";
 // The embedded calculator accepts amounts below 100 million zł.
 const maxAmount = 99_999_999;
 
-function amountError(value: string) {
+export function amountError(value: string) {
   if (!value.trim()) return "Wpisz kwotę.";
   if (/^-?\d+$/.test(value) && Number(value) <= 0) return "Kwota musi być większa od 0.";
   if (!/^\d+$/.test(value)) return "Wpisz kwotę w pełnych złotych.";

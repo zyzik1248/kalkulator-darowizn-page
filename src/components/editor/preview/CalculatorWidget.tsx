@@ -1,6 +1,6 @@
 import { fontFamily } from "../../../constants/typography";
 import type { CardAppearance, HeaderText } from "../../../constants/editorDraft";
-import type { AmountListDraft, DonationAmounts, DonationPeriod } from "../../../types/donationAmounts";
+import type { AmountListDraft, CustomAmountDraft, DonationAmounts, DonationPeriod } from "../../../types/donationAmounts";
 import type { Typography } from "../../../constants/typography";
 import type { ButtonAppearance } from "../../../types/buttonAppearance";
 import type { CalculatorStyles } from "../../../types/calculatorStyles";
@@ -8,6 +8,7 @@ import type { ColorsProps } from "../../../types/colorPalette";
 
 export type WidgetProps = ColorsProps & {
   amounts: DonationAmounts;
+  customAmounts: Record<DonationPeriod, CustomAmountDraft>;
   previewPeriod?: DonationPeriod;
   onPeriodChange: (period: DonationPeriod) => void;
   header: HeaderText;
@@ -17,15 +18,16 @@ export type WidgetProps = ColorsProps & {
   typography: Typography;
 };
 
-function encodeList({ options, selectedId }: AmountListDraft) {
+function encodeList({ options, selectedId }: AmountListDraft, custom: CustomAmountDraft) {
   return {
+    custom: { enabled: custom.enabled, minimum: Number(custom.minimum) },
     options: options.map(({ value }) => /^\d+$/.test(value) ? Number(value) : null),
     selected: Number(options.find(({ id }) => id === selectedId)?.value),
   };
 }
 
 function CalculatorWidget({
-  colors, buttons, fieldRadius, card, header, typography, amounts, previewPeriod, onPeriodChange,
+  colors, buttons, fieldRadius, card, header, typography, amounts, customAmounts, previewPeriod, onPeriodChange,
 }: WidgetProps) {
   const calculatorStyles: CalculatorStyles = {
     "--dc-color-accent": colors.accent,
@@ -50,7 +52,10 @@ function CalculatorWidget({
   return (
     <donation-calculator
       style={calculatorStyles}
-      data-amounts={JSON.stringify({ once: encodeList(amounts.once), monthly: encodeList(amounts.monthly) })}
+      data-amounts={JSON.stringify({
+        once: encodeList(amounts.once, customAmounts.once),
+        monthly: encodeList(amounts.monthly, customAmounts.monthly),
+      })}
       data-preview-period={previewPeriod}
       ondonation-period-change={(event: CustomEvent<DonationPeriod>) => onPeriodChange(event.detail)}
       data-header-title={header.title}
