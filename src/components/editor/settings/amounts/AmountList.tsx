@@ -1,6 +1,7 @@
-import { useId, useLayoutEffect, useRef } from "react";
+import { useId, useLayoutEffect, useRef, useState } from "react";
 import { maxAmountCount, minAmountCount } from "../../../../constants/donationAmounts";
 import type { AmountListDraft } from "../../../../types/donationAmounts";
+import { amountErrors, lowestAmountId, sortAmounts } from "../../../../utils/amountValidation";
 import AmountField from "./AmountField";
 import styles from "./AmountList.module.css";
 import shared from "../../shared/Settings.module.css";
@@ -11,7 +12,11 @@ type Props = {
 };
 
 function AmountList({ list, onChange }: Props) {
-  const { options, selectedId } = list;
+  const [pending, setPending] = useState<AmountListDraft>();
+  const [freshId, setFreshId] = useState<number>();
+  const current = pending ?? list;
+  const { options, selectedId } = current;
+  const errors = amountErrors(options, list.options);
   const name = useId();
   const focusId = useRef<number | null>(null);
   const group = useRef<HTMLFieldSetElement>(null);
@@ -22,19 +27,28 @@ function AmountList({ list, onChange }: Props) {
     focusId.current = null;
   }, [options]);
 
+  function update(next: AmountListDraft, editing = false) {
+    setFreshId(undefined);
+    if (amountErrors(next.options, list.options).size) {
+      setPending(next);
+      return;
+    }
+    setPending(undefined);
+    onChange(editing ? next : { ...next, options: sortAmounts(next.options) });
+  }
+
   function add() {
     const id = Math.max(...options.map((option) => option.id)) + 1;
     focusId.current = id;
-    onChange({ ...list, options: [...options, { id, value: "" }] });
+    setFreshId(id);
+    setPending({ ...current, options: [...options, { id, value: "" }] });
   }
 
   function remove(index: number) {
     const remaining = options.filter((_, position) => position !== index);
     focusId.current = remaining[Math.min(index, remaining.length - 1)].id;
-    const selected = options[index].id === selectedId
-      ? remaining.reduce((a, b) => (Number(b.value) || Infinity) < (Number(a.value) || Infinity) ? b : a).id
-      : selectedId;
-    onChange({ options: remaining, selectedId: selected });
+    const selected = options[index].id === selectedId ? lowestAmountId(remaining) : selectedId;
+    update({ options: remaining, selectedId: selected });
   }
 
   return (
@@ -50,20 +64,22 @@ function AmountList({ list, onChange }: Props) {
           position={index + 1}
           name={name}
           selected={option.id === selectedId}
+          error={freshId === option.id ? undefined : errors.get(option.id)}
           removable={options.length > minAmountCount}
-          onSelect={() => onChange({ ...list, selectedId: option.id })}
+          onSelect={() => update({ ...current, selectedId: option.id })}
           onRemove={() => remove(index)}
-          onEdit={(value) => onChange({
-            ...list,
+          onEdit={(value) => update({
+            ...current,
             options: options.map((item) => item.id === option.id ? { ...item, value } : item),
-          })}
+          }, true)}
+          onFinish={() => update(current)}
         />
       ))}
       <button type="button" className={styles.add} disabled={options.length >= maxAmountCount} onClick={add}>
         + Dodaj kwotę
       </button>
       <p id={`${name}-help`} className={shared.help}>
-        Kropka oznacza kwotę zaznaczoną na starcie. Od {minAmountCount} do {maxAmountCount} kwot.
+        Kropka oznacza kwotę zaznaczoną na starcie. Kwoty ułożą się rosnąco. Od {minAmountCount} do {maxAmountCount} kwot.
       </p>
     </fieldset>
   );

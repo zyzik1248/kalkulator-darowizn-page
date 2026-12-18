@@ -35,13 +35,16 @@ function AmountsTab({ draft, updateDraft, period, setPeriod }: Props) {
           </label>
         ))}
       </fieldset>
-      <AmountList
-        key={period}
-        list={draft.amounts[period]}
-        onChange={(list) => updateDraft((previous) => ({
-          amounts: { ...previous.amounts, [period]: list },
-        }))}
-      />
+      {periods.map(({ value }) => (
+        <div key={value} hidden={period !== value}>
+          <AmountList
+            list={draft.amounts[value]}
+            onChange={(list) => updateDraft((previous) => ({
+              amounts: { ...previous.amounts, [value]: list },
+            }))}
+          />
+        </div>
+      ))}
     </>
   );
 }
