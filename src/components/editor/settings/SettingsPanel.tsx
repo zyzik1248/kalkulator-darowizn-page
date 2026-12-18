@@ -1,5 +1,7 @@
 import { useState } from "react";
+import type { DonationPeriod } from "../../../types/donationAmounts";
 import type useEditorDraft from "../../../hooks/useEditorDraft";
+import AmountsTab from "./amounts/AmountsTab";
 import AppearanceTab from "./appearance/AppearanceTab";
 import TextsTab from "./texts/TextsTab";
 import styles from "./SettingsPanel.module.css";
@@ -9,10 +11,18 @@ export type SettingsProps = Pick<ReturnType<typeof useEditorDraft>, "draft" | "u
 const tabs = [
   { id: "appearance", label: "Wygląd" },
   { id: "texts", label: "Teksty" },
+  { id: "amounts", label: "Kwoty" },
 ] as const;
 
-function SettingsPanel(props: SettingsProps) {
-  const [activeTab, setActiveTab] = useState<typeof tabs[number]["id"]>("appearance");
+type SettingsTab = typeof tabs[number]["id"];
+
+type Props = SettingsProps & {
+  period: DonationPeriod;
+  setPeriod: (period: DonationPeriod) => void;
+};
+
+function SettingsPanel({ period, setPeriod, ...props }: Props) {
+  const [activeTab, setActiveTab] = useState<SettingsTab>("appearance");
 
   return (
     <aside className={styles.elementsPanel} aria-labelledby="calculator-elements">
@@ -45,13 +55,15 @@ function SettingsPanel(props: SettingsProps) {
             {label}
           </button>
         ))}
-        <button type="button" role="tab" aria-selected="false" disabled>Kwoty</button>
       </div>
       <div role="tabpanel" id="appearance-panel" aria-labelledby="appearance-tab" hidden={activeTab !== "appearance"}>
         <AppearanceTab {...props} />
       </div>
       <div role="tabpanel" id="texts-panel" aria-labelledby="texts-tab" hidden={activeTab !== "texts"}>
         <TextsTab {...props} />
+      </div>
+      <div role="tabpanel" id="amounts-panel" aria-labelledby="amounts-tab" hidden={activeTab !== "amounts"}>
+        <AmountsTab {...props} period={period} setPeriod={setPeriod} />
       </div>
     </aside>
   );

@@ -26,11 +26,6 @@
   color: var(--editor-text-muted);
 }
 
-.tabs button:disabled {
-  color: var(--editor-text-subtle);
-  cursor: default;
-}
-
 .tabs button:focus-visible {
   outline-offset: -3px;
 }
