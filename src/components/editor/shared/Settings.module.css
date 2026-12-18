@@ -1,0 +1,104 @@
+.section {
+  margin-top: 16px;
+}
+
+.section summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.section summary::-webkit-details-marker {
+  display: none;
+}
+
+.section summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-inline-end: 4px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.section[open] summary::after {
+  transform: rotate(225deg);
+}
+
+.dividedSection {
+  composes: section;
+  border-top: 1px solid var(--editor-border-subtle);
+  padding-top: 16px;
+}
+
+.sectionContent {
+  margin-top: var(--editor-gap-md);
+}
+
+.label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--editor-text-muted);
+}
+
+.control {
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--editor-border-control);
+  border-radius: var(--editor-radius-md);
+}
+
+.pixelField {
+  position: relative;
+}
+
+.pixelField input {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--editor-border-control);
+  border-radius: var(--editor-radius-md);
+  padding: 8px 36px 8px 12px;
+}
+
+.pixelField input:disabled {
+  color: var(--editor-text-subtle);
+  background: var(--editor-surface-muted);
+}
+
+.pixelField input[aria-invalid="true"] {
+  border-color: var(--editor-accent);
+}
+
+.pixelField span {
+  position: absolute;
+  inset-inline-end: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--editor-text-subtle);
+  pointer-events: none;
+}
+
+.help,
+.error {
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.help {
+  color: var(--editor-text-muted);
+}
+
+.help,
+.error:not(:empty) {
+  margin-top: 8px;
+}
+
+.error {
+  color: var(--editor-accent);
+}

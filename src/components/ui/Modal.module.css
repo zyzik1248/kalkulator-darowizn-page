@@ -1,0 +1,36 @@
+.modal {
+  max-height: calc(100vh - 32px);
+  max-width: calc(100vw - 32px);
+  overflow: auto;
+  margin: auto;
+  border: 0;
+  border-radius: 20px;
+  background: var(--editor-surface);
+  padding: clamp(16px, 4vw, 32px);
+  color: var(--editor-text);
+}
+
+.modal::backdrop {
+  background: rgb(26 27 34 / 36%);
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.modalHeader h2 {
+  font-size: 22px;
+  line-height: 28px;
+  letter-spacing: -.02em;
+  font-weight: 600;
+}
+
+.modalClose {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  font-size: 15px;
+}

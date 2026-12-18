@@ -1,0 +1,55 @@
+.modal {
+  width: 560px;
+}
+
+.body {
+  display: grid;
+  gap: 16px;
+}
+
+.intro {
+  margin: 0;
+  color: var(--editor-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  color: var(--editor-text-muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--editor-gap-sm);
+}
+
+.actions button {
+  flex: 1 1 auto;
+}
+
+.secondaryButton,
+.applyButton {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--editor-border-control);
+  border-radius: var(--editor-radius-md);
+}
+
+.secondaryButton:hover {
+  background: var(--editor-surface-muted);
+  border-color: var(--editor-text-muted);
+}
+
+.applyButton {
+  color: white;
+  border-color: var(--editor-accent);
+  background: var(--editor-accent);
+  font-weight: 600;
+}
+
+.applyButton:disabled {
+  opacity: .5;
+  cursor: default;
+}

@@ -1,0 +1,108 @@
+.fontTrigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+}
+
+.fontTrigger::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-inline-end: 4px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  flex: none;
+}
+
+.fontTrigger span,
+.customFontCard {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.modal {
+  width: 730px;
+}
+
+.modal > p {
+  max-width: 55ch;
+  color: var(--editor-text-muted);
+}
+
+.fontInfo {
+  margin-block: 16px;
+  font-size: 12px;
+}
+
+.fontGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--editor-gap-sm);
+}
+
+.fontCard {
+  display: grid;
+  gap: 5px;
+  padding: 12px;
+  border: 1px solid var(--editor-border-subtle);
+  border-radius: var(--editor-radius-md);
+  background: var(--editor-surface-muted);
+  text-align: left;
+}
+
+.fontCard:hover,
+.fontCard[aria-pressed="true"] {
+  border-color: var(--editor-border-control);
+}
+
+.fontCard[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--editor-border-control);
+}
+
+.fontCard strong {
+  font-size: 13px;
+}
+
+.fontCard span {
+  font-size: 17px;
+}
+
+.fontCard small {
+  color: var(--editor-text-muted);
+}
+
+.customFontCard {
+  margin-top: 20px;
+  padding: 12px;
+  background: var(--editor-surface-muted);
+  border-radius: var(--editor-radius-md);
+}
+
+.customFontCard p {
+  margin: 0 0 var(--editor-gap-sm);
+  color: var(--editor-text-muted);
+  font-size: 13px;
+}
+
+.uploadPrompt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--editor-gap-md);
+  margin-top: 20px;
+  padding: 12px;
+  background: var(--editor-surface-muted);
+}
+
+.uploadPrompt > button {
+  min-width: min(100%, 210px);
+}
+
+@media (max-width: 560px) {
+  .fontGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
