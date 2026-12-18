@@ -1,0 +1,49 @@
+import { useId } from "react";
+import type { DonationPeriod } from "../../../../types/donationAmounts";
+import type { SettingsProps } from "../SettingsPanel";
+import AmountList from "./AmountList";
+import segmented from "../../shared/SegmentedControl.module.css";
+import styles from "./AmountsTab.module.css";
+
+const periods = [
+  { value: "once", label: "Jednorazowo" },
+  { value: "monthly", label: "Co miesiąc" },
+] as const;
+
+type Props = SettingsProps & {
+  period: DonationPeriod;
+  setPeriod: (period: DonationPeriod) => void;
+};
+
+function AmountsTab({ draft, updateDraft, period, setPeriod }: Props) {
+  const name = useId();
+
+  return (
+    <>
+      <p className={styles.intro}>Osobne kwoty dla wpłaty jednorazowej i miesięcznej.</p>
+      <fieldset className={segmented.segments} aria-label="Częstotliwość wpłaty">
+        {periods.map(({ value, label }) => (
+          <label key={value}>
+            <input
+              type="radio"
+              name={name}
+              value={value}
+              checked={period === value}
+              onChange={() => setPeriod(value)}
+            />
+            <span>{label}</span>
+          </label>
+        ))}
+      </fieldset>
+      <AmountList
+        key={period}
+        list={draft.amounts[period]}
+        onChange={(list) => updateDraft((previous) => ({
+          amounts: { ...previous.amounts, [period]: list },
+        }))}
+      />
+    </>
+  );
+}
+
+export default AmountsTab;

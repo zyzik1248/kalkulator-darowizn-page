@@ -1,3 +1,5 @@
+import { useState } from "react";
+import type { DonationPeriod } from "../types/donationAmounts";
 import CalculatorPreview from "../components/editor/preview/CalculatorPreview";
 import SettingsPanel from "../components/editor/settings/SettingsPanel";
 import ThemePanel from "../components/editor/theme/ThemePanel";
@@ -6,6 +8,7 @@ import { getPreviewAppearance } from "../utils/getPreviewAppearance";
 import styles from "./EditorPage.module.css";
 
 function EditorPage() {
+  const [period, setPeriod] = useState<DonationPeriod>("once");
   const { draft, isReady, restoreMessage, saveMessage, updateDraft, applyCustomFont, removeCustomFont } = useEditorDraft();
   const { colors, typography, widgetSize, previewDevice } = draft;
   const { widgetWidth, buttons } = getPreviewAppearance(draft);
@@ -25,6 +28,9 @@ function EditorPage() {
           removeCustomFont={removeCustomFont}
         />
         <CalculatorPreview
+          amounts={draft.amounts}
+          previewPeriod={period}
+          onPeriodChange={setPeriod}
           colors={colors}
           buttons={buttons}
           fieldRadius={draft.fieldRadius}
@@ -36,7 +42,12 @@ function EditorPage() {
           device={previewDevice}
           onDeviceChange={(previewDevice) => updateDraft({ previewDevice })}
         />
-        <SettingsPanel draft={draft} updateDraft={updateDraft} />
+        <SettingsPanel
+          draft={draft}
+          updateDraft={updateDraft}
+          period={period}
+          setPeriod={setPeriod}
+        />
       </div>}
     </main>
   );

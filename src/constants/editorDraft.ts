@@ -1,9 +1,11 @@
 import { colorPalettes } from "./colorPalettes";
+import { defaultDonationAmounts } from "./donationAmounts";
 import { defaultTypography } from "./typography";
 import { compactWidgetBreakpoint } from "./widgetSizes";
 import type { CustomFontUpload, Typography } from "./typography";
 import type { WidgetSize } from "./widgetSizes";
 import type { ButtonAppearance } from "../types/buttonAppearance";
+import type { DonationAmounts } from "../types/donationAmounts";
 import type { ColorPalette } from "../types/colorPalette";
 
 export type PreviewDevice = "desktop" | "phone";
@@ -32,6 +34,7 @@ export const defaultHeader = {
 export type HeaderText = typeof defaultHeader;
 
 export type EditorDraft = Appearance & {
+  amounts: DonationAmounts;
   header: HeaderText;
   colors: ColorPalette;
   typography: Typography;
@@ -53,6 +56,7 @@ export const defaultAppearance: Appearance = {
 
 export const defaultEditorDraft: EditorDraft = {
   ...defaultAppearance,
+  amounts: defaultDonationAmounts,
   header: defaultHeader,
   colors: colorPalettes.classic,
   typography: defaultTypography,
