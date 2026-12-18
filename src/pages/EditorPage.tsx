@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { Activity, useEffect, useState } from "react";
 import type { DonationPeriod } from "../types/donationAmounts";
+import EditorUnavailable from "../components/editor/EditorUnavailable";
 import CalculatorPreview from "../components/editor/preview/CalculatorPreview";
 import SettingsPanel from "../components/editor/settings/SettingsPanel";
 import ThemePanel from "../components/editor/theme/ThemePanel";
@@ -7,14 +8,38 @@ import useEditorDraft from "../hooks/useEditorDraft";
 import { getPreviewAppearance } from "../utils/getPreviewAppearance";
 import styles from "./EditorPage.module.css";
 
+const desktop = window.matchMedia("(min-width: 1025px)");
+
 function EditorPage() {
+  const [available, setAvailable] = useState(desktop.matches);
+  const [opened, setOpened] = useState(desktop.matches);
+
+  useEffect(() => {
+    function resize() {
+      setAvailable(desktop.matches);
+      if (desktop.matches) setOpened(true);
+    }
+
+    desktop.addEventListener("change", resize);
+    return () => desktop.removeEventListener("change", resize);
+  }, []);
+
+  return (
+    <main className={styles.editorPage}>
+      {!available && <EditorUnavailable />}
+      {opened && <EditorContent available={available} />}
+    </main>
+  );
+}
+
+function EditorContent({ available }: { available: boolean }) {
   const [period, setPeriod] = useState<DonationPeriod>("once");
   const { draft, isReady, restoreMessage, saveMessage, updateDraft, applyCustomFont, removeCustomFont } = useEditorDraft();
   const { colors, typography, widgetSize, previewDevice } = draft;
   const { widgetWidth, buttons } = getPreviewAppearance(draft);
 
   return (
-    <main className={styles.editorPage}>
+    <Activity mode={available ? "visible" : "hidden"}>
       <header className={styles.editorHeading}>
         <h1>Dostosuj wygląd kalkulatora</h1>
         <p>Dopasuj go do swojej strony. Każdą zmianę zobaczysz od razu w podglądzie.</p>
@@ -50,7 +75,7 @@ function EditorPage() {
           setPeriod={setPeriod}
         />
       </div>}
-    </main>
+    </Activity>
   );
 }
 

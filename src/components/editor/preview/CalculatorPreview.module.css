@@ -193,9 +193,3 @@
     display: none;
   }
 }
-
-@media (max-width: 760px) {
-  .previewArea {
-    padding: 16px;
-  }
-}

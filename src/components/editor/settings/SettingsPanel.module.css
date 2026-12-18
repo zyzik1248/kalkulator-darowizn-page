@@ -29,11 +29,3 @@
 .tabs button:focus-visible {
   outline-offset: -3px;
 }
-
-@media (max-width: 1100px) {
-  .elementsPanel {
-    grid-column: 1 / -1;
-    border-inline-start: 0;
-    border-top: 1px solid var(--editor-border-subtle);
-  }
-}
