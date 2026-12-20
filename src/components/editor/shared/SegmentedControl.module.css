@@ -1,0 +1,41 @@
+.segments {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 12px 0;
+  padding: 4px;
+  border-radius: var(--editor-radius-md);
+  background: #f1efea;
+}
+
+.segments label {
+  position: relative;
+  cursor: pointer;
+}
+
+.segments input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.segments span {
+  display: grid;
+  min-height: 32px;
+  place-items: center;
+  border-radius: var(--editor-radius-md);
+  color: var(--editor-text-muted);
+}
+
+.segments input:checked + span {
+  background: var(--editor-surface);
+  color: var(--editor-text);
+  font-weight: 600;
+}
+
+.segments input:focus-visible + span {
+  outline: 3px solid #3475bf;
+  outline-offset: -3px;
+}

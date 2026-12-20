@@ -1,0 +1,68 @@
+.list {
+  min-width: 0;
+  margin-top: 16px;
+}
+
+.list legend {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  color: var(--editor-text-muted);
+}
+
+.list legend span {
+  font: 11px/16px "IBM Plex Mono", monospace;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) 36px;
+  gap: var(--editor-gap-sm);
+  align-items: center;
+  margin-top: var(--editor-gap-sm);
+}
+
+.row input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--editor-accent);
+  cursor: pointer;
+}
+
+.row:has(:checked) input[type="text"] {
+  font-weight: 600;
+}
+
+.row button {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  border: 1px solid var(--editor-border-control);
+  border-radius: 9px;
+}
+
+.row button:enabled:hover {
+  background: var(--editor-surface-muted);
+  border-color: var(--editor-text-muted);
+}
+
+.add {
+  composes: buttonSecondary from "../../shared/Button.module.css";
+  margin: 16px 0 4px;
+  width: 100%;
+  min-height: 48px;
+}
+
+.list button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+.error {
+  grid-column: 1 / -1;
+  margin-top: -4px;
+  color: var(--editor-accent);
+  font-size: 13px;
+  line-height: 18px;
+}
