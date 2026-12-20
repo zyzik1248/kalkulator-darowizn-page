@@ -5,6 +5,7 @@ import type { Typography } from "../../../constants/typography";
 import type { ButtonAppearance } from "../../../types/buttonAppearance";
 import type { CalculatorStyles } from "../../../types/calculatorStyles";
 import type { ColorsProps } from "../../../types/colorPalette";
+import type { PreviewState } from "./previewSteps";
 
 export type WidgetProps = ColorsProps & {
   amounts: DonationAmounts;
@@ -18,6 +19,11 @@ export type WidgetProps = ColorsProps & {
   typography: Typography;
 };
 
+type Props = WidgetProps & {
+  previewStep: PreviewState["step"];
+  onPreviewChange: (state: PreviewState) => void;
+};
+
 function encodeList({ options, selectedId }: AmountListDraft, custom: CustomAmountDraft) {
   return {
     custom: { enabled: custom.enabled, minimum: Number(custom.minimum) },
@@ -28,7 +34,8 @@ function encodeList({ options, selectedId }: AmountListDraft, custom: CustomAmou
 
 function CalculatorWidget({
   colors, buttons, fieldRadius, card, header, typography, amounts, customAmounts, previewPeriod, onPeriodChange,
-}: WidgetProps) {
+  previewStep, onPreviewChange,
+}: Props) {
   const calculatorStyles: CalculatorStyles = {
     "--dc-color-accent": colors.accent,
     "--dc-color-background": colors.background,
@@ -56,6 +63,9 @@ function CalculatorWidget({
         once: encodeList(amounts.once, customAmounts.once),
         monthly: encodeList(amounts.monthly, customAmounts.monthly),
       })}
+      data-preview-mode="true"
+      data-preview-step={previewStep}
+      ondonation-preview-change={(event: CustomEvent<PreviewState>) => onPreviewChange(event.detail)}
       data-preview-period={previewPeriod}
       ondonation-period-change={(event: CustomEvent<DonationPeriod>) => onPeriodChange(event.detail)}
       data-header-title={header.title}

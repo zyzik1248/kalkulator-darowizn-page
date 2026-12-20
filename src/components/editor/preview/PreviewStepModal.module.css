@@ -1,0 +1,37 @@
+.modal {
+  width: 560px;
+}
+
+.description {
+  margin: 24px 0;
+  color: var(--editor-text-muted);
+}
+
+.steps {
+  display: grid;
+  gap: 16px;
+}
+
+.step {
+  composes: buttonSecondary from "../shared/Button.module.css";
+  min-height: 52px;
+  font-size: 16px;
+}
+
+.step[aria-current="step"] {
+  border-color: var(--editor-accent);
+  background: var(--editor-accent);
+  color: white;
+  font-weight: 600;
+}
+
+.step[aria-current="step"]:hover {
+  filter: brightness(.92);
+}
+
+.step:disabled {
+  cursor: default;
+  color: var(--editor-text-muted);
+  background: var(--editor-surface-muted);
+  border-color: var(--editor-border-subtle);
+}
