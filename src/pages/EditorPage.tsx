@@ -66,6 +66,10 @@ function EditorContent({ available }: { available: boolean }) {
           widgetWidth={widgetWidth}
           widgetSize={widgetSize}
           device={previewDevice}
+          scale={draft.previewScales[previewDevice]}
+          onScaleChange={(scale) => updateDraft((previous) => ({
+            previewScales: { ...previous.previewScales, [previewDevice]: scale },
+          }))}
           onDeviceChange={(previewDevice) => updateDraft({ previewDevice })}
         />
         <SettingsPanel

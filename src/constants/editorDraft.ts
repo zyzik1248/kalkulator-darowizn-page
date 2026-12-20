@@ -10,6 +10,12 @@ import type { ColorPalette } from "../types/colorPalette";
 
 export type PreviewDevice = "desktop" | "phone";
 
+export const previewScales = {
+  desktop: [50, 75, 100],
+  phone: [50, 75, 100, 125, 150],
+} as const;
+export type PreviewScale = "fit" | (typeof previewScales)[PreviewDevice][number];
+
 export type CardAppearance = {
   radius: number;
   padding: number;
@@ -41,6 +47,7 @@ export type EditorDraft = Appearance & {
   typography: Typography;
   customFont?: CustomFontUpload;
   previewDevice: PreviewDevice;
+  previewScales: Record<PreviewDevice, PreviewScale>;
 };
 
 export const defaultAppearance: Appearance = {
@@ -66,6 +73,7 @@ export const defaultEditorDraft: EditorDraft = {
   colors: colorPalettes.classic,
   typography: defaultTypography,
   previewDevice: "desktop",
+  previewScales: { desktop: "fit", phone: "fit" },
 };
 
 export function isDefaultAppearance(value: Appearance) {

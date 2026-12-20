@@ -1,0 +1,36 @@
+.selector {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--editor-gap-sm);
+  width: 76px;
+  min-height: 36px;
+  border: 1px solid var(--editor-border-subtle);
+  border-radius: var(--editor-radius-md);
+  background: var(--editor-surface);
+  font-size: 13px;
+}
+
+.selector span {
+  color: var(--editor-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.selector:hover {
+  border-color: var(--editor-border-control);
+}
+
+.selector:has(select:focus-visible) {
+  outline: 3px solid #3475bf;
+  outline-offset: 2px;
+}
+
+.selector select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
