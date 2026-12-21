@@ -1,4 +1,3 @@
-import { useState } from "react";
 import type { PreviewDevice, PreviewScale } from "../../../constants/editorDraft";
 import type { WidgetSize } from "../../../constants/widgetSizes";
 import { useElementWidth } from "../../../hooks/useElementWidth";
@@ -11,6 +10,9 @@ import type { PreviewState } from "./previewSteps";
 import styles from "./CalculatorPreview.module.css";
 
 type PreviewProps = WidgetProps & {
+  preview: PreviewState;
+  onPreviewChange: (preview: PreviewState) => void;
+  onSelectStep: (step: PreviewState["step"]) => void;
   widgetWidth?: number;
   widgetSize: WidgetSize;
   device: PreviewDevice;
@@ -20,11 +22,8 @@ type PreviewProps = WidgetProps & {
 };
 
 function CalculatorPreview({
-  widgetWidth, widgetSize, device, onDeviceChange, scale: savedScale, onScaleChange, ...widget
+  preview, onPreviewChange, onSelectStep, widgetWidth, widgetSize, device, onDeviceChange, scale: savedScale, onScaleChange, ...widget
 }: PreviewProps) {
-  const [preview, setPreview] = useState<PreviewState>({
-    step: 1, hasExampleData: false, skippedSteps: [],
-  });
   const { ref: slot, width: availableWidth } = useElementWidth();
 
   const { isPhone, scale, zoom, fitPercent, frameWidth, pageWidth, actualWidth } = getPreviewLayout({
@@ -65,14 +64,14 @@ function CalculatorPreview({
                   <span>Kalkulator · {actualWidth} px</span>
                 </div>
               )}
-              <CalculatorWidget {...widget} previewStep={preview.step} onPreviewChange={setPreview} />
+              <CalculatorWidget {...widget} previewStep={preview.step} onPreviewChange={onPreviewChange} />
             </div>
           </div>
         </div>
       </div>
       <PreviewStepSelector
         preview={preview}
-        onSelect={(step) => setPreview((current) => ({ ...current, step }))}
+        onSelect={onSelectStep}
       />
     </section>
   );

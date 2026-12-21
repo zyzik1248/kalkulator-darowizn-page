@@ -17,12 +17,18 @@ const tabs = [
 type SettingsTab = typeof tabs[number]["id"];
 
 type Props = SettingsProps & {
+  onOpenAmounts: () => void;
   period: DonationPeriod;
   setPeriod: (period: DonationPeriod) => void;
 };
 
-function SettingsPanel({ period, setPeriod, ...props }: Props) {
+function SettingsPanel({ period, setPeriod, onOpenAmounts, ...props }: Props) {
   const [activeTab, setActiveTab] = useState<SettingsTab>("appearance");
+
+  function selectTab(id: SettingsTab) {
+    setActiveTab(id);
+    if (id === "amounts") onOpenAmounts();
+  }
 
   return (
     <aside className={styles.elementsPanel} aria-labelledby="calculator-elements">
@@ -37,7 +43,7 @@ function SettingsPanel({ period, setPeriod, ...props }: Props) {
             aria-selected={activeTab === id}
             aria-controls={`${id}-panel`}
             tabIndex={activeTab === id ? 0 : -1}
-            onClick={() => setActiveTab(id)}
+            onClick={() => selectTab(id)}
             onKeyDown={(event) => {
               const targets: Record<string, number> = {
                 ArrowLeft: (index + tabs.length - 1) % tabs.length,
@@ -48,7 +54,7 @@ function SettingsPanel({ period, setPeriod, ...props }: Props) {
               const next = tabs[targets[event.key]];
               if (!next) return;
               event.preventDefault();
-              setActiveTab(next.id);
+              selectTab(next.id);
               document.getElementById(`${next.id}-tab`)?.focus();
             }}
           >

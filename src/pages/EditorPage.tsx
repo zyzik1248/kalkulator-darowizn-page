@@ -8,6 +8,7 @@ import type { DonationPeriod } from "../types/donationAmounts";
 import EmbedCodeModal from "../components/editor/EmbedCodeModal";
 import embedStyles from "../components/editor/EmbedCodeModal.module.css";
 import EditorUnavailable from "../components/editor/EditorUnavailable";
+import type { PreviewState } from "../components/editor/preview/previewSteps";
 import CalculatorPreview from "../components/editor/preview/CalculatorPreview";
 import SettingsPanel from "../components/editor/settings/SettingsPanel";
 import ThemePanel from "../components/editor/theme/ThemePanel";
@@ -69,12 +70,19 @@ function EditorPage() {
 }
 
 function EditorContent({ available }: { available: boolean }) {
+  const [preview, setPreview] = useState<PreviewState>({
+    step: 1, hasExampleData: false, skippedSteps: [],
+  });
   const [embedOpen, setEmbedOpen] = useState(false);
   const [period, setPeriod] = useState<DonationPeriod>("once");
   const { draft, revision, fieldEvents, controls, selectPalette, isReady, restoreMessage, saveStatus, updateDraft, applyCustomFont, removeCustomFont } = useEditorDraft();
   const { colors, typography, widgetSize, previewDevice } = draft;
   const foundationName = typography.foundationName.trim();
   const { widgetWidth, buttons } = getPreviewAppearance(draft);
+
+  function selectPreviewStep(step: PreviewState["step"]) {
+    setPreview(current => ({ ...current, step }));
+  }
 
   return (
     <Activity mode={available ? "visible" : "hidden"}>
@@ -117,6 +125,9 @@ function EditorContent({ available }: { available: boolean }) {
               removeCustomFont={removeCustomFont}
             />
             <CalculatorPreview
+              preview={preview}
+              onPreviewChange={setPreview}
+              onSelectStep={selectPreviewStep}
               amounts={draft.amounts}
               customAmounts={draft.customAmounts}
               previewPeriod={period}
@@ -137,6 +148,7 @@ function EditorContent({ available }: { available: boolean }) {
               onDeviceChange={(previewDevice) => updateDraft({ previewDevice })}
             />
             <SettingsPanel
+              onOpenAmounts={() => selectPreviewStep(4)}
               draft={draft}
               updateDraft={updateDraft}
               period={period}

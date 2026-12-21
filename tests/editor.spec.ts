@@ -133,8 +133,8 @@ test("step selector follows widget navigation, skipped steps and temporary answe
   const { widget, modal, tab, trigger, jump } = editor(page)
   const status = page.locator("footer").filter({ has: trigger }).getByRole("status")
   await tab("Kwoty")
-  await expect(trigger).toHaveText("Krok 1 - kto przekazuje")
-  await jump(4)
+  await expect(trigger).toHaveText("Krok 4 - kwota darowizny")
+  await expect(widget.getByRole("button", { name: "500 zł", exact: true })).toBeVisible()
   await expect(status).toHaveText("Przykładowe dane · krok 4 z 4")
   await jump(1)
   await widget.getByRole("button", { name: /Osoba prywatna/i }).click()
@@ -252,9 +252,9 @@ test("device, scale and viewport changes preserve the open editor and answers", 
 })
 
 test("valid presets update live while duplicates and unrelated edits preserve the selection", async ({ page }) => {
-  const { panel, widget, tab, jump } = editor(page)
-  await tab("Kwoty")
-  await jump(4)
+  const { panel, widget } = editor(page)
+  await panel.getByRole("tab", { name: "Wygląd" }).press("End")
+  await expect(panel.getByRole("tab", { name: "Kwoty" })).toBeFocused()
   const active = widget.locator(".price-btn.active")
   await panel.getByRole("radio", { name: "Kwota startowa: 200 zł" }).check()
   await expect(active).toHaveText("200 zł")
