@@ -298,3 +298,46 @@ test("undoing a donation amount edit restores its value and order", async ({ pag
   await expect(first).toHaveValue("200")
   await expect(page.getByRole("button", { name: "Cofnij", exact: true })).toBeDisabled()
 })
+
+test("undo and redo palette and title changes in phone preview, then reload", async ({ page }) => {
+  const { widget, panel, tab } = editor(page)
+  const button = (name: string) => page.getByRole("button", { name, exact: true })
+  const phone = page.getByRole("radio", { name: "Telefon", exact: true })
+  const title = panel.getByRole("textbox", { name: "Tytuł", exact: true })
+  const accents = { Klasyka: /#c62d1f/i, Las: /#1b6b3d/i }
+
+  async function expectPhonePreview(palette: keyof typeof accents, heading: string) {
+    await expect(phone).toBeChecked()
+    await expect(button(palette)).toHaveAttribute("aria-pressed", "true")
+    await expect(widget).toHaveCSS("--dc-color-accent", accents[palette])
+    await expect(title).toHaveValue(heading)
+    await expect(widget.getByRole("heading", { name: heading, exact: true })).toBeVisible()
+  }
+
+  await button("Las").click()
+  await tab("Teksty")
+  const original = await title.inputValue()
+  const edited = "Wesprzyj schronisko"
+  await title.fill("")
+  await title.pressSequentially(edited)
+  await phone.check()
+  await expectPhonePreview("Las", edited)
+
+  await button("Cofnij").click()
+  await expectPhonePreview("Las", original)
+  await button("Cofnij").click()
+  await expectPhonePreview("Klasyka", original)
+  await expect(button("Cofnij")).toBeDisabled()
+
+  await button("Ponów").click()
+  await expectPhonePreview("Las", original)
+  await button("Ponów").click()
+  await expectPhonePreview("Las", edited)
+  await expect(button("Ponów")).toBeDisabled()
+
+  await page.reload()
+  await tab("Teksty")
+  await expectPhonePreview("Las", edited)
+  await expect(button("Cofnij")).toBeDisabled()
+  await expect(button("Ponów")).toBeDisabled()
+})
