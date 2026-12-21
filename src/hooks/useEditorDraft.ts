@@ -1,13 +1,13 @@
+import useEditorDraftState from "./useEditorDraftState";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { defaultEditorDraft } from "../constants/editorDraft";
 import { defaultTypography } from "../constants/typography";
 import { loadCustomFontFaces } from "../utils/customFont";
 import { openDraftStorage, readEditorDraft, writeEditorDraft } from "../utils/editorDraftStorage";
-import type { EditorDraft } from "../constants/editorDraft";
 import type { CustomFontUpload } from "../constants/typography";
 
 function useEditorDraft() {
-  const [draft, setDraft] = useState(defaultEditorDraft);
+  const { draft, loadDraft, updateDraft, selectPalette, controls } = useEditorDraftState();
   const [isReady, setReady] = useState(false);
   const [restoreMessage, setRestoreMessage] = useState("");
   const [saveMessage, setSaveMessage] = useState("");
@@ -59,7 +59,7 @@ function useEditorDraft() {
 
         if (saved) {
           restoredDraft.current = { ...defaultEditorDraft, ...saved };
-          setDraft(restoredDraft.current);
+          loadDraft(restoredDraft.current);
         }
       } catch {
         if (active) setRestoreMessage("Zapis lokalny jest niedostępny. Zmiany mogą zniknąć po odświeżeniu.");
@@ -76,7 +76,7 @@ function useEditorDraft() {
       activeFaces.current.forEach((face) => document.fonts.delete(face));
       activeFaces.current = [];
     };
-  }, []);
+  }, [loadDraft]);
 
   useLayoutEffect(() => {
     const database = storage.current;
@@ -89,13 +89,6 @@ function useEditorDraft() {
     );
     return () => { active = false; };
   }, [draft, isReady]);
-
-  function updateDraft(patch: Partial<EditorDraft> | ((previous: EditorDraft) => Partial<EditorDraft>)) {
-    setDraft((previous) => ({
-      ...previous,
-      ...(typeof patch === "function" ? patch(previous) : patch),
-    }));
-  }
 
   function applyCustomFont(upload: CustomFontUpload, faces: FontFace[]) {
     faces.forEach((face) => document.fonts.add(face));
@@ -117,7 +110,7 @@ function useEditorDraft() {
     }));
   }
 
-  return { draft, isReady, restoreMessage, saveMessage, updateDraft, applyCustomFont, removeCustomFont };
+  return { draft, selectPalette, controls, isReady, restoreMessage, saveMessage, updateDraft, applyCustomFont, removeCustomFont };
 }
 
 export default useEditorDraft;

@@ -4,9 +4,9 @@ import ColorSettings from "./colors/ColorSettings";
 import TypographySettings from "./typography/TypographySettings";
 import styles from "./ThemePanel.module.css";
 
-type Props = Pick<ReturnType<typeof useEditorDraft>, "draft" | "updateDraft" | "applyCustomFont" | "removeCustomFont">;
+type Props = Pick<ReturnType<typeof useEditorDraft>, "selectPalette" | "draft" | "updateDraft" | "applyCustomFont" | "removeCustomFont">;
 
-function ThemePanel({ draft, updateDraft, applyCustomFont, removeCustomFont }: Props) {
+function ThemePanel({ draft, selectPalette, updateDraft, applyCustomFont, removeCustomFont }: Props) {
   const { colors, typography, customFont } = draft;
   const { buttons, buttonFill, buttonText } = getPreviewAppearance(draft);
 
@@ -19,7 +19,7 @@ function ThemePanel({ draft, updateDraft, applyCustomFont, removeCustomFont }: P
           text: buttonText,
           background: buttons.variant === "filled" ? buttonFill : colors.background,
         }}
-        onSelectPalette={(colors) => updateDraft({ colors })}
+        onSelectPalette={selectPalette}
         onUpdateColor={(key, value) => updateDraft((previous) => ({
           colors: { ...previous.colors, [key]: value },
         }))}

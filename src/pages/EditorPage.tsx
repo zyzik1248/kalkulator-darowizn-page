@@ -1,3 +1,4 @@
+import EditorHistoryControls from "../components/editor/EditorHistoryControls";
 import { Activity, useEffect, useState } from "react";
 import type { DonationPeriod } from "../types/donationAmounts";
 import EditorUnavailable from "../components/editor/EditorUnavailable";
@@ -34,12 +35,13 @@ function EditorPage() {
 
 function EditorContent({ available }: { available: boolean }) {
   const [period, setPeriod] = useState<DonationPeriod>("once");
-  const { draft, isReady, restoreMessage, saveMessage, updateDraft, applyCustomFont, removeCustomFont } = useEditorDraft();
+  const { draft, controls, selectPalette, isReady, restoreMessage, saveMessage, updateDraft, applyCustomFont, removeCustomFont } = useEditorDraft();
   const { colors, typography, widgetSize, previewDevice } = draft;
   const { widgetWidth, buttons } = getPreviewAppearance(draft);
 
   return (
     <Activity mode={available ? "visible" : "hidden"}>
+      <EditorHistoryControls {...controls} />
       <header className={styles.editorHeading}>
         <h1>Dostosuj wygląd kalkulatora</h1>
         <p>Dopasuj go do swojej strony. Każdą zmianę zobaczysz od razu w podglądzie.</p>
@@ -47,6 +49,7 @@ function EditorContent({ available }: { available: boolean }) {
       </header>
       {isReady && <div className={styles.editorWorkspace}>
         <ThemePanel
+          selectPalette={selectPalette}
           draft={draft}
           updateDraft={updateDraft}
           applyCustomFont={applyCustomFont}

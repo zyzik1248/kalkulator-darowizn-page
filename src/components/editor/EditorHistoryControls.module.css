@@ -1,0 +1,24 @@
+.bar {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--editor-gap-sm);
+  padding: 10px 24px;
+  border-bottom: 1px solid var(--editor-border-subtle);
+}
+
+.bar button {
+  min-width: 76px;
+  padding: 4px 14px;
+  border: 1px solid var(--editor-border-control);
+  border-radius: var(--editor-radius-md);
+  background: var(--editor-surface);
+}
+
+.bar button:enabled:hover {
+  background: var(--editor-surface-muted);
+}
+
+.bar button:disabled {
+  opacity: .5;
+  cursor: default;
+}

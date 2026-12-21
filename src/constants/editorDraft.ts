@@ -39,13 +39,16 @@ export const defaultHeader = {
 
 export type HeaderText = typeof defaultHeader;
 
-export type EditorDraft = Appearance & {
+export type EditorSettings = Appearance & {
   amounts: DonationAmounts;
   customAmounts: Record<DonationPeriod, CustomAmountDraft>;
   header: HeaderText;
   colors: ColorPalette;
   typography: Typography;
   customFont?: CustomFontUpload;
+};
+
+export type EditorDraft = EditorSettings & {
   previewDevice: PreviewDevice;
   previewScales: Record<PreviewDevice, PreviewScale>;
 };
