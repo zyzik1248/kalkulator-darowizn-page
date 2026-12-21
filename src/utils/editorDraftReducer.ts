@@ -29,7 +29,7 @@ function equalSetting(a: unknown, b: unknown): boolean {
 }
 
 export function editorDraftReducer(state: ReturnType<typeof initialDraftState>, action: Action) {
-  if (action.type === "load") return initialDraftState(action.draft);
+  if (action.type === "load") return { ...initialDraftState(action.draft), revision: state.revision + 1 };
   let history = state.history;
   let { previewDevice, previewScales } = state.draft;
   if (action.type === "update") {

@@ -5,6 +5,7 @@ import { HistoryRevision } from "../components/editor/shared/historyRevision";
 import EditorHistoryControls from "../components/editor/EditorHistoryControls";
 import { Activity, useEffect, useState } from "react";
 import type { DonationPeriod } from "../types/donationAmounts";
+import ImportCodeModal from "../components/editor/ImportCodeModal";
 import EmbedCodeModal from "../components/editor/EmbedCodeModal";
 import embedStyles from "../components/editor/EmbedCodeModal.module.css";
 import EditorUnavailable from "../components/editor/EditorUnavailable";
@@ -73,9 +74,10 @@ function EditorContent({ available }: { available: boolean }) {
   const [preview, setPreview] = useState<PreviewState>({
     step: 1, hasExampleData: false, skippedSteps: [],
   });
+  const [importOpen, setImportOpen] = useState(false);
   const [embedOpen, setEmbedOpen] = useState(false);
   const [period, setPeriod] = useState<DonationPeriod>("once");
-  const { draft, revision, fieldEvents, controls, selectPalette, isReady, restoreMessage, saveStatus, updateDraft, applyCustomFont, removeCustomFont } = useEditorDraft();
+  const { draft, revision, fieldEvents, controls, selectPalette, isReady, restoreMessage, saveStatus, importDraft, updateDraft, applyCustomFont, removeCustomFont } = useEditorDraft();
   const { colors, typography, widgetSize, previewDevice } = draft;
   const foundationName = typography.foundationName.trim();
   const { widgetWidth, buttons } = getPreviewAppearance(draft);
@@ -100,11 +102,19 @@ function EditorContent({ available }: { available: boolean }) {
         </span>
         <EditorHistoryControls {...controls} />
         <DraftSaveStatus status={saveStatus} />
+        <button type="button" className={embedStyles.secondary} disabled={!isReady}
+          aria-haspopup="dialog" onClick={() => setImportOpen(true)}>Wczytaj z kodu</button>
         <button type="button" className={embedStyles.primary} disabled={!isReady}
           aria-haspopup="dialog" onClick={() => setEmbedOpen(true)}>
           Pobierz kod osadzenia
         </button>
       </div>
+      {importOpen && <ImportCodeModal onClose={() => setImportOpen(false)} onImport={({ draft, faces }) => {
+        importDraft(draft, faces);
+        setPreview({ step: 1, hasExampleData: false, skippedSteps: [] });
+        setPeriod("once");
+        setImportOpen(false);
+      }} />}
       {embedOpen && <EmbedCodeModal draft={draft} onClose={() => setEmbedOpen(false)} />}
       <header className={styles.editorHeading}>
         <div>

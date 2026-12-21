@@ -94,6 +94,12 @@ function useEditorDraft() {
     return () => { active = false; };
   }, [draft, isReady]);
 
+  function importDraft(imported: EditorDraft, faces: FontFace[]) {
+    if (imported.customFont) rememberFaces(imported.customFont, faces);
+    loadDraft(imported);
+    setRestoreMessage("");
+  }
+
   function applyCustomFont(upload: CustomFontUpload, faces: FontFace[]) {
     rememberFaces(upload, faces);
     updateDraft((previous) => ({
@@ -110,7 +116,7 @@ function useEditorDraft() {
     }));
   }
 
-  return { draft, revision, fieldEvents, selectPalette, controls, isReady, restoreMessage, saveStatus, updateDraft, applyCustomFont, removeCustomFont };
+  return { draft, revision, fieldEvents, selectPalette, controls, isReady, restoreMessage, saveStatus, importDraft, updateDraft, applyCustomFont, removeCustomFont };
 }
 
 export default useEditorDraft;

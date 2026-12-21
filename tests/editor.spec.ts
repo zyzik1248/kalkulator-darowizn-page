@@ -541,3 +541,61 @@ test("numeric fields trim on blur and share normalized preview and embed values"
   })
   expect(embedded).toEqual({ amounts: previewAmounts, width: "713px" })
 })
+
+test("previews pasted settings before replacing the draft and restores the width choice", async ({ page }) => {
+  const name = page.getByLabel("Nazwa fundacji", { exact: true })
+  const { panel, widget, tab } = editor(page)
+  const importButton = page.getByRole("button", { name: "Wczytaj z kodu" })
+  const modal = page.getByRole("dialog", { name: "Wczytaj kalkulator z kodu osadzenia" })
+  const confirm = modal.getByRole("button", { name: "Wczytaj do edytora" })
+  await name.fill("Fundacja A & B")
+  await page.getByRole("button", { name: "Las", exact: true }).click()
+  await tab("Teksty")
+  await panel.getByLabel("Tytuł", { exact: true }).fill("Pomagamy <razem>")
+  await tab("Kwoty")
+  await panel.getByRole("radio", { name: "Kwota startowa: 200 zł" }).check()
+  await tab("Wygląd")
+  await panel.getByRole("radio", { name: /Kolumna treści/ }).check()
+  async function exportCode() {
+    await page.getByRole("button", { name: "Pobierz kod osadzenia" }).click()
+    await page.getByRole("button", { name: "Pokaż cały kod" }).click()
+    const snippet = await page.getByRole("textbox", { name: "Kod HTML" }).inputValue()
+    await page.keyboard.press("Escape")
+    return snippet
+  }
+  const code = await exportCode()
+  await panel.getByRole("radio", { name: /Własna szerokość/ }).check()
+  const customCode = await exportCode()
+  await page.getByRole("button", { name: "Klasyka", exact: true }).click()
+  await name.fill("Bieżący szkic")
+  await panel.getByRole("radio", { name: /Pasek boczny/ }).check()
+  await importButton.click()
+  await expect(confirm).toBeDisabled()
+  await modal.getByLabel("Kod osadzenia").fill(code)
+  await expect(modal.getByText("Fundacja A & B")).toBeVisible()
+  await expect(modal.getByText(/Kolumna treści · 640 px/)).toBeVisible()
+  await expect(name).toHaveValue("Bieżący szkic")
+  await modal.getByRole("button", { name: "Anuluj" }).click()
+  await expect(panel.getByRole("radio", { name: /Pasek boczny/ })).toBeChecked()
+
+  for (const [snippet, choice] of [
+    [code, "Kolumna treści"],
+    [customCode, "Własna szerokość"],
+    [code.replace(/\sdata-editor-[\w-]+="[^"]*"/g, ""), "Własna szerokość"],
+  ]) {
+    await importButton.click()
+    await modal.getByLabel("Kod osadzenia").fill("Niekompletny kod")
+    await expect(confirm).toBeDisabled()
+    await modal.getByLabel("Kod osadzenia").fill(snippet)
+    await confirm.click()
+    await expect(panel.getByRole("radio", { name: new RegExp(choice) })).toBeChecked()
+    await expect(widget).toHaveCSS("--dc-color-accent", /#1b6b3d/i)
+    await expect(widget).toHaveAttribute("data-header-title", "Pomagamy <razem>")
+    expect(JSON.parse((await widget.getAttribute("data-amounts"))!).once.selected).toBe(200)
+    await expect(widget).toHaveAttribute("data-foundation-name", "Fundacja A & B")
+    await expect(page.getByText("Kalkulator · 640 px")).toBeVisible()
+  }
+  await page.reload()
+  await expect(name).toHaveValue("Fundacja A & B")
+  await expect(panel.getByRole("radio", { name: /Własna szerokość/ })).toBeChecked()
+})

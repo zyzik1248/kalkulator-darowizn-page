@@ -38,7 +38,14 @@ export async function createEmbedCode(draft: EditorDraft) {
     fontMarkup = `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${htmlAttribute(params.toString())}">\n`;
   }
 
-  const lines = Object.entries(attributes).map(([key, value]) => `  ${key}="${htmlAttribute(value)}"`);
+  const embedAttributes = {
+    ...attributes,
+    ...(typeof font !== "string" && { "data-editor-font-name": font.name }),
+    "data-editor-version": "1",
+    "data-editor-widget-size": draft.widgetSize,
+    "data-editor-custom-width": String(draft.customWidth),
+  };
+  const lines = Object.entries(embedAttributes).map(([key, value]) => `  ${key}="${htmlAttribute(value)}"`);
   const declarations = ["display: block", "width: 100%"];
   if (widgetWidth !== undefined) declarations.push(`max-width: ${widgetWidth}px`);
   for (const [key, value] of Object.entries(style)) {
