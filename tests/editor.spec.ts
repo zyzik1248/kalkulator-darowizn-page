@@ -428,3 +428,69 @@ test("undo and redo palette and title changes in phone preview, then reload", as
   await expect(button("Cofnij")).toBeDisabled()
   await expect(button("Ponów")).toBeDisabled()
 })
+
+test("copies the complete embed from the collapsed dialog to a standalone page", async ({ page, context }) => {
+  const { panel, tab } = editor(page)
+  const name = 'Fundacja "Razem" & My'
+  await page.getByLabel("Nazwa fundacji", { exact: true }).fill(name)
+  await page.getByRole("button", { name: "Las", exact: true }).click()
+  await tab("Teksty")
+  await panel.getByLabel("Tytuł", { exact: true }).fill("Pomagamy <razem>")
+  await tab("Wygląd")
+  await panel.getByRole("radio", { name: /Pasek boczny/ }).check()
+  await tab("Kwoty")
+  await panel.getByRole("radio", { name: "Kwota startowa: 200 zł" }).check()
+
+  const open = page.getByRole("button", { name: "Pobierz kod osadzenia" })
+  await open.click()
+  const modal = page.getByRole("dialog", { name: "Dodaj kalkulator do swojej strony" })
+  const excerpt = modal.locator("pre")
+  await expect(excerpt).toHaveText(/^<donation-calculator/)
+  await expect(excerpt).toHaveCSS("overflow", "clip")
+  expect(await excerpt.evaluate(el => Math.round(el.clientHeight / parseFloat(getComputedStyle(el).lineHeight)))).toBe(7)
+  const field = modal.getByRole("textbox", { name: "Kod HTML" })
+  await modal.getByRole("button", { name: "Pokaż cały kod" }).click()
+  const full = await field.inputValue()
+  expect(full).toContain("</script>")
+  expect(await field.evaluate(el => el.scrollWidth <= el.clientWidth && el.scrollHeight > el.clientHeight)).toBe(true)
+  await modal.getByRole("button", { name: "Zwiń kod" }).click()
+  await expect(excerpt).toBeVisible()
+
+  await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: new URL(page.url()).origin })
+  await modal.getByRole("button", { name: "Kopiuj kod" }).click()
+  await expect(modal.getByRole("status")).toHaveText("Skopiowano kod.")
+  const snippet = await page.evaluate(() => navigator.clipboard.readText())
+  expect(snippet).toBe(full)
+  await page.keyboard.press("Escape")
+  await expect(open).toBeFocused()
+
+  const host = await context.newPage()
+  await host.route("https://fundacja.test/", route => route.fulfill({
+    contentType: "text/html", body: `<!doctype html><html lang="pl"><meta charset="utf-8"><body>${snippet}</body></html>`,
+  }))
+  await host.goto("https://fundacja.test/")
+  const widget = host.locator("donation-calculator")
+  await expect(widget.getByText(name, { exact: true })).toBeVisible()
+  await expect(widget.getByRole("heading", { name: "Pomagamy <razem>" })).toBeVisible()
+  await expect(widget).toHaveCSS("width", "320px")
+  await expect(widget).toHaveCSS("--dc-color-accent", /#1b6b3d/i)
+  expect(JSON.parse((await widget.getAttribute("data-amounts"))!).once.selected).toBe(200)
+  await widget.getByRole("button", { name: /Firma/ }).click()
+  await widget.getByRole("button", { name: /Dalej: stawka CIT/i }).click()
+  await expect(widget.getByRole("button", { name: /CIT 9%/ })).toBeVisible()
+})
+
+test("selects the full embed for manual copying when clipboard access fails", async ({ page }) => {
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, "clipboard", { value: undefined })
+  })
+  await page.getByRole("button", { name: "Pobierz kod osadzenia" }).click()
+  const modal = page.getByRole("dialog", { name: "Dodaj kalkulator do swojej strony" })
+  await modal.getByRole("button", { name: "Kopiuj kod" }).click()
+  await expect(modal.getByRole("status")).toContainText("Skopiuj zaznaczony kod")
+  const field = modal.getByRole("textbox", { name: "Kod HTML" })
+  await expect(field).toBeFocused()
+  expect(await field.evaluate((input: HTMLTextAreaElement) =>
+    input.selectionStart === 0 && input.selectionEnd === input.value.length && input.value.endsWith("</script>"),
+  )).toBe(true)
+})

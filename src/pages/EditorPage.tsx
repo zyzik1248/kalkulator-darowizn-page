@@ -5,6 +5,8 @@ import { HistoryRevision } from "../components/editor/shared/historyRevision";
 import EditorHistoryControls from "../components/editor/EditorHistoryControls";
 import { Activity, useEffect, useState } from "react";
 import type { DonationPeriod } from "../types/donationAmounts";
+import EmbedCodeModal from "../components/editor/EmbedCodeModal";
+import embedStyles from "../components/editor/EmbedCodeModal.module.css";
 import EditorUnavailable from "../components/editor/EditorUnavailable";
 import CalculatorPreview from "../components/editor/preview/CalculatorPreview";
 import SettingsPanel from "../components/editor/settings/SettingsPanel";
@@ -67,6 +69,7 @@ function EditorPage() {
 }
 
 function EditorContent({ available }: { available: boolean }) {
+  const [embedOpen, setEmbedOpen] = useState(false);
   const [period, setPeriod] = useState<DonationPeriod>("once");
   const { draft, revision, fieldEvents, controls, selectPalette, isReady, restoreMessage, saveStatus, updateDraft, applyCustomFont, removeCustomFont } = useEditorDraft();
   const { colors, typography, widgetSize, previewDevice } = draft;
@@ -89,7 +92,12 @@ function EditorContent({ available }: { available: boolean }) {
         </span>
         <EditorHistoryControls {...controls} />
         <DraftSaveStatus status={saveStatus} />
+        <button type="button" className={embedStyles.primary} disabled={!isReady}
+          aria-haspopup="dialog" onClick={() => setEmbedOpen(true)}>
+          Pobierz kod osadzenia
+        </button>
       </div>
+      {embedOpen && <EmbedCodeModal draft={draft} onClose={() => setEmbedOpen(false)} />}
       <header className={styles.editorHeading}>
         <h1>Dostosuj wygląd kalkulatora</h1>
         <p>Dopasuj go do swojej strony. Każdą zmianę zobaczysz od razu w podglądzie.</p>
