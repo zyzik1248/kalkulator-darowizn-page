@@ -42,6 +42,26 @@ test.beforeEach(async ({ page }) => {
   await expect(trigger).toHaveText("Krok 1 - kto przekazuje")
 })
 
+test("editor bar follows the foundation name and links to the main page", async ({ page }) => {
+  const name = page.getByLabel("Nazwa fundacji", { exact: true })
+  const back = page.getByRole("link", { name: "Powrót", exact: true })
+  const placeholder = page.getByText("Nazwa Twojej fundacji", { exact: true })
+  await expect(name).toHaveValue("")
+  await expect(placeholder).toBeVisible()
+  await name.fill("Fundacja Testowa")
+  const barName = page.getByTitle("Fundacja Testowa", { exact: true })
+  await expect(barName).toHaveText("Fundacja Testowa")
+  await name.blur()
+  await name.fill("   ")
+  await expect(placeholder).toBeVisible()
+  await page.getByRole("button", { name: "Cofnij", exact: true }).click()
+  await expect(barName).toBeVisible()
+  await page.reload()
+  await expect(barName).toBeVisible()
+  await back.click()
+  await expect(page).toHaveURL("/")
+})
+
 test("step selector follows widget navigation, skipped steps and temporary answers", async ({ page }) => {
   const { widget, modal, tab, trigger, jump } = editor(page)
   const status = page.locator("footer").filter({ has: trigger }).getByRole("status")

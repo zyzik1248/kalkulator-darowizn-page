@@ -1,3 +1,6 @@
+import { ArrowLeft } from "lucide-react";
+import { Link } from "react-router";
+import { foundationNamePlaceholder } from "../constants/typography";
 import { HistoryRevision } from "../components/editor/shared/historyRevision";
 import EditorHistoryControls from "../components/editor/EditorHistoryControls";
 import { Activity, useEffect, useState } from "react";
@@ -38,11 +41,25 @@ function EditorContent({ available }: { available: boolean }) {
   const [period, setPeriod] = useState<DonationPeriod>("once");
   const { draft, revision, fieldEvents, controls, selectPalette, isReady, restoreMessage, saveMessage, updateDraft, applyCustomFont, removeCustomFont } = useEditorDraft();
   const { colors, typography, widgetSize, previewDevice } = draft;
+  const foundationName = typography.foundationName.trim();
   const { widgetWidth, buttons } = getPreviewAppearance(draft);
 
   return (
     <Activity mode={available ? "visible" : "hidden"}>
-      <EditorHistoryControls {...controls} />
+      <div className={styles.topBar}>
+        <Link to="/" className={styles.backLink}>
+          <ArrowLeft size={18} aria-hidden="true" />
+          Powrót
+        </Link>
+        <span aria-hidden="true">/</span>
+        <span
+          className={foundationName ? styles.foundationName : styles.placeholder}
+          title={foundationName || undefined}
+        >
+          {foundationName || foundationNamePlaceholder}
+        </span>
+        <EditorHistoryControls {...controls} />
+      </div>
       <header className={styles.editorHeading}>
         <h1>Dostosuj wygląd kalkulatora</h1>
         <p>Dopasuj go do swojej strony. Każdą zmianę zobaczysz od razu w podglądzie.</p>

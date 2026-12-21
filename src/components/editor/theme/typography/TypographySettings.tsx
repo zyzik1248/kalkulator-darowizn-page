@@ -1,7 +1,7 @@
 import { useId } from "react";
 import PixelField from "../../shared/PixelField";
 import FontPicker from "./FontPicker";
-import type { Typography } from "../../../../constants/typography";
+import { foundationNamePlaceholder, type Typography } from "../../../../constants/typography";
 import type { CustomFontProps } from "./FontPicker";
 import panelStyles from "../../shared/Settings.module.css";
 import styles from "./TypographySettings.module.css";
@@ -44,6 +44,7 @@ function TypographySettings({ typography, onChange, ...customFontProps }: Props)
         className={panelStyles.control}
         id={id}
         value={typography.foundationName}
+        placeholder={foundationNamePlaceholder}
         maxLength={80}
         onChange={(event) => onChange({ ...typography, foundationName: event.target.value })}
       />
