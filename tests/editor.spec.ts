@@ -213,18 +213,9 @@ test("reload restores editor preferences but starts a fresh calculator session",
   await tab("Teksty")
   await panel.getByLabel("Tytuł", { exact: true }).fill("Zapisany nagłówek")
   await tab("Kwoty")
-  await panel.getByRole("radio", { name: "Kwota startowa: 200 zł" }).check()
   await expectCompany(page)
-  // Wait until the settings are saved in IndexedDB before reloading the page.
-  const savedDraft = { key: "current", value: { amounts: { once: { selectedId: 200 } } } }
-  await expect.poll(() => page.context().storageState({ indexedDB: true })).toMatchObject({
-    origins: [{
-      indexedDB: [{
-        name: "donation-calculator-editor",
-        stores: [{ name: "drafts", records: [savedDraft] }],
-      }],
-    }],
-  })
+  // Reload immediately after the last edit to exercise the save during navigation.
+  await panel.getByRole("radio", { name: "Kwota startowa: 200 zł" }).check()
   await page.reload()
   await expect(trigger).toHaveText("Krok 1 - kto przekazuje")
   await expect(widget.getByRole("heading", { name: "Zapisany nagłówek" })).toBeVisible()

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { defaultEditorDraft } from "../constants/editorDraft";
 import { defaultTypography } from "../constants/typography";
 import { loadCustomFontFaces } from "../utils/customFont";
@@ -78,7 +78,7 @@ function useEditorDraft() {
     };
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const database = storage.current;
     if (!isReady || !database || draft === restoredDraft.current) return;
 

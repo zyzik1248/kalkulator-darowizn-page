@@ -27,5 +27,7 @@ export function writeEditorDraft(database: IDBDatabase, draft: EditorDraft) {
     transaction.oncomplete = () => resolve();
     transaction.onabort = () => reject(transaction.error);
     transaction.objectStore(storeName).put(draft, draftKey);
+    // Start committing now so a reload does not interrupt an idle transaction.
+    transaction.commit?.();
   });
 }
