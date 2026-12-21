@@ -1,3 +1,5 @@
+import { useContext } from "react";
+import { HistoryRevision } from "../../shared/historyRevision";
 import { defaultHeader, type HeaderText } from "../../../../constants/editorDraft";
 import TextField from "./TextField";
 import styles from "../../shared/Settings.module.css";
@@ -8,17 +10,18 @@ type Props = {
 };
 
 function HeaderSettings({ header, onChange }: Props) {
+  const revision = useContext(HistoryRevision);
   return (
     <details className={styles.section} open>
       <summary>Nagłówek</summary>
-      <TextField
+      <TextField key={`title-${revision}`}
         label="Tytuł"
         value={header.title}
         defaultValue={defaultHeader.title}
         limit={60}
         onChange={(title) => onChange({ ...header, title })}
       />
-      <TextField
+      <TextField key={`description-${revision}`}
         label="Opis pod tytułem"
         value={header.description}
         defaultValue={defaultHeader.description}
