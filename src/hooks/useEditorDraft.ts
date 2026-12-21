@@ -1,19 +1,21 @@
 import { useEditorFontFaces } from "./useEditorFontFaces";
 import useEditorDraftState from "./useEditorDraftState";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { defaultEditorDraft } from "../constants/editorDraft";
+import { defaultEditorDraft, type EditorDraft } from "../constants/editorDraft";
 import { defaultTypography } from "../constants/typography";
 import { loadCustomFontFaces } from "../utils/customFont";
 import { openDraftStorage, readEditorDraft, writeEditorDraft } from "../utils/editorDraftStorage";
 import type { CustomFontUpload } from "../constants/typography";
 
+type SaveStatus = "loading" | "saving" | "saved" | "error" | "unavailable";
+
 function useEditorDraft() {
   const { draft, revision, fieldEvents, loadDraft, updateDraft, selectPalette, controls } = useEditorDraftState();
   const [isReady, setReady] = useState(false);
   const [restoreMessage, setRestoreMessage] = useState("");
-  const [saveMessage, setSaveMessage] = useState("");
+  const [saveStatus, setSaveStatus] = useState<SaveStatus>("loading");
   const storage = useRef<IDBDatabase | null>(null);
-  const restoredDraft = useRef(defaultEditorDraft);
+  const restoredDraft = useRef<EditorDraft | null>(defaultEditorDraft);
   const rememberFaces = useEditorFontFaces(draft.customFont);
 
   useEffect(() => {
@@ -61,8 +63,9 @@ function useEditorDraft() {
           restoredDraft.current = { ...defaultEditorDraft, ...saved };
           loadDraft(restoredDraft.current);
         }
+        setSaveStatus("saved");
       } catch {
-        if (active) setRestoreMessage("Zapis lokalny jest niedostępny. Zmiany mogą zniknąć po odświeżeniu.");
+        if (active) setSaveStatus("unavailable");
       } finally {
         if (active) setReady(true);
       }
@@ -80,10 +83,13 @@ function useEditorDraft() {
     const database = storage.current;
     if (!isReady || !database || draft === restoredDraft.current) return;
 
+    // Once edited, returning to the restored version also requires a write.
+    restoredDraft.current = null;
+    setSaveStatus("saving");
     let active = true;
     void writeEditorDraft(database, draft).then(
-      () => { if (active) setSaveMessage(""); },
-      () => { if (active) setSaveMessage("Nie udało się zapisać zmian w tej przeglądarce."); },
+      () => { if (active) setSaveStatus("saved"); },
+      () => { if (active) setSaveStatus("error"); },
     );
     return () => { active = false; };
   }, [draft, isReady]);
@@ -104,7 +110,7 @@ function useEditorDraft() {
     }));
   }
 
-  return { draft, revision, fieldEvents, selectPalette, controls, isReady, restoreMessage, saveMessage, updateDraft, applyCustomFont, removeCustomFont };
+  return { draft, revision, fieldEvents, selectPalette, controls, isReady, restoreMessage, saveStatus, updateDraft, applyCustomFont, removeCustomFont };
 }
 
 export default useEditorDraft;

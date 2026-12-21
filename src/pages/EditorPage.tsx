@@ -1,4 +1,4 @@
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Check } from "lucide-react";
 import { Link } from "react-router";
 import { foundationNamePlaceholder } from "../constants/typography";
 import { HistoryRevision } from "../components/editor/shared/historyRevision";
@@ -12,6 +12,35 @@ import ThemePanel from "../components/editor/theme/ThemePanel";
 import useEditorDraft from "../hooks/useEditorDraft";
 import { getPreviewAppearance } from "../utils/getPreviewAppearance";
 import styles from "./EditorPage.module.css";
+
+const saveStatusText = {
+  loading: "Wczytywanie szkicu…",
+  saving: "Zapisywanie…",
+  saved: "Wszystkie zmiany zapisane",
+  error: "Nie udało się zapisać zmian",
+  unavailable: "Zapis lokalny niedostępny",
+};
+
+function DraftSaveStatus({ status }: { status: keyof typeof saveStatusText }) {
+  const [visibleStatus, setVisibleStatus] = useState(status);
+
+  if (status !== "saving" && visibleStatus !== status) {
+    setVisibleStatus(status);
+  }
+
+  useEffect(() => {
+    if (status !== "saving") return;
+    const timer = window.setTimeout(() => setVisibleStatus("saving"), 300);
+    return () => window.clearTimeout(timer);
+  }, [status]);
+
+  return (
+    <span role="status" aria-label="Zapis szkicu" className={styles.saveStatus}>
+      <span aria-hidden="true">{visibleStatus === "saved" && <Check size={16} />}</span>
+      <span>{saveStatusText[visibleStatus]}</span>
+    </span>
+  );
+}
 
 const desktop = window.matchMedia("(min-width: 1025px)");
 
@@ -39,7 +68,7 @@ function EditorPage() {
 
 function EditorContent({ available }: { available: boolean }) {
   const [period, setPeriod] = useState<DonationPeriod>("once");
-  const { draft, revision, fieldEvents, controls, selectPalette, isReady, restoreMessage, saveMessage, updateDraft, applyCustomFont, removeCustomFont } = useEditorDraft();
+  const { draft, revision, fieldEvents, controls, selectPalette, isReady, restoreMessage, saveStatus, updateDraft, applyCustomFont, removeCustomFont } = useEditorDraft();
   const { colors, typography, widgetSize, previewDevice } = draft;
   const foundationName = typography.foundationName.trim();
   const { widgetWidth, buttons } = getPreviewAppearance(draft);
@@ -59,11 +88,12 @@ function EditorContent({ available }: { available: boolean }) {
           {foundationName || foundationNamePlaceholder}
         </span>
         <EditorHistoryControls {...controls} />
+        <DraftSaveStatus status={saveStatus} />
       </div>
       <header className={styles.editorHeading}>
         <h1>Dostosuj wygląd kalkulatora</h1>
         <p>Dopasuj go do swojej strony. Każdą zmianę zobaczysz od razu w podglądzie.</p>
-        <div role="status">{!isReady ? "Wczytywanie szkicu…" : restoreMessage || saveMessage}</div>
+        {restoreMessage && <div role="status">{restoreMessage}</div>}
       </header>
       {isReady && (
         <HistoryRevision value={revision}>

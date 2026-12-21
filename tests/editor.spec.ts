@@ -1,3 +1,4 @@
+/// <reference lib="dom" />
 import { expect, test, type Page } from "@playwright/test"
 import { resolve } from "node:path"
 
@@ -60,6 +61,72 @@ test("editor bar follows the foundation name and links to the main page", async 
   await expect(barName).toBeVisible()
   await back.click()
   await expect(page).toHaveURL("/")
+})
+
+test("save status stays still during quick edits and labels slower saves", async ({ page }) => {
+  const name = page.getByLabel("Nazwa fundacji", { exact: true })
+  const status = page.getByRole("status", { name: "Zapis szkicu" })
+  const saved = "Wszystkie zmiany zapisane"
+  await expect(status).toHaveText(saved)
+  const labelPosition = () => status.locator("span").last().evaluate(label => {
+    const rect = label.getBoundingClientRect()
+    return { x: rect.x + window.scrollX, y: rect.y + window.scrollY }
+  })
+  const checkPosition = await labelPosition()
+
+  // Control the completion notification while leaving the actual IndexedDB write intact.
+  await page.evaluate(() => {
+    const put = IDBObjectStore.prototype.put
+    IDBObjectStore.prototype.put = function (...args) {
+      const tx = this.transaction
+      const complete = tx.oncomplete
+      tx.oncomplete = event => {
+        window.addEventListener("confirm-test-save", () => complete?.call(tx, event), { once: true })
+        document.documentElement.dataset.writeComplete = "true"
+      }
+      return put.apply(this, args)
+    }
+  })
+  await page.clock.install()
+  await page.clock.pauseAt(new Date(Date.now() + 1000))
+  await name.fill("Fundacja")
+  await expect(page.locator("html")).toHaveAttribute("data-write-complete", "true")
+  await page.clock.runFor(100)
+  await expect(status).toHaveText(saved)
+  await page.evaluate(() => {
+    window.dispatchEvent(new Event("confirm-test-save"))
+    delete document.documentElement.dataset.writeComplete
+  })
+  await page.clock.runFor(400)
+  await expect(status).toHaveText(saved)
+
+  await name.fill("Fundacja Testowa")
+  await expect(page.locator("html")).toHaveAttribute("data-write-complete", "true")
+  await page.clock.runFor(350)
+  await expect(status).toHaveText("Zapisywanie…")
+  expect(await labelPosition()).toEqual(checkPosition)
+  await page.evaluate(() => window.dispatchEvent(new Event("confirm-test-save")))
+  await expect(status).toHaveText(saved)
+})
+
+test("undo saves the restored draft before confirming the change", async ({ page }) => {
+  const name = page.getByLabel("Nazwa fundacji", { exact: true })
+  const status = page.getByRole("status", { name: "Zapis szkicu" })
+  const saved = "Wszystkie zmiany zapisane"
+
+  await name.fill("Fundacja Pierwsza")
+  await expect(status).toHaveText(saved)
+  await page.reload()
+  await expect(name).toHaveValue("Fundacja Pierwsza")
+
+  await name.fill("Fundacja Druga")
+  await expect(status).toHaveText(saved)
+  await page.getByRole("button", { name: "Cofnij", exact: true }).click()
+  await expect(name).toHaveValue("Fundacja Pierwsza")
+  await expect(status).toHaveText(saved)
+  await page.reload()
+  await expect(name).toHaveValue("Fundacja Pierwsza")
+  await expect(status).toHaveText(saved)
 })
 
 test("step selector follows widget navigation, skipped steps and temporary answers", async ({ page }) => {
