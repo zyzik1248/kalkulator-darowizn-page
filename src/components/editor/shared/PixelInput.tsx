@@ -21,6 +21,10 @@ function PixelInput({ draft, appliedValue, min, max, onDraftChange, ...inputProp
       aria-valuetext={appliedValue === undefined ? undefined : `${appliedValue} px`}
       value={draft}
       onChange={(event) => onDraftChange(event.target.value)}
+      onBlur={() => {
+        const trimmed = draft.trim();
+        if (trimmed !== draft) onDraftChange(trimmed);
+      }}
       onKeyDown={(event) => {
         if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.nativeEvent.isComposing) return;
         if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;

@@ -32,7 +32,7 @@ function PixelFieldContent({ label, value, min, max, disabled, placeholder, help
   ].filter(Boolean).join(" ");
 
   function isValid(text: string) {
-    return /^\d+$/.test(text) && Number(text) >= min && Number(text) <= max;
+    return /^\d+$/.test(text.trim()) && Number(text) >= min && Number(text) <= max;
   }
 
   function update(text: string) {

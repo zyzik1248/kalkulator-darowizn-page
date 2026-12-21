@@ -19,7 +19,7 @@ export type WidgetSettings = ColorsProps & {
 function encodeList({ options, selectedId }: AmountListDraft, custom: CustomAmountDraft) {
   return {
     custom: { enabled: custom.enabled, minimum: Number(custom.minimum) },
-    options: options.map(({ value }) => /^\d+$/.test(value) ? Number(value) : null),
+    options: options.map(({ value }) => /^\d+$/.test(value.trim()) ? Number(value) : null),
     selected: Number(options.find(({ id }) => id === selectedId)?.value),
   };
 }
