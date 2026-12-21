@@ -29,12 +29,15 @@ function AmountList({ list, onChange }: Props) {
 
   function update(next: AmountListDraft, editing = false) {
     setFreshId(undefined);
-    if (amountErrors(next.options, list.options).size) {
-      setPending(next);
+    const normalized = next.options.map(option => ({ ...option, value: option.value.trim() }));
+    const applied = { ...next, options: normalized };
+    if (amountErrors(normalized, list.options).size) {
+      setPending(editing ? next : applied);
       return;
     }
-    setPending(undefined);
-    onChange(editing ? next : { ...next, options: sortAmounts(next.options) });
+    const keepTypedText = editing && next.options.some(option => option.value !== option.value.trim());
+    setPending(keepTypedText ? next : undefined);
+    onChange(editing ? applied : { ...applied, options: sortAmounts(normalized) });
   }
 
   function add() {

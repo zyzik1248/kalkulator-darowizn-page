@@ -21,11 +21,13 @@ export type Typography = {
   foundationName: string;
 };
 
+export const foundationNamePlaceholder = "Nazwa Twojej fundacji";
+
 export const defaultTypography: Typography = {
   font: "Schibsted Grotesk",
   textSize: 15,
   headingSize: 26,
-  foundationName: "Fundacja Dobra Wola",
+  foundationName: "",
 };
 
 const fontParams = new URLSearchParams({ display: "swap" });

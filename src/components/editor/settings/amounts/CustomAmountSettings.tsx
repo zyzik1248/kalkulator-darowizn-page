@@ -17,12 +17,13 @@ function CustomAmountSettings({ settings, onChange }: Props) {
   const error = amountError(minimum);
 
   function editMinimum(value: string) {
-    if (amountError(value.trim())) {
+    const trimmed = value.trim();
+    if (amountError(trimmed)) {
       setPending(value);
       return;
     }
-    setPending(undefined);
-    onChange({ ...settings, minimum: value });
+    setPending(value === trimmed ? undefined : value);
+    onChange({ ...settings, minimum: trimmed });
   }
 
   return (
@@ -46,6 +47,9 @@ function CustomAmountSettings({ settings, onChange }: Props) {
               aria-invalid={!!error}
               aria-describedby={error ? `${minimumId}-error` : undefined}
               value={minimum}
+              onBlur={() => {
+                if (minimum !== minimum.trim()) editMinimum(minimum.trim());
+              }}
               onChange={(event) => editMinimum(event.target.value)}
             />
             <span aria-hidden="true">zł</span>

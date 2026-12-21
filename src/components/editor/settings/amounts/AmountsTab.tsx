@@ -1,4 +1,5 @@
-import { useId } from "react";
+import { useContext, useId } from "react";
+import { HistoryRevision } from "../../shared/historyRevision";
 import type { DonationPeriod } from "../../../../types/donationAmounts";
 import type { SettingsProps } from "../SettingsPanel";
 import CustomAmountSettings from "./CustomAmountSettings";
@@ -17,6 +18,7 @@ type Props = SettingsProps & {
 };
 
 function AmountsTab({ draft, updateDraft, period, setPeriod }: Props) {
+  const revision = useContext(HistoryRevision);
   const name = useId();
 
   return (
@@ -37,7 +39,7 @@ function AmountsTab({ draft, updateDraft, period, setPeriod }: Props) {
         ))}
       </fieldset>
       {periods.map(({ value }) => (
-        <div key={value} hidden={period !== value}>
+        <div key={`${value}-${revision}`} hidden={period !== value}>
           <AmountList
             list={draft.amounts[value]}
             onChange={(list) => updateDraft((previous) => ({

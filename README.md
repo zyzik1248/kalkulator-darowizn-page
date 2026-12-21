@@ -76,3 +76,34 @@ export default defineConfig([
 ])
 
 ```
+
+## Testy integracyjne edytora
+
+Edytor wyświetla w podglądzie kalkulator jako komponent `<donation-calculator>`. Jego kod źródłowy znajduje się w osobnym repozytorium [KlubJagiellonski/kalkulator-darowizn](https://github.com/KlubJagiellonski/kalkulator-darowizn).
+
+Domyślnie Playwright pobiera kalkulator z CDN (jsDelivr, gałąź `main`), nawet gdy lokalny `index.html` wskazuje na `localhost`. Do uruchomienia testów wystarczy repozytorium edytora i dostęp do internetu.
+
+Testy sprawdzają m.in. synchronizację kroków między edytorem a kalkulatorem.
+
+Przy pierwszym uruchomieniu zainstaluj zależności i Chromium w katalogu edytora.
+
+```bash
+npm ci
+npx playwright install chromium
+```
+
+Uruchom testy. Playwright sam buduje edytor i uruchamia serwer na porcie 4189.
+
+```bash
+npm run test:editor
+```
+
+Jeśli korzystasz z zainstalowanego Google Chrome, możesz pominąć instalację Chromium i użyć `PLAYWRIGHT_CHANNEL=chrome npm run test:editor`.
+
+### Testowanie lokalnej wersji kalkulatora
+
+Jeśli chcesz sprawdzić nieopublikowane zmiany, sklonuj repozytorium kalkulatora i uruchom `npm ci` w jego katalogu. Następnie w terminalu przejdź do katalogu edytora i uruchom testy, podając w `CALCULATOR_DIR` ścieżkę do katalogu kalkulatora. Playwright zbuduje widget i użyje lokalnych plików.
+
+```bash
+CALCULATOR_DIR="/ścieżka/do/kalkulator-darowizn" npm run test:editor
+```
