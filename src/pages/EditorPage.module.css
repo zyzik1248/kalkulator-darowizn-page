@@ -93,8 +93,23 @@
 }
 
 .editorHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
   padding: 20px 24px;
   border-bottom: 1px solid var(--editor-border-subtle);
+}
+
+.draftBadge {
+  flex: none;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--editor-surface-muted);
+  color: var(--editor-text-muted);
+  font: 10px/16px var(--font-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
 }
 
 .editorHeading h1 {

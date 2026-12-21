@@ -99,9 +99,12 @@ function EditorContent({ available }: { available: boolean }) {
       </div>
       {embedOpen && <EmbedCodeModal draft={draft} onClose={() => setEmbedOpen(false)} />}
       <header className={styles.editorHeading}>
-        <h1>Dostosuj wygląd kalkulatora</h1>
-        <p>Dopasuj go do swojej strony. Każdą zmianę zobaczysz od razu w podglądzie.</p>
-        {restoreMessage && <div role="status">{restoreMessage}</div>}
+        <div>
+          <h1>Dostosuj wygląd kalkulatora</h1>
+          <p>Dopasuj go do swojej strony. Każdą zmianę zobaczysz od razu w podglądzie.</p>
+          {restoreMessage && <div role="status">{restoreMessage}</div>}
+        </div>
+        <span className={styles.draftBadge}>Wersja robocza</span>
       </header>
       {isReady && (
         <HistoryRevision value={revision}>
