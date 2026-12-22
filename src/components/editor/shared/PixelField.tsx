@@ -1,4 +1,5 @@
-import { useId } from "react";
+import { useContext, useId } from "react";
+import { HistoryRevision } from "./historyRevision";
 import { usePixelDraft } from "./pixelDrafts";
 import PixelInput from "./PixelInput";
 import styles from "./Settings.module.css";
@@ -15,7 +16,12 @@ type Props = {
   onChange: (value: number) => void;
 };
 
-function PixelField({ label, value, min, max, disabled, placeholder, help, describedBy, onChange }: Props) {
+function PixelField(props: Props) {
+  const revision = useContext(HistoryRevision);
+  return <PixelFieldContent key={revision} {...props} />;
+}
+
+function PixelFieldContent({ label, value, min, max, disabled, placeholder, help, describedBy, onChange }: Props) {
   const id = useId();
   const [draft, setDraft] = usePixelDraft(id);
   const input = disabled || draft === undefined ? String(value ?? "") : draft;
@@ -26,7 +32,7 @@ function PixelField({ label, value, min, max, disabled, placeholder, help, descr
   ].filter(Boolean).join(" ");
 
   function isValid(text: string) {
-    return /^\d+$/.test(text) && Number(text) >= min && Number(text) <= max;
+    return /^\d+$/.test(text.trim()) && Number(text) >= min && Number(text) <= max;
   }
 
   function update(text: string) {

@@ -25,6 +25,7 @@
   cursor: pointer;
 }
 
+:where(.editorPage) a:focus-visible,
 :where(.editorPage) button:focus-visible,
 :where(.editorPage) summary:focus-visible,
 :where(.editorPage) input:focus-visible {
@@ -32,9 +33,83 @@
   outline-offset: 2px;
 }
 
+.topBar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 66px;
+  padding: 10px 24px;
+  border-bottom: 1px solid var(--editor-border-subtle);
+  color: var(--editor-text-muted);
+}
+
+.saveStatus {
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 185px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.saveStatus svg {
+  display: block;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.backLink:hover {
+  text-decoration: underline;
+}
+
+.backLink svg {
+  color: var(--editor-text);
+}
+
+.foundationName,
+.placeholder {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.foundationName {
+  color: var(--editor-text);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.placeholder {
+  color: var(--editor-text-subtle);
+}
+
 .editorHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
   padding: 20px 24px;
   border-bottom: 1px solid var(--editor-border-subtle);
+}
+
+.draftBadge {
+  flex: none;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--editor-surface-muted);
+  color: var(--editor-text-muted);
+  font: 10px/16px var(--font-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
 }
 
 .editorHeading h1 {
@@ -53,16 +128,4 @@
   flex: 1;
   display: grid;
   grid-template-columns: 272px minmax(0, 1fr) 296px;
-}
-
-@media (max-width: 1100px) {
-  .editorWorkspace {
-    grid-template-columns: 272px minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 760px) {
-  .editorWorkspace {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }

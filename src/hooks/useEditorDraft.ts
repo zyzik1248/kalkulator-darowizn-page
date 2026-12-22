@@ -1,19 +1,22 @@
-import { useEffect, useRef, useState } from "react";
-import { defaultEditorDraft } from "../constants/editorDraft";
+import { useEditorFontFaces } from "./useEditorFontFaces";
+import useEditorDraftState from "./useEditorDraftState";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { defaultEditorDraft, type EditorDraft } from "../constants/editorDraft";
 import { defaultTypography } from "../constants/typography";
 import { loadCustomFontFaces } from "../utils/customFont";
 import { openDraftStorage, readEditorDraft, writeEditorDraft } from "../utils/editorDraftStorage";
-import type { EditorDraft } from "../constants/editorDraft";
 import type { CustomFontUpload } from "../constants/typography";
 
+type SaveStatus = "loading" | "saving" | "saved" | "error" | "unavailable";
+
 function useEditorDraft() {
-  const [draft, setDraft] = useState(defaultEditorDraft);
+  const { draft, revision, fieldEvents, loadDraft, updateDraft, selectPalette, controls } = useEditorDraftState();
   const [isReady, setReady] = useState(false);
   const [restoreMessage, setRestoreMessage] = useState("");
-  const [saveMessage, setSaveMessage] = useState("");
+  const [saveStatus, setSaveStatus] = useState<SaveStatus>("loading");
   const storage = useRef<IDBDatabase | null>(null);
-  const restoredDraft = useRef(defaultEditorDraft);
-  const activeFaces = useRef<FontFace[]>([]);
+  const restoredDraft = useRef<EditorDraft | null>(defaultEditorDraft);
+  const rememberFaces = useEditorFontFaces(draft.customFont);
 
   useEffect(() => {
     let active = true;
@@ -41,8 +44,7 @@ function useEditorDraft() {
           try {
             const faces = await loadCustomFontFaces(files, font.family);
             if (!active) return;
-            faces.forEach((face) => document.fonts.add(face));
-            activeFaces.current = faces;
+            rememberFaces(saved.customFont, faces);
           } catch {
             if (!active) return;
             saved = {
@@ -59,10 +61,11 @@ function useEditorDraft() {
 
         if (saved) {
           restoredDraft.current = { ...defaultEditorDraft, ...saved };
-          setDraft(restoredDraft.current);
+          loadDraft(restoredDraft.current);
         }
+        setSaveStatus("saved");
       } catch {
-        if (active) setRestoreMessage("Zapis lokalny jest niedostępny. Zmiany mogą zniknąć po odświeżeniu.");
+        if (active) setSaveStatus("unavailable");
       } finally {
         if (active) setReady(true);
       }
@@ -73,34 +76,32 @@ function useEditorDraft() {
       active = false;
       storage.current?.close();
       storage.current = null;
-      activeFaces.current.forEach((face) => document.fonts.delete(face));
-      activeFaces.current = [];
     };
-  }, []);
+  }, [loadDraft, rememberFaces]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const database = storage.current;
     if (!isReady || !database || draft === restoredDraft.current) return;
 
+    // Once edited, returning to the restored version also requires a write.
+    restoredDraft.current = null;
+    setSaveStatus("saving");
     let active = true;
     void writeEditorDraft(database, draft).then(
-      () => { if (active) setSaveMessage(""); },
-      () => { if (active) setSaveMessage("Nie udało się zapisać zmian w tej przeglądarce."); },
+      () => { if (active) setSaveStatus("saved"); },
+      () => { if (active) setSaveStatus("error"); },
     );
     return () => { active = false; };
   }, [draft, isReady]);
 
-  function updateDraft(patch: Partial<EditorDraft> | ((previous: EditorDraft) => Partial<EditorDraft>)) {
-    setDraft((previous) => ({
-      ...previous,
-      ...(typeof patch === "function" ? patch(previous) : patch),
-    }));
+  function importDraft(imported: EditorDraft, faces: FontFace[]) {
+    if (imported.customFont) rememberFaces(imported.customFont, faces);
+    loadDraft(imported);
+    setRestoreMessage("");
   }
 
   function applyCustomFont(upload: CustomFontUpload, faces: FontFace[]) {
-    faces.forEach((face) => document.fonts.add(face));
-    activeFaces.current.forEach((face) => document.fonts.delete(face));
-    activeFaces.current = faces;
+    rememberFaces(upload, faces);
     updateDraft((previous) => ({
       customFont: upload,
       typography: { ...previous.typography, font: upload.font },
@@ -109,15 +110,13 @@ function useEditorDraft() {
   }
 
   function removeCustomFont() {
-    activeFaces.current.forEach((face) => document.fonts.delete(face));
-    activeFaces.current = [];
     updateDraft((previous) => ({
       customFont: undefined,
       typography: { ...previous.typography, font: defaultTypography.font },
     }));
   }
 
-  return { draft, isReady, restoreMessage, saveMessage, updateDraft, applyCustomFont, removeCustomFont };
+  return { draft, revision, fieldEvents, selectPalette, controls, isReady, restoreMessage, saveStatus, importDraft, updateDraft, applyCustomFont, removeCustomFont };
 }
 
 export default useEditorDraft;

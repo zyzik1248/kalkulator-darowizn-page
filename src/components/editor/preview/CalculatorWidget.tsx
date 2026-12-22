@@ -1,46 +1,28 @@
-import { fontFamily } from "../../../constants/typography";
-import type { CardAppearance, HeaderText } from "../../../constants/editorDraft";
-import type { Typography } from "../../../constants/typography";
-import type { ButtonAppearance } from "../../../types/buttonAppearance";
-import type { CalculatorStyles } from "../../../types/calculatorStyles";
-import type { ColorsProps } from "../../../types/colorPalette";
+import { getWidgetConfig, type WidgetSettings } from "../../../utils/getWidgetConfig";
+import type { DonationPeriod } from "../../../types/donationAmounts";
+import type { PreviewState } from "./previewSteps";
 
-export type WidgetProps = ColorsProps & {
-  header: HeaderText;
-  card: CardAppearance;
-  fieldRadius: number;
-  buttons: ButtonAppearance;
-  typography: Typography;
+export type WidgetProps = WidgetSettings & {
+  previewPeriod?: DonationPeriod;
+  onPeriodChange: (period: DonationPeriod) => void;
 };
 
-function CalculatorWidget({ colors, buttons, fieldRadius, card, header, typography }: WidgetProps) {
-  const calculatorStyles: CalculatorStyles = {
-    "--dc-color-accent": colors.accent,
-    "--dc-color-background": colors.background,
-    "--dc-color-card": colors.card,
-    "--dc-color-text": colors.text,
-    "--dc-color-border": colors.border,
-    "--dc-button-fill": buttons.fill,
-    "--dc-button-text": buttons.text,
-    "--dc-button-radius": `${buttons.radius}px`,
-    "--dc-field-radius": `${fieldRadius}px`,
-    "--dc-card-radius": `${card.radius}px`,
-    "--dc-card-padding": `${card.padding}px`,
-    "--dc-card-shadow": card.shadow ? "0 6px 18px rgb(26 27 34 / 14%)" : "none",
-    "--dc-card-border-width": card.border ? "1px" : "0px",
-    "--dc-button-outline-width": buttons.outlineWidth === undefined ? undefined : `${buttons.outlineWidth}px`,
-    "--dc-font-family": fontFamily(typography.font),
-    "--dc-text-size": `${typography.textSize}px`,
-    "--dc-heading-size": `${typography.headingSize}px`,
-  };
+type Props = WidgetProps & {
+  previewStep: PreviewState["step"];
+  onPreviewChange: (state: PreviewState) => void;
+};
 
+function CalculatorWidget({ previewPeriod, onPeriodChange, previewStep, onPreviewChange, ...settings }: Props) {
+  const { style, attributes } = getWidgetConfig(settings);
   return (
     <donation-calculator
-      style={calculatorStyles}
-      data-header-title={header.title}
-      data-header-description={header.description}
-      data-button-variant={buttons.variant}
-      data-foundation-name={typography.foundationName.trim()}
+      style={style}
+      {...attributes}
+      data-preview-mode="true"
+      data-preview-step={previewStep}
+      ondonation-preview-change={(event: CustomEvent<PreviewState>) => onPreviewChange(event.detail)}
+      data-preview-period={previewPeriod}
+      ondonation-period-change={(event: CustomEvent<DonationPeriod>) => onPeriodChange(event.detail)}
     />
   );
 }

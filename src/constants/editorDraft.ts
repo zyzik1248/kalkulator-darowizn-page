@@ -1,12 +1,20 @@
 import { colorPalettes } from "./colorPalettes";
+import { defaultDonationAmounts } from "./donationAmounts";
 import { defaultTypography } from "./typography";
 import { compactWidgetBreakpoint } from "./widgetSizes";
 import type { CustomFontUpload, Typography } from "./typography";
 import type { WidgetSize } from "./widgetSizes";
 import type { ButtonAppearance } from "../types/buttonAppearance";
+import type { CustomAmountDraft, DonationAmounts, DonationPeriod } from "../types/donationAmounts";
 import type { ColorPalette } from "../types/colorPalette";
 
 export type PreviewDevice = "desktop" | "phone";
+
+export const previewScales = {
+  desktop: [50, 75, 100],
+  phone: [50, 75, 100, 125, 150],
+} as const;
+export type PreviewScale = "fit" | (typeof previewScales)[PreviewDevice][number];
 
 export type CardAppearance = {
   radius: number;
@@ -31,12 +39,18 @@ export const defaultHeader = {
 
 export type HeaderText = typeof defaultHeader;
 
-export type EditorDraft = Appearance & {
+export type EditorSettings = Appearance & {
+  amounts: DonationAmounts;
+  customAmounts: Record<DonationPeriod, CustomAmountDraft>;
   header: HeaderText;
   colors: ColorPalette;
   typography: Typography;
   customFont?: CustomFontUpload;
+};
+
+export type EditorDraft = EditorSettings & {
   previewDevice: PreviewDevice;
+  previewScales: Record<PreviewDevice, PreviewScale>;
 };
 
 export const defaultAppearance: Appearance = {
@@ -53,10 +67,16 @@ export const defaultAppearance: Appearance = {
 
 export const defaultEditorDraft: EditorDraft = {
   ...defaultAppearance,
+  amounts: defaultDonationAmounts,
+  customAmounts: {
+    once: { enabled: true, minimum: "10" },
+    monthly: { enabled: true, minimum: "10" },
+  },
   header: defaultHeader,
   colors: colorPalettes.classic,
   typography: defaultTypography,
   previewDevice: "desktop",
+  previewScales: { desktop: "fit", phone: "fit" },
 };
 
 export function isDefaultAppearance(value: Appearance) {

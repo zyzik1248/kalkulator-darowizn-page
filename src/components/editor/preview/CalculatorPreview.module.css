@@ -1,5 +1,4 @@
 .previewArea {
-  container-type: inline-size;
   background: var(--editor-surface-muted);
   padding: 32px;
 }
@@ -26,73 +25,15 @@
   text-transform: uppercase;
 }
 
-.previewDevices {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  width: 220px;
-  max-width: 100%;
-  padding: 4px;
+.previewControls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
   margin-left: auto;
-  background: #f1efea;
-  border-radius: var(--editor-radius-md);
-}
-
-.previewDevice {
-  position: relative;
-  display: grid;
-}
-
-.previewDevice input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  cursor: pointer;
-}
-
-.previewDevice span {
-  display: grid;
-  place-items: center;
-  min-height: 32px;
-  padding: 4px;
-  color: var(--editor-text-muted);
-  border-radius: var(--editor-radius-md);
-}
-
-.previewDevice input:checked + span {
-  background: var(--editor-surface);
-  color: var(--editor-text);
-  font-weight: 600;
-}
-
-@media (hover: hover) {
-  .previewDevice input:hover:not(:active, :focus-visible) + span {
-    background: #f1efea;
-  }
-}
-
-.previewDevice input:active + span {
-  background: #efede8;
-}
-
-.previewDevice input:focus-visible + span {
-  outline: 3px solid #e0392b;
-  outline-offset: -3px;
-}
-
-@media (forced-colors: active) {
-  .previewDevice input:checked + span {
-    border: 1px solid ButtonText;
-  }
-
-  .previewDevice input:focus-visible + span {
-    outline-color: Highlight;
-  }
 }
 
 .previewBrowser {
-  max-width: 942px;
+  container-type: inline-size;
   margin: auto;
   border: 1px solid var(--editor-border-subtle);
   border-radius: 16px;
@@ -129,6 +70,7 @@
 }
 
 .previewCanvas {
+  overflow-x: auto;
   padding: 12px;
   background: var(--editor-surface-muted);
 }
@@ -179,11 +121,6 @@
     repeating-linear-gradient(to bottom, #ebe8e2 0 9px, transparent 9px 24px) 0 228px / 70% 105px no-repeat;
 }
 
-.previewArea[data-device="phone"] .previewBrowser {
-  /* 390px at 75%, plus the canvas padding and frame border. */
-  max-width: 318.5px;
-}
-
 .previewArea[data-device="phone"] .browserDots {
   box-shadow: 12px 0, 24px 0;
 }
@@ -191,11 +128,5 @@
 @container (max-width: 300px) {
   .browserWidth {
     display: none;
-  }
-}
-
-@media (max-width: 760px) {
-  .previewArea {
-    padding: 16px;
   }
 }
