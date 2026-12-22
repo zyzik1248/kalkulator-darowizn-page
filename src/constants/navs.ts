@@ -1,6 +1,6 @@
 export const navs = {
     home: {
-        label: "Kalkulator darowizn",
+        label: "Kalkulator Darowizn",
         url: "/#",
     },
     howItWorks: {

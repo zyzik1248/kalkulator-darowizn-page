@@ -1,4 +1,4 @@
-import { navs } from "../../constants.tsx/navs"
+import { navs } from "../../constants/navs"
 import HashComponent from "../layout/HashComponent"
 
 interface PointProps {

@@ -2,7 +2,7 @@ import LinkButton from "../ui/LinkButton"
 import { MenuIcon } from "lucide-react"
 import { useState, type Dispatch, type SetStateAction } from "react"
 import NavigationLink from "./NavigationLink"
-import { navs } from "../../constants.tsx/navs"
+import { navs } from "../../constants/navs"
 
 interface MenuLinkProps {
     url: string

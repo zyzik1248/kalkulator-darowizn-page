@@ -1,18 +1,19 @@
 import { Monitor } from "lucide-react";
-import { Copy, Check } from "lucide-react";
 import { useState } from "react";
 import LinkButton from "../ui/LinkButton";
 import HashComponent from "../layout/HashComponent";
-import { navs } from "../../constants.tsx/navs";
+import { navs } from "../../constants/navs";
+import { Link } from "react-router";
 
 function EmbedInstructions() {
     const [isCopy, setIsCopy] = useState(false)
 
-    const embedCode = `<div id="kalkulator-darowizn" 
-    data-fundacja="dobra-wola"
-    data-motyw="klasyka"></div>
-<script src="https://kalkulatordarowizn.pl/widget.js"
-    async></script>`;
+    const embedCode = `<donation-calculator
+        data-foundation-name="Klub Jagielloński"
+        data-header-title="Ile naprawdę kosztuje Cię darowizna?"
+        data-header-description="Odpowiedz na 4 pytania i sprawdź wysokość odliczenia."
+    ></donation-calculator>
+    <script defer src="https://cdn.jsdelivr.net/gh/KlubJagiellonski/kalkulator-darowizn@main/web-component/donation-calculator.iife.js"></script>`;
 
     const handleCopy = async () => {
         if (!isCopy) {
@@ -62,13 +63,9 @@ function EmbedInstructions() {
                     <div className="hidden w-[47.66%] bg-dark-muted p-6 flex-1 rounded-[20px] border border-dark-border md:block">
                         <div className="flex justify-between gap-4 items-center pb-6">
                             <p className="text-text-dark font-mono text-12">KOD OSADZENIA · HTML</p>
-                            <button onClick={handleCopy} className="cursor-pointer flex gap-2 text-14 text-white items-center border-dark-border border px-3 py-2 rounded-xl">
-                                <div className="relative w-4 h-4">
-                                    <Copy className="absolute -top-1 transition duration-300 ease-in-out" style={{ scale: isCopy ? 0 : 1 }} width={16} />
-                                    <Check className="absolute -top-1 transition duration-300 ease-in-out" style={{ scale: isCopy ? 1 : 0 }} width={16} />
-                                </div>
-                                <p>Kopiuj kod</p>
-                            </button>
+                            <Link to={navs.editor.url} onClick={handleCopy} className="cursor-pointer flex gap-2 text-14 text-white items-center duration-300 transition ease-in-out border-dark-border border px-3 py-2 rounded-xl hover:bg-dark">
+                                <p>Wygeneruj swój kod</p>
+                            </Link>
                         </div>
                         <div className="border-t border-dark-border pt-6">
                             <pre className="text-white font-mono text-14 leading-[1.71] whitespace-pre-wrap break-all">
