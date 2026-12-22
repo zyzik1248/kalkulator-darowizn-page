@@ -1,6 +1,6 @@
 import { Link } from "react-router"
 import NavigationLink from "./NavigationLink"
-import { navs } from "../../constants.tsx/navs"
+import { navs } from "../../constants/navs"
 
 function Footer() {
     return (

@@ -1,5 +1,5 @@
 import LinkButton from "../ui/LinkButton"
-import { navs } from "../../constants.tsx/navs"
+import { navs } from "../../constants/navs"
 
 function ChangesInfo() {
     return (

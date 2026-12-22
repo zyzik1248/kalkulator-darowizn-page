@@ -1,4 +1,4 @@
-import { navs } from "../../constants.tsx/navs"
+import { navs } from "../../constants/navs"
 import LinkButton from "../ui/LinkButton"
 
 function RedInfo() {

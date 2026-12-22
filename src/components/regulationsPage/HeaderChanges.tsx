@@ -1,10 +1,12 @@
 import { Check, CircleAlert } from "lucide-react"
+import PageNav from "../layout/PageNav"
 
 function HeaderChanges() {
     return (
         <div className="bg-canvas pt-26 pb-12 px-4 md:pt-39.5 md:pb-22">
             <div className="max-w-300 m-auto">
-                <p className="text-red-dark font-mono text-12 pb-6">AKTUALIZACJA · STAN NA 10 PAŹDZIERNIKA 2026</p>
+                <PageNav/>
+                <p className="text-red-dark font-mono text-12 pb-6 pt-6">AKTUALIZACJA · STAN NA 10 PAŹDZIERNIKA 2026</p>
                 <h2 className="text-36 text-link font-bold leading-[1.1] pb-6 md:max-w-225 md:text-60">Co się zmieniło w uldze za darowizny?</h2>
                 <p className="text-17 text-body pb-6 md:max-w-185">Krótko: w rozliczeniu za 2026 rok zasady odliczania darowizn są takie same jak rok wcześniej. Zmiany pojawiają się dopiero w rządowych projektach na 2027 rok. Poniżej oba stany w jednym miejscu, z datami i źródłami.</p>
                 <div className="pb-6 flex flex-col gap-3 md:flex-row md:gap-4">
