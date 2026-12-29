@@ -1,3 +1,4 @@
+import { blackOrWhiteText, textOnAccent } from "./contrast";
 import { fontFamily } from "../constants/typography";
 import type { CardAppearance, HeaderText } from "../constants/editorDraft";
 import type { AmountListDraft, CustomAmountDraft, DonationAmounts, DonationPeriod } from "../types/donationAmounts";
@@ -29,12 +30,13 @@ export function getWidgetConfig({
 }: WidgetSettings) {
   const calculatorStyles: CalculatorStyles = {
     "--dc-color-accent": colors.accent,
+    "--dc-text-on-accent": textOnAccent(colors.accent),
     "--dc-color-background": colors.background,
     "--dc-color-card": colors.card,
     "--dc-color-text": colors.text,
     "--dc-color-border": colors.border,
     "--dc-button-fill": buttons.fill,
-    "--dc-button-text": buttons.text,
+    "--dc-button-text": buttons.text ?? (buttons.variant === "filled" ? blackOrWhiteText(buttons.fill ?? colors.accent) : undefined),
     "--dc-button-radius": `${buttons.radius}px`,
     "--dc-field-radius": `${fieldRadius}px`,
     "--dc-card-radius": `${card.radius}px`,

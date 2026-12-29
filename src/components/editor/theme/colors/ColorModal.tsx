@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { contrastRatio, MIN_TEXT_CONTRAST } from "../../../../utils/contrast";
+import { textOnAccent } from "../../../../utils/contrast";
 import Modal from "../../../ui/Modal";
 import type { ColorModalProps } from "../../../../types/colorPalette";
 import buttonStyles from "../../shared/Button.module.css";
@@ -12,7 +12,7 @@ function ColorModal({ label, suggestions, value, onClose, onApply }: ColorModalP
   const sampleColor = isValidHex ? draft : value;
   const sampleStyle = {
     backgroundColor: sampleColor,
-    color: contrastRatio(sampleColor, "#FFFFFF") >= MIN_TEXT_CONTRAST ? "#FFFFFF" : "#1A1B22",
+    color: textOnAccent(sampleColor),
   };
   const message = isValidHex
     ? {

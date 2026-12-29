@@ -103,7 +103,7 @@
 
 .contrastRow {
   display: grid;
-  grid-template-columns: 122px 1fr;
+  grid-template-columns: minmax(0, 1fr) max-content;
   align-items: center;
   min-height: 20px;
   gap: 4px;
@@ -111,6 +111,7 @@
 }
 
 .contrastRow strong {
+  font-variant-numeric: tabular-nums;
   font-weight: 400;
 }
 

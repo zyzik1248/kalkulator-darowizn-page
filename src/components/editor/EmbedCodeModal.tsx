@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import type { EditorDraft } from "../../constants/editorDraft";
 import { createEmbedCode } from "../../utils/createEmbedCode";
+import { getWidgetContrast } from "../../utils/widgetContrast";
 import Modal from "../ui/Modal";
 import styles from "./EmbedCodeModal.module.css";
 
@@ -9,6 +10,7 @@ export default function EmbedCodeModal({ draft, onClose }: { draft: EditorDraft;
   const [failed, setFailed] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [copyState, setCopyState] = useState<"idle" | "copied" | "manual">("idle");
+  const warnings = getWidgetContrast(draft).filter(pair => !pair.passes);
   const codeId = useId();
   const field = useRef<HTMLTextAreaElement>(null);
 
@@ -45,6 +47,13 @@ export default function EmbedCodeModal({ draft, onClose }: { draft: EditorDraft;
         <strong>{draft.typography.foundationName.trim() || "Kalkulator darowizn"}</strong>
         <p>Kod zawiera aktualne ustawienia. Po ich zmianie skopiuj go ponownie.</p>
       </div>
+      {warnings.length > 0 && (
+        <div className={styles.summary} id={`${codeId}-warning`}>
+          <strong>Za niski kontrast tekstu</strong>
+          <p>Wróć do edycji i popraw te kolory przed opublikowaniem kalkulatora. Wymagany kontrast to 4,5:1.</p>
+          <ul>{warnings.map(pair => <li key={pair.label}>{pair.label} · {pair.formatted} {pair.surfaceName}</li>)}</ul>
+        </div>
+      )}
       {code ? (
         <div className={styles.codePanel}>
           <span className={styles.codeLabel} id={`${codeId}-label`}>Kod HTML</span>
@@ -68,7 +77,8 @@ export default function EmbedCodeModal({ draft, onClose }: { draft: EditorDraft;
       </div>
       <div className={styles.actions}>
         <button type="button" onClick={onClose}>Wróć do edycji</button>
-        <button type="button" className={styles.primary} onClick={copyCode} disabled={!code}>Kopiuj kod</button>
+        <button type="button" className={styles.primary} onClick={copyCode}
+          aria-describedby={warnings.length ? `${codeId}-warning` : undefined} disabled={!code}>Kopiuj kod</button>
       </div>
     </Modal>
   );
