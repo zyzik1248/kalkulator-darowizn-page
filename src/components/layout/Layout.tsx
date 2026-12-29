@@ -3,6 +3,7 @@ import RedInfo from "../mainPage/RedInfo"
 import { Outlet } from "react-router"
 import Menu from "./Menu"
 import ScrollToTop from "../ScrollToTop"
+import Seo from "./Seo"
 
 function Layout() {
     return (
@@ -10,6 +11,7 @@ function Layout() {
             <ScrollToTop />
             <Menu />
             <main>
+                <Seo/>
                 <Outlet />
             </main>
             <RedInfo />
