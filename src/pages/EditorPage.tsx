@@ -1,14 +1,15 @@
+import EditorUnavailable from "../components/editor/EditorUnavailable";
+import { isPhoneBrowser } from "../utils/isPhoneBrowser";
 import { ArrowLeft, Check } from "lucide-react";
 import { Link } from "react-router";
 import { foundationNamePlaceholder } from "../constants/typography";
 import { HistoryRevision } from "../components/editor/shared/historyRevision";
 import EditorHistoryControls from "../components/editor/EditorHistoryControls";
-import { Activity, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import type { DonationPeriod } from "../types/donationAmounts";
 import ImportCodeModal from "../components/editor/ImportCodeModal";
 import EmbedCodeModal from "../components/editor/EmbedCodeModal";
 import embedStyles from "../components/editor/EmbedCodeModal.module.css";
-import EditorUnavailable from "../components/editor/EditorUnavailable";
 import type { PreviewState } from "../components/editor/preview/previewSteps";
 import CalculatorPreview from "../components/editor/preview/CalculatorPreview";
 import SettingsPanel from "../components/editor/settings/SettingsPanel";
@@ -46,31 +47,15 @@ function DraftSaveStatus({ status }: { status: keyof typeof saveStatusText }) {
   );
 }
 
-const desktop = window.matchMedia("(min-width: 1025px)");
-
 function EditorPage() {
-  const [available, setAvailable] = useState(desktop.matches);
-  const [opened, setOpened] = useState(desktop.matches);
-
-  useEffect(() => {
-    function resize() {
-      setAvailable(desktop.matches);
-      if (desktop.matches) setOpened(true);
-    }
-
-    desktop.addEventListener("change", resize);
-    return () => desktop.removeEventListener("change", resize);
-  }, []);
-
   return (
     <main className={styles.editorPage}>
-      {!available && <EditorUnavailable />}
-      {opened && <EditorContent available={available} />}
+      {isPhoneBrowser() ? <EditorUnavailable /> : <EditorContent />}
     </main>
   );
 }
 
-function EditorContent({ available }: { available: boolean }) {
+function EditorContent() {
   const [preview, setPreview] = useState<PreviewState>({
     step: 1, hasExampleData: false, skippedSteps: [],
   });
@@ -87,7 +72,7 @@ function EditorContent({ available }: { available: boolean }) {
   }
 
   return (
-    <Activity mode={available ? "visible" : "hidden"}>
+    <>
       <div className={styles.topBar}>
         <Link to="/" className={styles.backLink}>
           <ArrowLeft size={18} aria-hidden="true" />
@@ -102,12 +87,14 @@ function EditorContent({ available }: { available: boolean }) {
         </span>
         <EditorHistoryControls {...controls} />
         <DraftSaveStatus status={saveStatus} />
-        <button type="button" className={embedStyles.secondary} disabled={!isReady}
-          aria-haspopup="dialog" onClick={() => setImportOpen(true)}>Wczytaj z kodu</button>
-        <button type="button" className={embedStyles.primary} disabled={!isReady}
-          aria-haspopup="dialog" onClick={() => setEmbedOpen(true)}>
-          Pobierz kod osadzenia
-        </button>
+        <div className={styles.codeActions}>
+          <button type="button" className={embedStyles.secondary} disabled={!isReady}
+            aria-haspopup="dialog" onClick={() => setImportOpen(true)}>Wczytaj z kodu</button>
+          <button type="button" className={embedStyles.primary} disabled={!isReady}
+            aria-haspopup="dialog" onClick={() => setEmbedOpen(true)}>
+            Pobierz kod osadzenia
+          </button>
+        </div>
       </div>
       {importOpen && <ImportCodeModal onClose={() => setImportOpen(false)} onImport={({ draft, faces }) => {
         importDraft(draft, faces);
@@ -134,6 +121,13 @@ function EditorContent({ available }: { available: boolean }) {
               applyCustomFont={applyCustomFont}
               removeCustomFont={removeCustomFont}
             />
+            <SettingsPanel
+              onOpenAmounts={() => selectPreviewStep(4)}
+              draft={draft}
+              updateDraft={updateDraft}
+              period={period}
+              setPeriod={setPeriod}
+            />
             <CalculatorPreview
               preview={preview}
               onPreviewChange={setPreview}
@@ -157,17 +151,10 @@ function EditorContent({ available }: { available: boolean }) {
               }))}
               onDeviceChange={(previewDevice) => updateDraft({ previewDevice })}
             />
-            <SettingsPanel
-              onOpenAmounts={() => selectPreviewStep(4)}
-              draft={draft}
-              updateDraft={updateDraft}
-              period={period}
-              setPeriod={setPeriod}
-            />
           </div>
         </HistoryRevision>
       )}
-    </Activity>
+    </>
   );
 }
 

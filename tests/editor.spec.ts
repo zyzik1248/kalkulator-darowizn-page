@@ -237,10 +237,9 @@ test("device, scale and viewport changes preserve the open editor and answers", 
   await expectCompany(page)
   await trigger.click()
   await page.setViewportSize({ width: 1024, height: 900 })
-  await expect(page.getByRole("heading", { name: "Powiększ okno przeglądarki" })).toBeVisible()
-  await expect(modal).toBeHidden()
-  await page.setViewportSize({ width: 375, height: 700 })
-  await expect(page.getByRole("heading", { name: /Otwórz edytor/ })).toBeVisible()
+  await expect(modal).toBeVisible()
+  await page.setViewportSize({ width: 320, height: 700 })
+  await expect(modal).toBeVisible()
   await page.setViewportSize({ width: 1025, height: 900 })
   await expect(modal.getByRole("button", { name: /Kwota darowizny/ })).toBeFocused()
   await page.keyboard.press("Escape")
@@ -655,3 +654,39 @@ test("warns about a yellow accent in the editor and export, and gives selected o
   await modal.getByRole("button", { name: "Pokaż cały kod" }).click()
   await expect(modal.getByRole("textbox")).toHaveValue(/--dc-text-on-accent: #1A1B22/)
 })
+
+for (const width of [1024, 853, 640, 320]) {
+  test(`edits and copies the embed at ${width}px`, async ({ page, context }) => {
+    await page.setViewportSize({ width, height: 450 })
+    await page.reload()
+    const { panel, tab } = editor(page)
+    await tab("Teksty")
+    await panel.getByLabel("Tytuł", { exact: true }).fill("Pomagamy razem")
+    await expect(page.locator("donation-calculator")).toHaveAttribute("data-header-title", "Pomagamy razem")
+    const preview = page.getByRole("region", { name: "Podgląd kalkulatora" })
+    const bounds = await panel.boundingBox()
+    const theme = (await page.getByRole("complementary", { name: "Motyw i typografia" }).boundingBox())!
+    expect(theme.width).toBeLessThanOrEqual(320)
+    expect(bounds!.width).toBeLessThanOrEqual(320)
+    if (width >= 664) {
+      expect(bounds!.y).toBeCloseTo(theme.y)
+      expect(bounds!.x).toBeGreaterThanOrEqual(theme.x + theme.width)
+    } else {
+      expect(bounds!.x).toBe(theme.x)
+      expect(bounds!.y).toBeGreaterThanOrEqual(theme.y + theme.height - 1)
+    }
+    const load = (await page.getByRole("button", { name: "Wczytaj z kodu" }).boundingBox())!
+    const download = (await page.getByRole("button", { name: "Pobierz kod osadzenia" }).boundingBox())!
+    expect(download.y).toBeCloseTo(load.y)
+    expect(download.x - (load.x + load.width)).toBeCloseTo(8)
+    expect((await preview.boundingBox())!.y).toBeGreaterThanOrEqual(bounds!.y + bounds!.height - 1)
+    await page.getByRole("combobox", { name: "Skala podglądu" }).selectOption("100")
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+    await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: new URL(page.url()).origin })
+    await page.getByRole("button", { name: "Pobierz kod osadzenia" }).press("Enter")
+    const dialog = page.getByRole("dialog", { name: "Dodaj kalkulator do swojej strony" })
+    await dialog.getByRole("button", { name: "Kopiuj kod" }).press("Enter")
+    await expect(dialog.getByRole("status")).toHaveText("Skopiowano kod.")
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('data-header-title="Pomagamy razem"')
+  })
+}
