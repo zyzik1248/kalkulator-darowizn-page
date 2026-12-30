@@ -9,7 +9,7 @@ import type { ColorField, ColorSettingsProps } from "../../../../types/colorPale
 import buttonStyles from "../../shared/Button.module.css";
 import styles from "./ColorSettings.module.css";
 
-function ColorSettings({ colors, buttonContrast, onSelectPalette, onUpdateColor }: ColorSettingsProps) {
+function ColorSettings({ colors, contrasts, onSelectPalette, onUpdateColor }: ColorSettingsProps) {
   const [isPaletteOpen, setPaletteOpen] = useState(false);
   const [editingField, setEditingField] = useState<ColorField | null>(null);
   const selectedPalette = paletteEntries.find(({ colors: palette }) =>
@@ -48,7 +48,7 @@ function ColorSettings({ colors, buttonContrast, onSelectPalette, onUpdateColor 
           );
         })}
       </div>
-      <ContrastSummary colors={colors} buttonContrast={buttonContrast} />
+      <ContrastSummary contrasts={contrasts} />
       {isPaletteOpen && (
         <PaletteModal selected={selectedPalette?.key} onClose={() => setPaletteOpen(false)} onSelect={onSelectPalette} />
       )}

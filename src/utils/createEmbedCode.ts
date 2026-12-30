@@ -41,6 +41,7 @@ export async function createEmbedCode(draft: EditorDraft) {
   const embedAttributes = {
     ...attributes,
     ...(typeof font !== "string" && { "data-editor-font-name": font.name }),
+    ...(buttons.variant === "filled" && !buttons.text && { "data-editor-button-text": "auto" }),
     "data-editor-version": "1",
     "data-editor-widget-size": draft.widgetSize,
     "data-editor-custom-width": String(draft.customWidth),

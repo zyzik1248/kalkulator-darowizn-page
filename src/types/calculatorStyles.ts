@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 
 export type CalculatorStyles = CSSProperties & {
   "--dc-color-accent": string;
+  "--dc-text-on-accent": string;
   "--dc-color-background": string;
   "--dc-color-card": string;
   "--dc-color-text": string;

@@ -3,14 +3,14 @@
 }
 
 .colorRow {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 7rem;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  gap: 4px 8px;
   margin-bottom: 12px;
 }
 
-.colorRow button {
+.colorPicker {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -19,6 +19,16 @@
   border: 1px solid var(--editor-border-control);
   border-radius: var(--editor-radius-md);
   font: 12px/16px "IBM Plex Mono", monospace;
+}
+
+.restoreAuto {
+  grid-column: 2;
+  justify-self: start;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-size: 12px;
+  line-height: 1.4;
 }
 
 .swatch {

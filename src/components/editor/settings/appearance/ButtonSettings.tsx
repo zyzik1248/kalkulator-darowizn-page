@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import ColorModal from "../../theme/colors/ColorModal";
 import PixelField from "../../shared/PixelField";
 import type { ButtonAppearance } from "../../../../types/buttonAppearance";
@@ -22,6 +22,7 @@ type Props = {
 function ButtonSettings({ appearance, fill, text, onChange, onVariantChange }: Props) {
   const id = useId();
   const [colorField, setColorField] = useState<ColorField>();
+  const textPicker = useRef<HTMLButtonElement>(null);
   const isOutline = appearance.variant === "outline";
   const colorFields: ColorField[] = [
     { key: "fill", label: isOutline ? "Kolor obrysu" : "Tło przycisku" },
@@ -48,10 +49,18 @@ function ButtonSettings({ appearance, fill, text, onChange, onVariantChange }: P
       {colorFields.map((field) => (
         <div className={styles.colorRow} key={field.key}>
           <span>{field.label}</span>
-          <button type="button" aria-label={`Zmień kolor: ${field.label}, ${colors[field.key]}`} onClick={() => setColorField(field)}>
+          <button className={styles.colorPicker} ref={field.key === "text" ? textPicker : undefined} type="button" aria-label={`Zmień kolor: ${field.label}, ${colors[field.key]}`} onClick={() => setColorField(field)}>
             <span className={styles.swatch} style={{ backgroundColor: colors[field.key] }} aria-hidden="true" />
             {colors[field.key]}
           </button>
+          {field.key === "text" && !isOutline && appearance.text !== undefined && (
+            <button type="button" className={styles.restoreAuto} onClick={() => {
+              textPicker.current?.focus();
+              onChange({ ...appearance, text: undefined });
+            }}>
+              Przywróć automatyczny dobór
+            </button>
+          )}
         </div>
       ))}
       <div className={styles.dimensions}>
