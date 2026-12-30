@@ -35,42 +35,52 @@ function FaqQuestion({
         e.stopPropagation()
     }
 
+
     return (
         <div
-            onClick={() => setOpen(!open)}
-            className="p-5 cursor-pointer border-border border transition ease-in-out duration-300 rounded-[20px]"
+            className="p-5 border-border border transition ease-in-out duration-300 rounded-[20px]"
             style={{
                 backgroundColor: open ? "#ffffff" : "#FBFAF6",
             }}
         >
-            <div className="flex gap-4 items-center">
-                <p className="flex-1 text-16 text-link font-semibold">
-                    {question}
-                </p>
+            <button
+                type="button"
+                onClick={() => setOpen(!open)}
+                aria-expanded={open}
+                className="w-full cursor-pointer text-left"
+            >
+                <div className="flex gap-4 items-center">
+                    <p className="flex-1 text-16 text-link font-semibold">
+                        {question}
+                    </p>
 
-                <div className="rounded-full border border-border w-7 h-7 flex items-center justify-center shrink-0 relative">
-                    <Plus
-                        width={16}
-                        className="text-link absolute transition ease-in-out duration-300"
-                        style={{ scale: open ? 0 : 1 }}
-                    />
-                    <Minus
-                        width={16}
-                        className="text-link absolute transition ease-in-out duration-300"
-                        style={{ scale: open ? 1 : 0 }}
-                    />
+                    <div className="rounded-full border border-border w-7 h-7 flex items-center justify-center shrink-0 relative">
+                        <Plus
+                            width={16}
+                            className="text-link absolute transition ease-in-out duration-300"
+                            style={{ scale: open ? 0 : 1 }}
+                        />
+                        <Minus
+                            width={16}
+                            className="text-link absolute transition ease-in-out duration-300"
+                            style={{ scale: open ? 1 : 0 }}
+                        />
+                    </div>
                 </div>
-            </div>
+            </button>
 
             <div
                 style={heights}
                 className={`overflow-hidden transition-all ease-in-out duration-500 ${open
-                    ? "max-h-[var(--faq-height-xs)] sm:max-h-[var(--faq-height-sm)] md:max-h-[var(--faq-height-md)] lg:max-h-[var(--faq-height-lg)] xl:max-h-[var(--faq-height-xl)]"
-                    : "max-h-0"
+                        ? "max-h-[var(--faq-height-xs)] sm:max-h-[var(--faq-height-sm)] md:max-h-[var(--faq-height-md)] lg:max-h-[var(--faq-height-lg)] xl:max-h-[var(--faq-height-xl)]"
+                        : "max-h-0"
                     }`}
+                inert={!open}
             >
-                <div className="pt-4 cursor-auto">
-                    <div className="text-15 text-body [&_a]:underline" onClick={PreventClose}>{answer}</div>
+                <div className="pt-4">
+                    <div className="text-15 text-body [&_a]:underline">
+                        {answer}
+                    </div>
                 </div>
             </div>
         </div>
