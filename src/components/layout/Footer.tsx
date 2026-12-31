@@ -4,7 +4,7 @@ import { navs } from "../../constants/navs"
 
 function Footer() {
     return (
-        <div className="px-4 pt-10 pb-8 md:pt-16 md:pb-10">
+        <footer className="px-4 pt-10 pb-8 md:pt-16 md:pb-10">
             <div className="max-w-300 m-auto">
                 <div className="grid pb-10 justify-between lg:flex md:pb-12 md:grid-cols-2">
                     <div className="col-start-1 col-end-3 col-row-1 pb-8 md:col-end-2 md:max-w-95">
@@ -45,7 +45,7 @@ function Footer() {
                     </p>
                 </div>
             </div>
-        </div>
+        </footer>
     )
 }
 
