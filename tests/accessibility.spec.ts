@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test"
+import { expect, test } from "./widgetTest.ts"
 
 for (const width of [390, 1440]) {
   test(`calculator headings and page landmarks at ${width}px`, async ({ page }) => {

@@ -1,9 +1,6 @@
 /// <reference lib="dom" />
-import { expect, test, type Page } from "@playwright/test"
-import { resolve } from "node:path"
-
-const calculatorDir = process.env.CALCULATOR_DIR
-const widgetCdn = "https://cdn.jsdelivr.net/gh/KlubJagiellonski/kalkulator-darowizn@main/web-component/"
+import { expect, test } from "./widgetTest.ts"
+import type { Page } from "@playwright/test"
 
 function editor(page: Page) {
   const widget = page.locator("donation-calculator")
@@ -20,23 +17,6 @@ function editor(page: Page) {
 }
 
 test.beforeEach(async ({ page }) => {
-  await page.route("**/web-component/**", route => {
-    const url = new URL(route.request().url())
-    const asset = url.pathname.split("/web-component/")[1]
-    if (!calculatorDir) {
-      // Local development may point index.html at a widget running on localhost.
-      if (url.href.startsWith(widgetCdn)) return route.continue()
-      return route.fulfill({ status: 302, headers: { location: widgetCdn + asset } })
-    }
-
-    if (!/^(donation-calculator\.(iife\.js|css)|fonts\/[\w./-]+)$/.test(asset) || asset.includes("..")) {
-      return route.abort()
-    }
-    return route.fulfill({
-      path: resolve(calculatorDir, "dist/editor-widget", asset),
-      headers: { "Access-Control-Allow-Origin": "*" },
-    })
-  })
   await page.goto("/edytor")
   const { widget, trigger } = editor(page)
   await expect(widget.getByRole("button", { name: /Firma/ })).toBeVisible()
