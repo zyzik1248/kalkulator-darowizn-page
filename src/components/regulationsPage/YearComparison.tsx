@@ -16,7 +16,7 @@ function YearComparisonRecord({ name, prevYear, nextYear }: YearComparisonRecord
             <th scope="row" className="border-border border-t border-l border-r md:border-r-0 text-left align-top text-link font-semibold text-17 block pt-4 pb-1 px-5 md:px-6 md:py-5 md:table-cell md:w-[27%]">
                 {name}
             </th>
-            <td className={` border-border border-l border-r md:border-r-0 md:border-l-0 md:border-b md:border-t text-16 align-top ${prevYear.isDiff ? "text-red-dark font-semibold" : "text-link"} block pb-1 px-5 md:px-6 md:py-5 md:table-cell md:w-[36.5%]`}>
+            <td className={` border-border border-l border-r md:border-r-0 md:border-l-0 md:border-t text-16 align-top ${prevYear.isDiff ? "text-red-dark font-semibold" : "text-link"} block pb-1 px-5 md:px-6 md:py-5 md:table-cell md:w-[36.5%]`}>
                 <span className="md:hidden">Za 2026: </span>
                 {prevYear.change}
             </td>
