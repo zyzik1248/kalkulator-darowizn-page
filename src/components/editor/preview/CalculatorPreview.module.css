@@ -130,3 +130,15 @@
     display: none;
   }
 }
+
+@media (max-width: 1024px) {
+  .previewArea {
+    padding: 20px 16px;
+  }
+
+  .previewControls {
+    flex-wrap: wrap;
+    gap: 8px;
+    max-width: 100%;
+  }
+}

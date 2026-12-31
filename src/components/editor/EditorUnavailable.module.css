@@ -58,22 +58,3 @@
   place-items: center;
   min-height: 44px;
 }
-
-.narrow {
-  display: none;
-}
-
-@media (min-width: 768px) {
-  .mobile {
-    display: none;
-  }
-
-  .narrow {
-    display: block;
-  }
-
-  .card {
-    width: 440px;
-    padding: 32px;
-  }
-}

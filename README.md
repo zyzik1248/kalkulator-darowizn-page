@@ -81,7 +81,7 @@ export default defineConfig([
 
 Edytor wyświetla w podglądzie kalkulator jako komponent `<donation-calculator>`. Jego kod źródłowy znajduje się w osobnym repozytorium [KlubJagiellonski/kalkulator-darowizn](https://github.com/KlubJagiellonski/kalkulator-darowizn).
 
-Domyślnie Playwright pobiera kalkulator z CDN (jsDelivr, gałąź `main`), nawet gdy lokalny `index.html` wskazuje na `localhost`. Do uruchomienia testów wystarczy repozytorium edytora i dostęp do internetu.
+Domyślnie Playwright pobiera kalkulator z CDN (jsDelivr, gałąź `main`), nawet gdy lokalny `index.html` wskazuje na `localhost`. Przed uruchomieniem testów Playwright odczytuje aktualny commit gałęzi `main` przez Git i pobiera z CDN pliki tej wersji. Dzięki temu wszystkie testy korzystają z tego samego widgetu, także podczas odświeżania pamięci podręcznej CDN.
 
 Testy sprawdzają m.in. synchronizację kroków między edytorem a kalkulatorem.
 
