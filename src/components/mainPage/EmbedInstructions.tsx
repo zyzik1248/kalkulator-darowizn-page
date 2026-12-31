@@ -1,4 +1,5 @@
 import { Monitor } from "lucide-react";
+import { isPhoneBrowser } from "../../utils/isPhoneBrowser";
 import { useState } from "react";
 import LinkButton from "../ui/LinkButton";
 import HashComponent from "../layout/HashComponent";
@@ -6,6 +7,7 @@ import { navs } from "../../constants/navs";
 import { Link } from "react-router";
 
 function EmbedInstructions() {
+    const phone = isPhoneBrowser();
     const [isCopy, setIsCopy] = useState(false)
 
     const embedCode = `<donation-calculator
@@ -32,12 +34,12 @@ function EmbedInstructions() {
                     <div className="flex-1 md:w-[49%]">
                         <p className="text-soft font-mono text-12 pb-6">DLA ORGANIZACJI</p>
                         <h2 className="text-white text-30 font-bold leading-[1.1] pb-6 md:text-44">Wstaw kalkulator na stronę swojej fundacji</h2>
-                        <p className="text-text-dark text-16 md:hidden">Neutralny widget bez cudzego logo. Na komputerze dopasuj kolory i opisy, skopiuj kod i wklej w swoim CMS.</p>
+                        <p className="text-text-dark text-16 md:hidden">Neutralny widget bez cudzego logo. Dopasuj kolory i opisy, skopiuj kod i wklej w swoim CMS.</p>
                         <p className="hidden text-text-dark text-16 md:block">Neutralny widget bez cudzego logo. Dopasujesz kolory, krój pisma i opisy do swojej identyfikacji, a potem skopiujesz gotowy kod.</p>
                         <ul className="py-6 gap-3 flex flex-col">
                             <li className="flex gap-4 items-center">
                                 <p className="text-17 text-white font-semibold flex w-9 h-9 bg-dark-muted rounded-full items-center justify-center">1</p>
-                                <p className="text-white text-16">Na komputerze dostosuj wygląd</p>
+                                <p className="text-white text-16">Dostosuj wygląd</p>
                             </li>
                             <li className="flex gap-4 items-center">
                                 <p className="text-17 text-white font-semibold flex w-9 h-9 bg-dark-muted rounded-full items-center justify-center">2</p>
@@ -48,15 +50,17 @@ function EmbedInstructions() {
                                 <p className="text-white text-16">Wklej go na swojej stronie</p>
                             </li>
                         </ul>
-                        <div className="flex gap-3 p-4 rounded-2xl bg-dark-muted md:hidden">
-                            <Monitor className="text-white" />
-                            <div>
-                                <p className="text-14 text-white font-semibold pb-1">Edytor dostępny na komputerze</p>
-                                <p className="text-text-dark text-14">Gotowy widget działa także na telefonach.</p>
+                        {phone && (
+                            <div className="flex gap-3 p-4 rounded-2xl bg-dark-muted">
+                                <Monitor className="text-white" />
+                                <div>
+                                    <p className="text-14 text-white font-semibold pb-1">Edytor dostępny na komputerze</p>
+                                    <p className="text-text-dark text-14">Gotowy widget działa także na telefonach.</p>
+                                </div>
                             </div>
-                        </div>
-                        <div className="pt-6 gap-3 md:flex">
-                            <LinkButton className="hidden md:block" to={navs.editor.url}>Stwórz swój widget ➝</LinkButton>
+                        )}
+                        <div className="pt-6 flex flex-wrap gap-3">
+                            {!phone && <LinkButton to={navs.editor.url}>Stwórz swój widget ➝</LinkButton>}
                             <LinkButton theme="mute" to="">Instrukcja wdrożenia</LinkButton>
                         </div>
                     </div>
