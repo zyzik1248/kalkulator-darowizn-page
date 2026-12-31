@@ -8,8 +8,6 @@ function Header() {
     const styles = {
         display: "block",
         width: "100%",
-        "--dc-text-size": "11px",
-        "--dc-heading-size": "16px",
         "--dc-card-shadow": "0 6px 18px rgb(26 27 34 / 14%)",
         "--dc-card-radius": "28px"
     } as CSSProperties;
