@@ -170,7 +170,7 @@ async function expectCompany(page: Page) {
   const { widget, trigger } = editor(page)
   await expect(trigger).toHaveText("Krok 4 - kwota darowizny")
   await expect(widget.getByLabel("Kwota darowizny w złotych")).toHaveValue("700")
-  await expect(widget.locator(".result-card.active h2")).toHaveText("637 zł")
+  await expect(widget.locator(".result-card.active .prec")).toHaveText("637 zł")
   await expect(widget.getByLabel("Roczny dochód firmy")).toHaveValue("96 000")
 }
 
