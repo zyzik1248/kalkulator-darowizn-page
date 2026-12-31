@@ -1,9 +1,6 @@
 /// <reference lib="dom" />
-import { expect, test, type Page } from "@playwright/test"
-import { resolve } from "node:path"
-
-const calculatorDir = process.env.CALCULATOR_DIR
-const widgetCdn = "https://cdn.jsdelivr.net/gh/KlubJagiellonski/kalkulator-darowizn@main/web-component/"
+import { expect, test } from "./widgetTest.ts"
+import type { Page } from "@playwright/test"
 
 function editor(page: Page) {
   const widget = page.locator("donation-calculator")
@@ -20,23 +17,6 @@ function editor(page: Page) {
 }
 
 test.beforeEach(async ({ page }) => {
-  await page.route("**/web-component/**", route => {
-    const url = new URL(route.request().url())
-    const asset = url.pathname.split("/web-component/")[1]
-    if (!calculatorDir) {
-      // Local development may point index.html at a widget running on localhost.
-      if (url.href.startsWith(widgetCdn)) return route.continue()
-      return route.fulfill({ status: 302, headers: { location: widgetCdn + asset } })
-    }
-
-    if (!/^(donation-calculator\.(iife\.js|css)|fonts\/[\w./-]+)$/.test(asset) || asset.includes("..")) {
-      return route.abort()
-    }
-    return route.fulfill({
-      path: resolve(calculatorDir, "dist/editor-widget", asset),
-      headers: { "Access-Control-Allow-Origin": "*" },
-    })
-  })
   await page.goto("/edytor")
   const { widget, trigger } = editor(page)
   await expect(widget.getByRole("button", { name: /Firma/ })).toBeVisible()
@@ -170,7 +150,7 @@ async function expectCompany(page: Page) {
   const { widget, trigger } = editor(page)
   await expect(trigger).toHaveText("Krok 4 - kwota darowizny")
   await expect(widget.getByLabel("Kwota darowizny w złotych")).toHaveValue("700")
-  await expect(widget.locator(".result-card.active h2")).toHaveText("637 zł")
+  await expect(widget.locator(".result-card.active .prec")).toHaveText("637 zł")
   await expect(widget.getByLabel("Roczny dochód firmy")).toHaveValue("96 000")
 }
 
@@ -237,10 +217,9 @@ test("device, scale and viewport changes preserve the open editor and answers", 
   await expectCompany(page)
   await trigger.click()
   await page.setViewportSize({ width: 1024, height: 900 })
-  await expect(page.getByRole("heading", { name: "Powiększ okno przeglądarki" })).toBeVisible()
-  await expect(modal).toBeHidden()
-  await page.setViewportSize({ width: 375, height: 700 })
-  await expect(page.getByRole("heading", { name: /Otwórz edytor/ })).toBeVisible()
+  await expect(modal).toBeVisible()
+  await page.setViewportSize({ width: 320, height: 700 })
+  await expect(modal).toBeVisible()
   await page.setViewportSize({ width: 1025, height: 900 })
   await expect(modal.getByRole("button", { name: /Kwota darowizny/ })).toBeFocused()
   await page.keyboard.press("Escape")
@@ -564,6 +543,8 @@ test("previews pasted settings before replacing the draft and restores the width
     return snippet
   }
   const code = await exportCode()
+  expect(code).toContain('data-editor-button-text="auto"')
+  expect(code).toContain("--dc-button-text: #FFFFFF")
   await panel.getByRole("radio", { name: /Własna szerokość/ }).check()
   const customCode = await exportCode()
   await page.getByRole("button", { name: "Klasyka", exact: true }).click()
@@ -594,8 +575,98 @@ test("previews pasted settings before replacing the draft and restores the width
     expect(JSON.parse((await widget.getAttribute("data-amounts"))!).once.selected).toBe(200)
     await expect(widget).toHaveAttribute("data-foundation-name", "Fundacja A & B")
     await expect(page.getByText("Kalkulator · 640 px")).toBeVisible()
+    const exportedAgain = await exportCode()
+    expect(exportedAgain.includes('data-editor-button-text="auto"')).toBe(snippet.includes('data-editor-button-text="auto"'))
   }
   await page.reload()
   await expect(name).toHaveValue("Fundacja A & B")
   await expect(panel.getByRole("radio", { name: /Własna szerokość/ })).toBeChecked()
 })
+
+test("warns about a yellow accent in the editor and export, and gives selected options dark text", async ({ page }) => {
+  const { widget, panel, tab, jump } = editor(page)
+  async function applyColor(name: RegExp, hex: string) {
+    await page.getByRole("button", { name }).click()
+    await page.getByLabel("Kolor HEX").fill(hex)
+    await page.getByRole("button", { name: "Zastosuj kolor" }).click()
+  }
+
+  await applyColor(/^Akcent:/, "#FFD400")
+  await tab("Wygląd")
+  await panel.getByText("Przyciski", { exact: true }).click()
+  const answer = widget.getByRole("button", { name: /Osoba Prywatna/ })
+  await answer.click()
+  const next = widget.getByRole("button", { name: /^Dalej:/ }).filter({ visible: true })
+  await expect(next).toHaveCSS("color", "rgb(0, 0, 0)")
+  await applyColor(/^Zmień kolor: Tło przycisku/, "#222222")
+  await expect(next).toHaveCSS("color", "rgb(255, 255, 255)")
+  await applyColor(/^Zmień kolor: Tło przycisku/, "#FFD400")
+  const restoreAuto = panel.getByRole("button", { name: "Przywróć automatyczny dobór" })
+  await expect(restoreAuto).toHaveCount(0)
+  await applyColor(/^Zmień kolor: Tekst przycisku/, "#1A1B22")
+  await expect(restoreAuto).toBeVisible()
+  const status = page.getByRole("region", { name: "Kontrast tekstu" }).getByRole("status")
+  await expect(status).toContainText("Tekst w kolorze akcentu")
+  await expect(status.locator("strong:visible")).toHaveCount(5)
+  await expect(status).toContainText("1,32:1")
+  await expect(status).not.toContainText("na tle")
+  const details = page.getByRole("region", { name: "Kontrast tekstu" }).locator("details")
+  await details.locator("summary").click()
+  await expect(details.locator("p")).toHaveCount(5)
+  await expect(details).toContainText("Tekst w kolorze akcentu · 1,32:1 na tle wyniku")
+  await expect(details.locator("p").filter({ hasText: "Tekst wybranej opcji" })).toContainText("11,99:1")
+  await details.locator("summary").click()
+  await expect(next).toHaveCSS("color", "rgb(26, 27, 34)")
+  await restoreAuto.click()
+  await expect(restoreAuto).toHaveCount(0)
+  await expect(panel.getByRole("button", { name: "Zmień kolor: Tekst przycisku, #000000" })).toBeFocused()
+  await expect(next).toHaveCSS("color", "rgb(0, 0, 0)")
+  await applyColor(/^Zmień kolor: Tło przycisku/, "#222222")
+  await expect(next).toHaveCSS("color", "rgb(255, 255, 255)")
+  await expect(answer).toHaveCSS("color", "rgb(26, 27, 34)")
+  await expect(answer.locator("span")).toHaveCSS("color", "rgb(26, 27, 34)")
+  await jump(4)
+  await expect(widget.locator(".price-btn.active")).toHaveCSS("color", "rgb(26, 27, 34)")
+  await page.getByRole("button", { name: "Pobierz kod osadzenia" }).click()
+  const modal = page.getByRole("dialog")
+  await expect(modal).toContainText("Za niski kontrast tekstu")
+  await expect(modal.getByRole("listitem")).toHaveText("Tekst w kolorze akcentu · 1,32:1 na tle wyniku")
+  await modal.getByRole("button", { name: "Pokaż cały kod" }).click()
+  await expect(modal.getByRole("textbox")).toHaveValue(/--dc-text-on-accent: #1A1B22/)
+})
+
+for (const width of [1024, 853, 640, 320]) {
+  test(`edits and copies the embed at ${width}px`, async ({ page, context }) => {
+    await page.setViewportSize({ width, height: 450 })
+    await page.reload()
+    const { panel, tab } = editor(page)
+    await tab("Teksty")
+    await panel.getByLabel("Tytuł", { exact: true }).fill("Pomagamy razem")
+    await expect(page.locator("donation-calculator")).toHaveAttribute("data-header-title", "Pomagamy razem")
+    const preview = page.getByRole("region", { name: "Podgląd kalkulatora" })
+    const bounds = await panel.boundingBox()
+    const theme = (await page.getByRole("complementary", { name: "Motyw i typografia" }).boundingBox())!
+    expect(theme.width).toBeLessThanOrEqual(320)
+    expect(bounds!.width).toBeLessThanOrEqual(320)
+    if (width >= 664) {
+      expect(bounds!.y).toBeCloseTo(theme.y)
+      expect(bounds!.x).toBeGreaterThanOrEqual(theme.x + theme.width)
+    } else {
+      expect(bounds!.x).toBe(theme.x)
+      expect(bounds!.y).toBeGreaterThanOrEqual(theme.y + theme.height - 1)
+    }
+    const load = (await page.getByRole("button", { name: "Wczytaj z kodu" }).boundingBox())!
+    const download = (await page.getByRole("button", { name: "Pobierz kod osadzenia" }).boundingBox())!
+    expect(download.y).toBeCloseTo(load.y)
+    expect(download.x - (load.x + load.width)).toBeCloseTo(8)
+    expect((await preview.boundingBox())!.y).toBeGreaterThanOrEqual(bounds!.y + bounds!.height - 1)
+    await page.getByRole("combobox", { name: "Skala podglądu" }).selectOption("100")
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+    await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: new URL(page.url()).origin })
+    await page.getByRole("button", { name: "Pobierz kod osadzenia" }).press("Enter")
+    const dialog = page.getByRole("dialog", { name: "Dodaj kalkulator do swojej strony" })
+    await dialog.getByRole("button", { name: "Kopiuj kod" }).press("Enter")
+    await expect(dialog.getByRole("status")).toHaveText("Skopiowano kod.")
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('data-header-title="Pomagamy razem"')
+  })
+}

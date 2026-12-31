@@ -75,7 +75,8 @@ export async function readEmbedCode(code: string) {
   const button = draft.buttonStyles[buttonVariant];
   button.radius = px(css("button-radius"), 0, 48);
   if (css("button-fill")) button.fill = color(css("button-fill"));
-  if (css("button-text")) button.text = color(css("button-text"));
+  const autoText = buttonVariant === "filled" && el.dataset.editorButtonText === "auto";
+  if (!autoText && css("button-text")) button.text = color(css("button-text"));
   if (css("button-outline-width")) button.outlineWidth = px(css("button-outline-width"), 1, 8);
   draft.fieldRadius = px(css("field-radius"), 0, 48);
   draft.card.radius = px(css("card-radius"), 0, 48);

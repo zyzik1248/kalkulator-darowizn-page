@@ -1,3 +1,5 @@
+import type { WidgetContrast } from "../utils/widgetContrast";
+
 export type ColorPalette = {
   accent: string;
   background: string;
@@ -13,7 +15,7 @@ export type ColorField = {
 
 export type ColorSettingsProps = {
   colors: ColorPalette;
-  buttonContrast: { text: string; background: string };
+  contrasts: WidgetContrast;
   onSelectPalette: (palette: ColorPalette) => void;
   onUpdateColor: (key: keyof ColorPalette, value: string) => void;
 };

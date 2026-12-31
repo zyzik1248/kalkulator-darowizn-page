@@ -13,3 +13,15 @@ export function contrastRatio(first: string, second: string): number {
   const b = luminance(second);
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
+
+export function textOnAccent(accent: string) {
+  if (contrastRatio("#FFFFFF", accent) >= MIN_TEXT_CONTRAST) return "#FFFFFF";
+  if (contrastRatio("#1A1B22", accent) >= MIN_TEXT_CONTRAST) return "#1A1B22";
+  return "#000000";
+}
+
+export function blackOrWhiteText(background: string) {
+  return contrastRatio("#FFFFFF", background) >= contrastRatio("#000000", background)
+    ? "#FFFFFF"
+    : "#000000";
+}
