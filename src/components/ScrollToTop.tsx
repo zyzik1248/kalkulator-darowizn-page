@@ -7,12 +7,17 @@ export default function ScrollToTop() {
     useEffect(() => {
         if (hash) {
             requestAnimationFrame(() => {
-                document.querySelector(hash)?.scrollIntoView({
-                    behavior: "smooth",
-                });
+                const target = document.querySelector<HTMLElement>(hash)
+                if (target) {
+                    target.tabIndex = -1
+                    target.scrollIntoView()
+                    target.focus({preventScroll: true})
+                }
             });
         } else {
             window.scrollTo(0, 0);
+            document.body.tabIndex = -1
+            document.body.focus()
         }
     }, [pathname, hash]);
 

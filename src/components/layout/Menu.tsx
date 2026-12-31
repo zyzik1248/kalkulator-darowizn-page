@@ -34,6 +34,9 @@ function Menu() {
                     <span className="w-10 h-10 bg-red text-17 text-white font-semibold rounded-xl flex justify-center items-center">%</span>
                     <span className="text-link font-semibold text-17">Kalkulator Darowizn</span>
                 </NavigationLink>
+                <button className="cursor-pointer h-12 w-12 rounded-xl border flex items-center justify-center border-border md:hidden" onClick={handleClick}>
+                    <MenuIcon />
+                </button>
                 <div className="flex overflow-hidden absolute flex-col bottom-0 translate-y-full bg-white right-0 w-full transition-all duration-500 ease-in-out md:translate-0 md:flex-row md:static md:gap-7 md:max-h-max! md:w-fit" style={{ maxHeight: open ? 400 : 0 }}>
                     <MenuLink {...navs.howItWorks} setOpen={setOpen} />
                     <MenuLink {...navs.paymentMethods} setOpen={setOpen} />
@@ -43,9 +46,6 @@ function Menu() {
                         <LinkButton to={navs.home.url}>Oblicz ulgę ➝</LinkButton>
                     </div>
                 </div>
-                <button className="cursor-pointer h-12 w-12 rounded-xl border flex items-center justify-center border-border md:hidden" onClick={handleClick}>
-                    <MenuIcon />
-                </button>
                 <div className="w-37.5 hidden md:block">
                     <LinkButton to={navs.home.url}>Oblicz ulgę ➝</LinkButton>
                 </div>

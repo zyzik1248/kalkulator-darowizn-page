@@ -51,7 +51,7 @@ function DonationCostInfo() {
                                 <p className="text-15 text-body">Limit odliczenia (6%)</p>
                                 <p className="text-15 text-link font-semibold">5 760 zł</p>
                             </div>
-                            <a className="underline text-link text-16 block pt-5 font-semibold" href={navs.home.url}>Policz dla siebie →</a>
+                            <a className="underline text-link text-16 block pt-5 font-semibold" href={navs.kalkulator.url}>Policz dla siebie →</a>
                         </div>
                     </div>
                 </div>
