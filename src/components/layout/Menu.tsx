@@ -66,6 +66,18 @@ function Menu() {
                     </span>
                 </NavigationLink>
 
+                <button
+                    ref={buttonRef}
+                    type="button"
+                    aria-label="Menu"
+                    aria-expanded={open}
+                    aria-controls="mobile-navigation"
+                    className="cursor-pointer h-12 w-12 rounded-xl border flex items-center justify-center border-border md:hidden"
+                    onClick={handleClick}
+                >
+                    <MenuIcon aria-hidden="true" />
+                </button>
+
                 <div
                     id="mobile-navigation"
                     className="flex overflow-hidden absolute flex-col bottom-0 translate-y-full bg-white right-0 w-full transition-all duration-500 ease-in-out md:translate-0 md:flex-row md:static md:gap-7 md:max-h-max! md:w-fit"
@@ -82,18 +94,6 @@ function Menu() {
                         </LinkButton>
                     </div>
                 </div>
-
-                <button
-                    ref={buttonRef}
-                    type="button"
-                    aria-label="Menu"
-                    aria-expanded={open}
-                    aria-controls="mobile-navigation"
-                    className="cursor-pointer h-12 w-12 rounded-xl border flex items-center justify-center border-border md:hidden"
-                    onClick={handleClick}
-                >
-                    <MenuIcon aria-hidden="true" />
-                </button>
 
                 <div className="w-37.5 hidden md:block">
                     <LinkButton to={navs.home.url}>

@@ -10,7 +10,7 @@ function RedInfo() {
                     <p className="text-white text-16 pb-8 md:hidden">Sprawdź odliczenie - zajmie to minutę.</p>
                     <p className="text-white text-16 hidden md:block">Sprawdź odliczenie i zaplanuj swoją darowiznę - zajmie to minutę.</p>
                 </div>
-                <LinkButton theme="red-white" to={navs.home.url}>Oblicz swoją ulgę ➝</LinkButton>
+                <LinkButton theme="red-white" to={navs.kalkulator.url}>Oblicz swoją ulgę ➝</LinkButton>
             </div>
         </section>
     )

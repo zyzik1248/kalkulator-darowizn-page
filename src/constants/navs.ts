@@ -5,6 +5,10 @@ export const navs = {
         title: "Kalkulator darowizn",
         description: "Pomagaj więcej. Sprawdź, ile naprawdę kosztuje darowizna.",
     },
+    kalkulator: {
+        label: "kalkulator",
+        url: "/#kalkulator",
+    },
     howItWorks: {
         label: "Jak to działa",
         url: "/#jak-to-dziala",
