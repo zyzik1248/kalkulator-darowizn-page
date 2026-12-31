@@ -27,7 +27,7 @@
 
 .option:has(input:checked) {
   border-color: var(--editor-accent);
-  background: #fdf4f2;
+  background: #FDF6F5;
   font-weight: 600;
 }
 
